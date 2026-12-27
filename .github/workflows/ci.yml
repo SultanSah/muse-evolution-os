@@ -23,15 +23,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run L1 runtime diff self-test
+      - name: Run L1 runtime diff self-test (7 assertions)
         run: python3 scripts/watch_runtime_diff.py --self-test
+      - name: Run deterministic guardrails self-test
+        run: python3 scripts/checks/guardrails.py --self-test
       - name: Run static security scanner self-test
         run: python3 scripts/static_security_scan.py --self-test
       - name: Run Space data builder self-test
         run: python3 scripts/build_space_data.py --self-test
-      - name: Dogfood security scan on prompts and docs
+      - name: Run portable kit packager & SHA-256 verification self-test
+        run: python3 scripts/package_portable_kit.py --self-test
+      - name: Dogfood security scan on prompts, policy templates, and docs
         run: |
           python3 scripts/static_security_scan.py prompts --format markdown
+          python3 scripts/static_security_scan.py policy --format markdown
           python3 scripts/static_security_scan.py docs/architecture.md --format markdown
           python3 scripts/static_security_scan.py docs/deployment-guide.md --format markdown
 
@@ -43,5 +48,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run Space HTML sync, JS syntax, and interaction smoke test
+      - name: Run v3.0 Neural Space HTML sync, JS syntax, interaction, and hydration tests
         run: node scripts/test_space_frontend.js

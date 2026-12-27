@@ -12,10 +12,14 @@ __pycache__/
 .venv/
 venv/
 
-# Local runtime state & private snapshots (never commit user data)
+# Build output
+dist/
+
+# Local runtime state & private snapshots (never commit user runtime data)
 evolution-os/
 snapshots/
-data/
+data/l1_events/
+data/meta_reviews/
 watermarks.json
 RUNTIME_MANIFEST.json
 BASELINE_INVENTORY.json

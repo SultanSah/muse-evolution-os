@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""
+package_portable_kit.py — Muse 进化中枢 OS · 零隐私可移植安装包构建与 SHA-256 校验脚本
+====================================================================================
+
+功能概述：
+  从仓库源码自动打包面向任意 Meta Muse 实例的可移植安装包（.zip）：
+    1) 自动汇集 INSTALL_PROMPT.md、方针模板、安全护栏、L1/护栏/构建脚本、信源模板、
+       全动态神经指挥图 Space（space/index.html + NEURAL_SPACE_SPEC.md）以及空 data/*.json 模板。
+    2) 打包前内置隐私防泄漏门禁：拒绝打包任何包含个人邮箱、硬编码令牌或本机绝对路径的文件。
+    3) 自动生成标准 SHA256SUMS.txt 校验清单并写入包根目录，供接收方 Muse Step 0 验包。
+
+典型用法：
+  python3 scripts/package_portable_kit.py --version 3.0.0 --out dist/muse-evolution-os-portable-kit-v3.0.0.zip
+  python3 scripts/package_portable_kit.py --self-test
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+
+KIT_TEXT_EXTS = {".md", ".py", ".json", ".html", ".txt", ".yml", ".yaml"}
+
+PRIVACY_BANNED_PATTERNS: List[Tuple[str, str]] = [
+    ("EMAIL", r"[A-Za-z0-9._%+-]+@(gmail|qq|163|outlook|hotmail)\.com\b"),
+    ("TOKEN", r"\b(sk-(?!test|dummy|example)[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b"),
+    ("WIN_USER_PATH", r"C:\\Users\\[A-Za-z0-9._-]+\\"),
+]
+
+EMPTY_DATA_TEMPLATES: Dict[str, str] = {
+    "data/cards.json": "[]",
+    "data/archive_pool.json": "[]",
+    "data/changes.json": "[]",
+    "data/intercepts.json": "[]",
+    "data/watermark.json": "{}",
+    "sources/inbox/.gitkeep": "",
+}
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def check_privacy_clean(rel_path: str, data: bytes) -> List[str]:
+    if Path(rel_path).suffix.lower() not in KIT_TEXT_EXTS:
+        return []
+    text = data.decode("utf-8", errors="ignore")
+    hits: List[str] = []
+    for label, pat in PRIVACY_BANNED_PATTERNS:
+        if re.search(pat, text):
+            hits.append(f"{rel_path}: 命中隐私防泄漏规则 [{label}]")
+    return hits
+
+
+def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
+    """收集可移植安装包内的所有逻辑文件（不含任何运行态私人数据）。"""
+    mapping: List[Tuple[str, str]] = [
+        ("prompts/install-prompt.md", "INSTALL_PROMPT.md"),
+        ("policy/EVOLUTION_POLICY_TEMPLATE.md", "policy/EVOLUTION_POLICY_TEMPLATE.md"),
+        ("policy/FREE_MODEL_PRIVACY_GUARDRAIL.md", "policy/FREE_MODEL_PRIVACY_GUARDRAIL.md"),
+        ("policy/MCP_SKILLS_GA_PLAN.md", "policy/MCP_SKILLS_GA_PLAN.md"),
+        ("docs/deployment-guide.md", "policy/deployment-guide.md"),
+        ("prompts/master-prompt.md", "policy/master-prompt.md"),
+        ("docs/architecture.md", "policy/architecture.md"),
+        ("scripts/watch_runtime_diff.py", "scripts/watch_runtime_diff.py"),
+        ("scripts/static_security_scan.py", "scripts/static_security_scan.py"),
+        ("scripts/build_space_data.py", "scripts/build_space_data.py"),
+        ("scripts/checks/guardrails.py", "scripts/checks/guardrails.py"),
+        ("sources/sources_config.json", "sources/sources_config.json"),
+        ("space/NEURAL_SPACE_SPEC.md", "space/NEURAL_SPACE_SPEC.md"),
+        ("space/index.html", "space/index.html"),
+    ]
+
+    entries: Dict[str, bytes] = {}
+
+    kit_readme = f"""# Muse 进化中枢 OS · 可移植安装包 v{version}
+
+给任何一台 Meta Muse 的「自我进化操作系统」：持续从公开信源与自身运行时变化中发现可吸收的新能力，评分建卡、人工拍板、落地留痕、观测回滚，并附带全动态神经指挥图 Space 界面与确定性护栏检查套件。
+
+## 快速安装（发给你的 Muse）
+1. 将本压缩包连同根目录的 `INSTALL_PROMPT.md` 一起发给目标 Muse。
+2. 让 Muse 严格按 `INSTALL_PROMPT.md` 的 **Step 0 → Step 5** 分步执行，每步停下向你汇报并等待拍板。
+
+## 包内清单
+- `INSTALL_PROMPT.md` — 6 步实操安装与全面核验 Prompt（Step 0 验包 → Step 5 验收）。
+- `SHA256SUMS.txt` — 包内全部文件 SHA-256 校验清单。
+- `policy/` — 进化方针模板、免费模型隐私护栏、MCP Skills GA 治理预案、完整架构规划与 4 轮部署手册。
+- `scripts/watch_runtime_diff.py` — L1 运行时自省零 Token Diff 探测脚本（含 self_improvement 防误报）。
+- `scripts/checks/guardrails.py` — 确定性运行时护栏巡检（技能危险模式 + MCP 只读默认 + JSON 完整性）。
+- `scripts/static_security_scan.py` — 外部候选仓库/技能静态安全扫描器。
+- `scripts/build_space_data.py` — 聚合 `data/*.json` 与实时技能扫描，同步渲染 `space/index.html`。
+- `sources/sources_config.json` — L1–L6 通用信源与评分阈值模板（部署时按需定制 L4 垂类）。
+- `space/index.html` & `space/NEURAL_SPACE_SPEC.md` — 全动态神经指挥图 Space 单文件模板与复刻规格。
+- `data/*.json` — 100% 空数据模板，零私人数据残留。
+"""
+    entries["README.md"] = kit_readme.encode("utf-8")
+
+    for src_rel, dst_rel in mapping:
+        src_path = repo_root / src_rel
+        if not src_path.exists():
+            raise FileNotFoundError(f"Missing required kit source file: {src_rel}")
+        entries[dst_rel] = src_path.read_bytes()
+
+    for rel, content in EMPTY_DATA_TEMPLATES.items():
+        entries[rel] = content.encode("utf-8")
+
+    return entries
+
+
+def build_portable_zip(repo_root: Path, out_zip: Path, version: str) -> Dict[str, object]:
+    entries = collect_kit_entries(repo_root, version)
+
+    # 隐私门禁扫描
+    leaks: List[str] = []
+    for rel, raw in sorted(entries.items()):
+        leaks.extend(check_privacy_clean(rel, raw))
+    if leaks:
+        raise RuntimeError("Privacy leak gate blocked packaging:\n" + "\n".join(leaks))
+
+    # 生成 SHA256SUMS.txt
+    sha_lines = [f"{sha256_bytes(entries[k])}  {k}" for k in sorted(entries.keys())]
+    entries["SHA256SUMS.txt"] = ("\n".join(sha_lines) + "\n").encode("utf-8")
+
+    prefix = f"muse-evolution-os-kit-v{version}"
+    out_zip.parent.mkdir(parents=True, exist_ok=True)
+
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for rel in sorted(entries.keys()):
+            zi = zipfile.ZipInfo(f"{prefix}/{rel}")
+            zi.date_time = (2026, 12, 27, 0, 0, 0)
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(zi, entries[rel])
+
+    return {
+        "zip_path": str(out_zip),
+        "version": version,
+        "file_count": len(entries),
+        "zip_bytes": out_zip.stat().st_size,
+        "zip_sha256": sha256_bytes(out_zip.read_bytes()),
+    }
+
+
+def verify_portable_zip(zip_path: Path) -> int:
+    """校验 ZIP 内 SHA256SUMS.txt 与实际字节 100% 一致，且 data/*.json 为空模板。"""
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        names = zf.namelist()
+        sum_candidates = [n for n in names if n.endswith("/SHA256SUMS.txt")]
+        assert len(sum_candidates) == 1, f"Expected 1 SHA256SUMS.txt, got: {sum_candidates}"
+        sum_entry = sum_candidates[0]
+        prefix = sum_entry.rsplit("/SHA256SUMS.txt", 1)[0]
+
+        sum_text = zf.read(sum_entry).decode("utf-8")
+        verified = 0
+        for line in sum_text.splitlines():
+            if not line.strip():
+                continue
+            expected_hex, rel = line.split("  ", 1)
+            raw = zf.read(f"{prefix}/{rel}")
+            actual_hex = sha256_bytes(raw)
+            assert actual_hex == expected_hex, f"SHA-256 mismatch for {rel}: {actual_hex} != {expected_hex}"
+            verified += 1
+
+        # 确认 data/*.json 均为干净空模板
+        for rel, expected in EMPTY_DATA_TEMPLATES.items():
+            raw = zf.read(f"{prefix}/{rel}").decode("utf-8")
+            assert raw == expected, f"Non-empty template detected in {rel}: {raw}"
+
+    return verified
+
+
+def run_self_test(repo_root: Path) -> int:
+    with tempfile.TemporaryDirectory(prefix="muse_kit_selftest_") as td:
+        out_zip = Path(td) / "test-kit.zip"
+        info = build_portable_zip(repo_root, out_zip, version="3.0.0-test")
+        verified = verify_portable_zip(out_zip)
+        assert verified == info["file_count"] - 1, f"Verified count mismatch: {verified} vs {info['file_count']}"
+        print(
+            f"[PASS] package_portable_kit.py self-test passed "
+            f"({info['file_count']} files, {verified} SHA-256 verified, {info['zip_bytes']:,} bytes)!"
+        )
+    return 0
+
+
+def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+    repo_root = Path(__file__).resolve().parent.parent
+    parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · 可移植安装包构建脚本")
+    parser.add_argument("--version", default="3.0.0", help="安装包版本号（默认 3.0.0）")
+    parser.add_argument("--out", default="", help="输出 ZIP 路径")
+    parser.add_argument("--self-test", action="store_true", help="运行打包与 SHA-256 完整性端到端自测")
+    args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test(repo_root)
+
+    out_zip = Path(args.out) if args.out else (repo_root / "dist" / f"muse-evolution-os-portable-kit-v{args.version}.zip")
+    info = build_portable_zip(repo_root, out_zip, version=args.version)
+    verified = verify_portable_zip(out_zip)
+    info["sha256_verified_files"] = verified
+    print(json.dumps(info, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

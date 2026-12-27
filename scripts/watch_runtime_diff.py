@@ -265,6 +265,10 @@ def classify_change(
     reasons: List[str] = []
     severity = "L1_MINOR_DOC_EDIT"
 
+    # 0. self_improvement 后台笔记是例行流水，关键词命中不构成 P0/L1（实测防误报修复）
+    if entry_category == "self_improvement":
+        return "L1_MINOR_DOC_EDIT", [f"后台自我进化笔记例行更新（{change_type}）：{rel_key}"]
+
     # 1. 删除系统技能 / 连接器 / 官方文档默认构成 P0 风险（可能影响既有工作流）
     if change_type == "deleted" and entry_category in {"system_skills", "system_connectors", "docs"}:
         severity = "P0_ALERT"
@@ -622,30 +626,44 @@ def run_self_test() -> int:
         base_dir = root / "evolution-os"
         docs_dir = root / "docs"
         skills_dir = root / "skills"
+        self_imp_dir = root / "self_improvement"
         prompt_file = root / "system_prompt.md"
 
         docs_dir.mkdir()
         skills_dir.mkdir()
+        self_imp_dir.mkdir()
         (docs_dir / "spaces.md").write_text("# Spaces\nBuild interactive web apps.\n", encoding="utf-8")
         (docs_dir / "legacy_api.md").write_text("# Legacy API\nOld endpoint.\n", encoding="utf-8")
         (skills_dir / "search.md").write_text("# Search Skill\nv1.0\n", encoding="utf-8")
+        (self_imp_dir / "daily_notes.md").write_text("# Self Notes\nBaseline routine note.\n", encoding="utf-8")
         prompt_file.write_text("# System Prompt\nTools: cron, hooks.\n", encoding="utf-8")
 
         targets = [
             WatchTarget("docs", str(docs_dir), "docs"),
             WatchTarget("system_skills", str(skills_dir), "system_skills"),
+            WatchTarget("self_improvement", str(self_imp_dir), "self_improvement"),
             WatchTarget("system_prompt", str(prompt_file), "system_prompt"),
         ]
 
         # 1) 初始化基线
         r1 = run_check(base_dir, targets, mode="init", include_minor=False)
-        assert r1["status"] == "INITIALIZED" and r1["summary"]["scanned_files"] == 4, f"Init failed: {r1}"
+        assert r1["status"] == "INITIALIZED" and r1["summary"]["scanned_files"] == 5, f"Init failed: {r1}"
 
         # 2) 无变更应静默 NOOP
         r2 = run_check(base_dir, targets, mode="run", include_minor=False)
         assert r2["status"] == "NOOP" and r2["summary"]["total_changes"] == 0, f"NOOP failed: {r2}"
 
-        # 3) 注入 3 类真实变更：新增技能(L1)、删除旧文档(P0)、修改文档含计费/废弃 + 意外密钥脱敏测试(P0)
+        # 3) self_improvement 后台笔记含敏感词（breaking/deprecated/pricing）不得误报 P0/L1
+        (self_imp_dir / "daily_notes.md").write_text(
+            "# Self Notes\nDiscussed deprecated API, breaking change, pricing and rate limit.\n",
+            encoding="utf-8",
+        )
+        r_si = run_check(base_dir, targets, mode="dry-run", include_minor=False)
+        assert r_si["status"] == "NOOP" and r_si["summary"]["p0_count"] == 0, f"self_improvement false positive: {r_si}"
+        r_si_minor = run_check(base_dir, targets, mode="dry-run", include_minor=True)
+        assert r_si_minor["summary"]["minor_count"] == 1 and r_si_minor["summary"]["p0_count"] == 0, f"self_improvement minor check failed: {r_si_minor}"
+
+        # 4) 注入 3 类真实变更：新增技能(L1)、删除旧文档(P0)、修改文档含计费/废弃 + 意外密钥脱敏测试(P0)
         (skills_dir / "voice_bridge.md").write_text("# Voice Bridge\nNew skill for real-time voice.\n", encoding="utf-8")
         (docs_dir / "legacy_api.md").unlink()
         (docs_dir / "spaces.md").write_text(
@@ -653,23 +671,23 @@ def run_self_test() -> int:
             encoding="utf-8",
         )
 
-        # 4) dry-run 必须检出且不能修改基线
+        # 5) dry-run 必须检出且不能修改基线
         r3 = run_check(base_dir, targets, mode="dry-run", include_minor=False)
         assert r3["status"] == "CHANGES_DETECTED", f"Dry-run failed: {r3}"
         assert r3["summary"]["p0_count"] == 2, f"Expected 2 P0 alerts, got: {r3['summary']}"
         assert r3["summary"]["l1_capability_count"] == 1, f"Expected 1 L1 update, got: {r3['summary']}"
         assert "sk-test1234567890" not in json.dumps(r3), "Secret redaction failed!"
 
-        # 5) 正式 run 写入事件、队列并推进基线
+        # 6) 正式 run 写入事件、队列并推进基线
         r4 = run_check(base_dir, targets, mode="run", include_minor=False)
         assert r4["status"] == "CHANGES_DETECTED" and Path(r4["event_file"]).exists(), f"Run failed: {r4}"
         assert (base_dir / "data" / "pending_l1_queue.jsonl").exists(), "Queue file missing!"
 
-        # 6) 再次 run 必须回到 NOOP
+        # 7) 再次 run 必须回到 NOOP
         r5 = run_check(base_dir, targets, mode="run", include_minor=False)
         assert r5["status"] == "NOOP", f"Post-run NOOP failed: {r5}"
 
-        print("[PASS] watch_runtime_diff.py self-test passed all 6 assertions!")
+        print("[PASS] watch_runtime_diff.py self-test passed all 7 assertions (incl. self_improvement anti-false-positive)!")
         print(render_markdown_report(r4))
     return 0
 

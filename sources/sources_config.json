@@ -1,0 +1,72 @@
+{
+  "schema_version": "3.0",
+  "timezone": "Asia/Shanghai",
+  "layers": {
+    "L1_runtime": {
+      "enabled": true,
+      "mode": "hook_daily_zero_token",
+      "script": "scripts/watch_runtime_diff.py",
+      "targets": [
+        "~/docs",
+        "/opt/muse/skills",
+        "/opt/hatch/connectors",
+        "~/workspace/system/system_prompt.md",
+        "~/workspace/self_improvement",
+        "~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md"
+      ]
+    },
+    "L2_social_video": {
+      "enabled": true,
+      "sources": [
+        "X.com 公开技术帖",
+        "Reddit 公开社区",
+        "Hacker News",
+        "Product Hunt",
+        "YouTube 公开字幕",
+        "B站公开字幕",
+        "中英文技术专栏与公开博客"
+      ],
+      "public_only": true,
+      "single_source_circuit_breaker": true
+    },
+    "L3_open_source_cross_agent": {
+      "enabled": true,
+      "sources": [
+        "GitHub Agent Skills",
+        "MCP Servers",
+        "Claude Code / Codex / OpenClaw / Cursor / n8n / Cloudflare Agents 实战范式"
+      ]
+    },
+    "L4_vertical": {
+      "enabled": true,
+      "tracks": [
+        "A Agent 工程与系统架构前沿",
+        "B 多模态生成与自动化工作流（按需替换为你的核心赛道）",
+        "C Meta Muse 运行时与多 Agent 协同",
+        "D 领域研究治理与质量验证方法（只追方法，不构成业务执行授权）",
+        "E 模型性价比、免费额度与算力路由优化"
+      ],
+      "note": "部署 Step 2 时按用户主线自定义，Phase 2 按周复盘扩容词表"
+    },
+    "L5_inbox": {
+      "enabled": true,
+      "path": "sources/inbox/",
+      "trigger": "用户投喂 URL/长图/PDF/视频/仓库/片段 + 「投喂吸收」"
+    },
+    "L6_internal": {
+      "enabled": false,
+      "note": "配置位已建，Phase 2 并入周度健康复盘扩容"
+    }
+  },
+  "watermark": {
+    "first_scan_hours": 24,
+    "max_backtrack_hours": 72,
+    "failure_does_not_advance": true
+  },
+  "scoring": {
+    "daily_cap": 5,
+    "card_threshold": 70,
+    "archive_pool": "55-69",
+    "silent_below": 55
+  }
+}

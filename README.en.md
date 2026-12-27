@@ -7,39 +7,34 @@
 **English** | [简体中文](./README.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v2.2%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases)
+[![Version](https://img.shields.io/badge/version-v3.0%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
-[![Live Space Demo](https://img.shields.io/badge/Space%20Demo-GitHub%20Pages-e06d1b.svg)](https://sultansah.github.io/muse-evolution-os/)
+[![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> An open-source, universal **autonomous self-evolution operating system** for **Meta Muse** personal AI agents.  
-> Go far beyond single-platform X.com scraping: combine a **6-layer omni-source radar**, **4-track derivative absorption**, **5-layer zero-trust security firewall**, **7-view honest static Space UI**, **CR sandboxed verification & rollback**, and **monthly anti-entropy pruning** — all under strict human sovereignty and zero external dependencies.
+> An open-source, battle-tested **autonomous self-evolution operating system** for **Meta Muse** personal AI agents (**v3.0 Universal Edition**).  
+> Upgraded from live production Muse deployments (1,733-file L1 baselines, real trial scans, CR landings, and Step 5 full audits): fuses a **Dynamic Neural Command Graph Space UI**, a **zero-privacy Portable Installer Kit with `SHA256SUMS.txt`**, **deterministic security guardrails**, **6-layer omni-source intelligence**, **4-track derivative absorption**, and **sandboxed rollback & anti-entropy pruning** — all with zero external dependencies.
 
 ---
 
-## Why Muse Evolution OS?
+## What's New in v3.0 (Battle-Tested from Live Muse Deployments)
 
-Most DIY agent-improvement loops suffer from four bottlenecks: they only scrape one social platform, they discard cross-platform ideas that don't fit 1:1, they burn weekly LLM quota checking unchanged docs, and they only *add* rules until the agent becomes bloated.
-
-**Muse Evolution OS** solves all four out of the box:
-
-- **6-Layer Omni-Source Intelligence Radar (Beyond X.com)**
-  - **L1 · Official & Runtime Self-Introspection (Zero-Token Hook)**: Locally hashes and diffs `~/docs/`, `/opt/muse/skills/`, `/opt/hatch/connectors/`, and `~/workspace/system/system_prompt.md` — catching breaking changes, deprecations, and new capabilities 24–72h before social media with **0 LLM tokens** on no-op runs.
-  - **L2 · Multi-Platform Social & Video**: X.com, Reddit, Hacker News, Product Hunt, public YouTube/Bilibili transcripts, and open community deep dives.
-  - **L3 · Open-Source & Cross-Agent Transfer**: GitHub Skills, MCP Servers, and playbooks from Claude Code, Codex, OpenClaw, Grok Bot, Cursor, and n8n.
-  - **L4 · Self-Adapting Domain Radar**: Automatically proposes 3–5 personalized topic tracks from your existing Muse files & goals during onboarding.
-  - **L5 · Drop-In Inbox**: Paste any URL, multi-image screenshot set, PDF, video link, or snippet anytime into the dedicated side chat for instant evaluation.
-  - **L6 · Endogenous Evolution Lab**: Weekly self-audit of your own repeated corrections (Mistake Coach), manual tasks repeated ≥3×/week, and idle/wasteful crons.
-- **4-Track Absorption Engine**
-  - `Track A · Direct Adopt` · `Track B · Derivative Adaptation` (extract principles from other agent frameworks and map them to native Muse primitives) · `Track C · Knowledge Archive` · `Track D · Negative Guardrail Extraction`.
-- **5-Layer Zero-Trust Firewall**
-  - `UNTRUSTED_EXTERNAL_DATA` data/instruction isolation + offline static code/skill scanner (`scripts/static_security_scan.py`) + outbound query DLP redaction + `T1–T3` source trust tiering + `L0–L3` approval gates.
-- **7-View "Honest UI" Space Prototype**
-  - Single-file, zero-dependency HTML dashboard — try it live at **[sultansah.github.io/muse-evolution-os](https://sultansah.github.io/muse-evolution-os/)**.
-  - Keeps cards **pinned in place** when changing status under an active filter (prevents jarring jump-away mid-review), jumps & highlights related cards across filters, locks card ID/status during edits, and **never fakes backend buttons** (batches all decisions into a one-click copyable command dock).
-- **Change Request (CR) Verification, Rollback & Anti-Entropy Pruning**
-  - Pre-flight conflict scan → pre-change snapshots + `ROLLBACK.md` → sandbox Dry-Run (`hooks.dry_run`, new crons created `disabled` and tested manually first) → `D+7 / D+14 / D+30` telemetry → monthly pruning of unused skills and idle crons.
+- **Dynamic Neural Command Graph Space UI**
+  - Try it live at **[sultansah.github.io/muse-evolution-os](https://sultansah.github.io/muse-evolution-os/)** or open [`space/index.html`](./space/index.html) offline.
+  - **Living Neural Stage**: Canvas particle brain cloud, dual counter-rotating orbital tick rings, 16 interactive radial nodes (8 outer proposals + 8 inner system modules), bi-directional glowing pulse streams, spontaneous synapses, periodic full-graph activation waves, hover neighbor illumination, and click burst ripples — with a one-click **Animated / Static** toggle.
+  - **Honest Automation Taskband & 5-Panel Telemetry Deck**: Clearly distinguishes *Idle / Armed* vs *Running* (never fakes background scans), auto-computes perpetual next-run recurrence countdowns, uses `h23` midnight-safe clocks, SVG circular score rings, typewriter run logs, and live `D+7 / D+14 / D+30` observation countdowns.
+  - **10 Production UX/WebView Fixes Baked In**: Dock-safe bottom node clearance, scroll-preserving filter/search, conflict-free same-card decision replacement in the Sync Command Dock, persistent active selection across filters, honest clipboard error detection, and zero-overflow responsive mobile collapse.
+- **Portable Installer Kit + `SHA256SUMS.txt` Verification**
+  - Download `muse-evolution-os-portable-kit-v3.0.0.zip` from [Latest Release](https://github.com/SultanSah/muse-evolution-os/releases/latest) (or build your own via `scripts/package_portable_kit.py` with built-in privacy leak gate & empty `data/*.json` templates).
+  - Hand the ZIP + [`prompts/install-prompt.md`](./prompts/install-prompt.md) to any Meta Muse for guided **Step 0 (SHA-256 verify) → Step 5 (Full Acceptance Audit)** deployment.
+- **Deterministic Runtime Guardrails (Prompt → Setup)**
+  - [`scripts/checks/guardrails.py`](./scripts/checks/guardrails.py): Zero-network read-only audit of all `custom-skills/*/SKILL.md` for dangerous patterns (skipping explicit prohibition lines), MCP `--allow-write` waiver enforcement, `RUNTIME_MANIFEST.json` verification, and `data/*.json` integrity checks.
+  - [`policy/FREE_MODEL_PRIVACY_GUARDRAIL.md`](./policy/FREE_MODEL_PRIVACY_GUARDRAIL.md): Blocks sensitive tasks from routing to `:free` model providers that retain prompts for training.
+  - [`policy/MCP_SKILLS_GA_PLAN.md`](./policy/MCP_SKILLS_GA_PLAN.md): Proactive governance playbook for MCP server-delivered dynamic skills (whitelist, static scan, read-only default).
+- **L1 Anti-False-Positive Fix & Closed-Loop Space Sync**
+  - [`scripts/watch_runtime_diff.py`](./scripts/watch_runtime_diff.py): Downgrades routine `self_improvement` background notes to minor edits so keywords never trigger false P0 alerts (verified by 7 assertions in `--self-test`).
+  - [`scripts/build_space_data.py`](./scripts/build_space_data.py): Scans `custom-skills/` dynamically (never hardcodes skill counts), builds `space/space_data.json`, and performs idempotent XSS-safe state injection directly into `space/index.html`.
 
 ---
 
@@ -47,12 +42,12 @@ Most DIY agent-improvement loops suffer from four bottlenecks: they only scrape 
 
 ```mermaid
 flowchart TD
-    S["6-Layer Sources (L1 Runtime Diff / L2 Social & Video / L3 OSS & Cross-Agent / L4 Domain / L5 Drop-In / L6 Endogenous)"]
-    --> I["Zero-Trust Ingestion & 3-Tier Dedupe (Per-Source Circuit Breaker + 72h Watermark + Primary-Source Merge)"]
-    --> B["5-Layer Security Firewall + Net Value Score (0-100) + 4-Track Routing"]
-    --> U["7-View Muse Evolution Space (Honest Mode 1 Batch Sync Dock)"]
-    --> E["L0-L3 Approval Gates -> Snapshot Backup -> Sandbox Dry-Run -> Read-Back Verify"]
-    --> M["D+7/14/30 Telemetry + Weekly Meta-Tuning + Monthly Anti-Entropy Pruning + Optional Fleet Sync"]
+    S["6-Layer Sources (L1 Zero-Token Diff / L2 Social & Video / L3 OSS & Cross-Agent / L4 Domain / L5 Inbox / L6 Endogenous)"]
+    --> I["Zero-Trust Ingestion & 3-Tier Dedupe (Circuit Breaker + 72h Watermark + Primary-Source Merge)"]
+    --> B["Static Security Scan + Guardrails (guardrails.py) + 0-100 Net Value Score + 4-Track Routing"]
+    --> U["Dynamic Neural Command Graph Space (build_space_data.py Closed-Loop Sync + Mode 1 Dock)"]
+    --> E["L0-L3 Approval Gates -> Snapshots & ROLLBACK.md -> Sandbox Dry-Run -> Step 5 Audit"]
+    --> M["D+7/14/30 Telemetry + Weekly Meta-Review + Monthly Pruning + Zero-Privacy Portable Packaging"]
 ```
 
 ---
@@ -61,64 +56,89 @@ flowchart TD
 
 ```text
 muse-evolution-os/
-├── README.md                        # Chinese overview
-├── README.en.md                     # English overview (this file)
-├── LICENSE                          # MIT License
-├── .github/workflows/ci.yml         # Automated Python & Space JS CI verification
+├── README.md                            # Chinese overview
+├── README.en.md                         # English overview (this file)
+├── LICENSE                              # MIT License
+├── .github/workflows/ci.yml             # 5 Python self-tests + dogfood security scan + Neural Space JS tests
 ├── prompts/
-│   └── master-prompt.md             # Universal v2.0 Master Prompt (plug-and-play for any Muse)
-├── docs/
-│   ├── architecture.md              # Full architecture & upgrade blueprint
-│   ├── deployment-guide.md          # 4-turn automated deployment guide for Meta Muse
-│   ├── index.html                   # Live GitHub Pages build of the 7-view Space prototype
-│   └── assets/                      # Brand visual assets (3:1 banner, 16:9 hero, 1:1 avatar, ambient loop)
+│   ├── install-prompt.md                # ★ Concise Step 0 -> Step 5 installer & acceptance prompt
+│   └── master-prompt.md                 # Full architectural master prompt
+├── policy/
+│   ├── EVOLUTION_POLICY_TEMPLATE.md     # Universal policy template (merged orchestrator, schedule, gates)
+│   ├── FREE_MODEL_PRIVACY_GUARDRAIL.md  # Privacy routing guardrail against :free training retention
+│   └── MCP_SKILLS_GA_PLAN.md            # Governance plan for MCP server-delivered dynamic skills
+├── sources/
+│   ├── sources_config.json              # L1-L6 omni-source & scoring config template
+│   └── inbox/.gitkeep                   # L5 Drop-In inbox placeholder
+├── data/                                # Clean empty JSON templates (cards/intercepts/archive_pool/changes/watermark)
 ├── scripts/
-│   ├── watch_runtime_diff.py        # L1 zero-token runtime diff & P0/L1 detector (stdlib only)
-│   ├── static_security_scan.py      # Layer-2 offline static code/skill security scanner (stdlib only)
-│   └── build_space_data.py          # State aggregator & XSS-safe Space HTML builder (stdlib only)
-└── space/
-    └── index.html                   # Single-file 7-view interactive Space template
+│   ├── watch_runtime_diff.py            # L1 zero-token runtime diff (incl. self_improvement anti-false-positive)
+│   ├── checks/guardrails.py             # Deterministic runtime guardrails (skills + MCP waiver + JSON integrity)
+│   ├── static_security_scan.py          # Pre-adoption 10-rule static security firewall
+│   ├── build_space_data.py              # Live skill scanner + state aggregator + idempotent XSS-safe HTML injector
+│   ├── package_portable_kit.py          # Zero-privacy portable ZIP packager + SHA256SUMS.txt generator
+│   └── test_space_frontend.js           # Zero-dependency syntax, 16-node neural graph, queue & hydration test
+├── space/
+│   ├── index.html                       # Dynamic Neural Command Graph single-file Space UI
+│   └── NEURAL_SPACE_SPEC.md             # Full visual, animation & UX bug-fix specification
+└── docs/
+    ├── architecture.md                  # Full architecture & upgrade blueprint
+    ├── deployment-guide.md              # Step-by-step deployment guide
+    ├── index.html                       # Live GitHub Pages build (byte-identical to space/index.html)
+    └── assets/                          # Brand visual assets (banner, hero, avatar, loop)
 ```
 
 ---
 
 ## 3-Minute Quick Start
 
-### 1. Preview the 7-View Space Prototype
-- **Online**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**
-- **Offline**: Open [`space/index.html`](./space/index.html) directly in any browser (zero build step, zero CDN dependencies). Click **Load `state.json`** anytime to inspect real Muse data.
+### Option A: One-ZIP Portable Install on Any Meta Muse (Recommended)
+1. Download `muse-evolution-os-portable-kit-v3.0.0.zip` from **[Latest Release](https://github.com/SultanSah/muse-evolution-os/releases/latest)** (or generate it locally with `python3 scripts/package_portable_kit.py`).
+2. Create a dedicated side chat in Meta Muse named **`Muse Evolution OS`**, and upload the ZIP alongside [`prompts/install-prompt.md`](./prompts/install-prompt.md).
+3. Let Muse execute **Step 0 → Step 5** step-by-step, pausing after each step for your approval.
 
-### 2. Run Built-In Zero-Dependency Self-Tests
+### Option B: Preview Online & Run All 6 Built-In Tests Locally
+- **Live Neural Command Graph Demo**: **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**
+- **Run full test suite (zero dependencies)**:
 ```bash
 python3 scripts/watch_runtime_diff.py --self-test
+python3 scripts/checks/guardrails.py --self-test
 python3 scripts/static_security_scan.py --self-test
 python3 scripts/build_space_data.py --self-test
+python3 scripts/package_portable_kit.py --self-test
+node scripts/test_space_frontend.js
 ```
 
-### 3. Enable L1 Zero-Token Runtime Diff Inside Meta Muse VM
+### Runtime Commands Inside Meta Muse VM
 ```bash
-# 1. Initialize baseline manifest (zero false alerts)
+# 1. Initialize L1 baseline & dry-run verify NOOP
 python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --init
-
-# 2. Dry-run preview (read-only, ideal for hooks.dry_run)
 python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --dry-run --format markdown
 
-# 3. Production Hook command (silent NOOP on zero change; exit code 2 on P0/L1 change)
+# 2. Daily zero-token L1 Hook (silent NOOP on 0 change; exit 2 wakes triage)
 python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --run --quiet-noop --exit-code-on-change
-```
 
-### 4. Auto-Deploy Inside Any Meta Muse Instance
-1. Create a dedicated native side chat in Meta Muse named **`Muse Evolution OS`** (or **`Muse 进化中枢`**) so scheduled task reports never pollute your main chat.
-2. Upload `prompts/master-prompt.md`, `docs/architecture.md`, `space/index.html`, and `scripts/*.py` into that side chat.
-3. Follow the **4-turn deployment sequence** in [`docs/deployment-guide.md`](./docs/deployment-guide.md) to initialize directories, verify self-tests, build your private Space, run a manual 24h dry-run, and enable automations only after inspection.
+# 3. Run deterministic runtime guardrails
+python3 ~/workspace/evolution-os/scripts/checks/guardrails.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills
+
+# 4. Aggregate data + live skill count & sync into Space HTML
+python3 ~/workspace/evolution-os/scripts/build_space_data.py \
+  --base-dir ~/workspace/evolution-os \
+  --skills-dir ~/workspace/custom-skills \
+  --template ~/workspace/evolution-os/space/index.html \
+  --out-html ~/workspace/evolution-os/space/dist/index.html
+
+# 5. Build a clean, SHA-256-verified portable kit ZIP
+python3 scripts/package_portable_kit.py --version 3.0.0
+```
 
 ---
 
-## Safety & Design Guardrails
+## Safety & Sovereignty Contract
 
-- **Zero Secrets & Zero Telemetry**: All scripts use Python standard library only, make zero outbound network requests, and redact secret patterns (`API keys`, `tokens`, `private keys`) before writing diff excerpts.
-- **Human-in-the-Loop Sovereignty**: External content is strictly quarantined as data; core file edits (`L2`) and external connectors/billing/publishing (`L3`) always require explicit confirmation and pre-change rollback snapshots.
-- **Respectful Public Ingestion**: Public pages, RSS/Atom, and local runtime docs only — never bypass login walls, rate limits, or ToS.
+- **Zero External Dependencies, Zero Telemetry**: Pure Python standard library + zero-build HTML/JS, with secret redaction, XSS-safe injection, and pre-packaging privacy leak checks.
+- **Strict Data/Instruction Separation**: External sources are quarantined as `UNTRUSTED_EXTERNAL_DATA`, public-only, with per-source circuit breakers.
+- **Honest UI & Human-in-the-Loop**: Never marks unverified changes as landed or fakes live backend actions; all `L2` core edits and `L3` connectors/billing/distribution actions require explicit approval and `ROLLBACK.md` snapshots.
 
 ---
 
