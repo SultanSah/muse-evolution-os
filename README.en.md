@@ -1,9 +1,13 @@
+<p align="center">
+  <img src="./docs/assets/banner.jpg" alt="Muse Evolution OS Banner" width="100%" />
+</p>
+
 # Muse Evolution OS
 
 **English** | [简体中文](./README.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v2.1%20Universal-0f2c4c.svg)](https://github.com/SultanSah/muse-evolution-os/releases)
+[![Version](https://img.shields.io/badge/version-v2.2%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
@@ -66,7 +70,8 @@ muse-evolution-os/
 ├── docs/
 │   ├── architecture.md              # Full architecture & upgrade blueprint
 │   ├── deployment-guide.md          # 4-turn automated deployment guide for Meta Muse
-│   └── index.html                   # Live GitHub Pages build of the 7-view Space prototype
+│   ├── index.html                   # Live GitHub Pages build of the 7-view Space prototype
+│   └── assets/                      # Brand visual assets (3:1 banner, 16:9 hero, 1:1 avatar, ambient loop)
 ├── scripts/
 │   ├── watch_runtime_diff.py        # L1 zero-token runtime diff & P0/L1 detector (stdlib only)
 │   ├── static_security_scan.py      # Layer-2 offline static code/skill security scanner (stdlib only)

@@ -15,10 +15,14 @@ const repoRoot = path.resolve(__dirname, "..");
 const spaceHtmlPath = path.join(repoRoot, "space", "index.html");
 const docsHtmlPath = path.join(repoRoot, "docs", "index.html");
 
-// 1. Verify space/index.html and docs/index.html stay byte-identical
+// 1. Verify space/index.html and docs/index.html stay byte-identical and brand assets exist
 const spaceBuf = fs.readFileSync(spaceHtmlPath);
 const docsBuf = fs.readFileSync(docsHtmlPath);
 assert(spaceBuf.equals(docsBuf), "space/index.html and docs/index.html have drifted out of sync!");
+for (const asset of ["avatar.jpg", "banner.jpg", "hero.jpg", "hero-loop.mp4"]) {
+  const p = path.join(repoRoot, "docs", "assets", asset);
+  assert(fs.existsSync(p) && fs.statSync(p).size > 0, `Missing or empty brand asset: docs/assets/${asset}`);
+}
 
 // 2. Extract inline <script> and verify syntax via `node --check`
 const html = spaceBuf.toString("utf8");
@@ -70,6 +74,8 @@ function makeEl(id, val = "") {
     },
     scrollIntoView: () => {},
     focus: () => {},
+    play: () => Promise.resolve(),
+    pause: () => {},
   };
 }
 
@@ -84,7 +90,9 @@ const document = {
 };
 
 const sandbox = {
-  window: {},
+  window: {
+    matchMedia: () => ({ matches: false }),
+  },
   document,
   console,
   setTimeout: () => 1,
@@ -128,4 +136,10 @@ assert(cmd.includes("ROLLBACK_CR CR-0001"), "Rollback command missing");
 assert(cmd.includes("PROMOTE_ENDOGENOUS INT-01"), "Endogenous command missing");
 assert(cmd.includes("APPROVE_PRUNE"), "Pruning command missing");
 
-console.log("[PASS] Space HTML sync + JS syntax + 7-view render + pinned-status & batch-sync smoke tests passed!");
+// Verify ambient motion toggle works cleanly
+vm.runInContext("toggleAmbientMotion()", sandbox);
+assert(document.getElementById("motionToggleBtn").textContent.includes("静态"), "Motion toggle did not switch to static!");
+vm.runInContext("toggleAmbientMotion()", sandbox);
+assert(document.getElementById("motionToggleBtn").textContent.includes("动态"), "Motion toggle did not switch back to animated!");
+
+console.log("[PASS] Space HTML sync + brand assets + JS syntax + 7-view render + pinned-status & motion toggle tests passed!");

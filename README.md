@@ -1,9 +1,13 @@
+<p align="center">
+  <img src="./docs/assets/banner.jpg" alt="Muse Evolution OS Banner" width="100%" />
+</p>
+
 # Muse Evolution OS（Muse 进化中枢）
 
 **简体中文** | [English](./README.en.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v2.1%20Universal-0f2c4c.svg)](https://github.com/SultanSah/muse-evolution-os/releases)
+[![Version](https://img.shields.io/badge/version-v2.2%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
@@ -62,7 +66,8 @@ muse-evolution-os/
 ├── docs/
 │   ├── architecture.md              # 全景规划与架构升级方案
 │   ├── deployment-guide.md          # 4 轮全自动安装与部署详细教程
-│   └── index.html                   # GitHub Pages 在线 Space 演示页
+│   ├── index.html                   # GitHub Pages 在线 Space 演示页
+│   └── assets/                      # 品牌视觉素材（3:1 横幅 / 16:9 封面 / 1:1 头像 / 动态微光循环）
 ├── scripts/
 │   ├── watch_runtime_diff.py        # L1 运行时自省零 Token Diff 探测脚本（纯标准库）
 │   ├── static_security_scan.py      # 第 2 层离线静态代码/技能安全扫描器（纯标准库）

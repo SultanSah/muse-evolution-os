@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muse 进化中枢 · Evolution OS v2.0</title>
+  <title>Muse 进化中枢 · Evolution OS v2.2</title>
+  <link rel="icon" type="image/jpeg" href="./assets/avatar.jpg" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -13,9 +14,9 @@
       --ink: #0f172a;
       --ink-secondary: #475569;
       --ink-muted: #64748b;
-      --brand: #0f2c4c;
-      --brand-hover: #183f6b;
-      --brand-soft: #e8f0f8;
+      --brand: #0b2434;
+      --brand-hover: #133950;
+      --brand-soft: #e6f0f5;
       --accent: #d97706;
       --accent-soft: #fef3c7;
       --emerald: #047857;
@@ -65,16 +66,60 @@
 
     /* Executive Strip */
     .exec-strip {
-      background: var(--brand);
+      position: relative;
+      overflow: hidden;
+      background: #071925;
       color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      padding: 22px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
       box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(245, 180, 76, 0.22);
+    }
+
+    .exec-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .exec-bg-banner,
+    .exec-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      opacity: 0.42;
+      transition: opacity 0.3s ease;
+    }
+
+    .exec-strip.motion-off .exec-bg-video {
+      opacity: 0;
+    }
+
+    .exec-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(7, 25, 37, 0.96) 0%,
+        rgba(11, 36, 52, 0.88) 54%,
+        rgba(11, 36, 52, 0.56) 80%,
+        rgba(7, 25, 37, 0.42) 100%
+      );
+    }
+
+    .exec-strip > *:not(.exec-bg-layer) {
+      position: relative;
+      z-index: 1;
     }
 
     .brand-block {
@@ -83,19 +128,15 @@
       gap: 14px;
     }
 
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.5px;
-      color: #ffffff;
+    .brand-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1.5px solid rgba(245, 180, 76, 0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .brand-title-row {
@@ -843,9 +884,18 @@
 <body>
   <div class="app-shell">
     <!-- Global Executive Strip -->
-    <header class="exec-strip">
+    <header class="exec-strip" id="execStrip">
+      <div class="exec-bg-layer" aria-hidden="true">
+        <img class="exec-bg-banner" src="./assets/banner.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='../docs/assets/banner.jpg';}else{this.style.display='none';}" />
+        <video class="exec-bg-video" id="heroAmbientVideo" autoplay loop muted playsinline poster="./assets/banner.jpg">
+          <source src="./assets/hero-loop.mp4" type="video/mp4" />
+          <source src="../docs/assets/hero-loop.mp4" type="video/mp4" />
+        </video>
+        <div class="exec-bg-scrim"></div>
+      </div>
+
       <div class="brand-block">
-        <div class="brand-mark">M·E</div>
+        <img class="brand-avatar" src="./assets/avatar.jpg" alt="Muse Evolution OS Avatar" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='../docs/assets/avatar.jpg';}" />
         <div>
           <div class="brand-title-row">
             <h1 class="brand-title">Muse 进化中枢</h1>
@@ -884,6 +934,7 @@
       <div class="exec-actions">
         <button class="btn btn-accent" onclick="switchView('sources'); document.getElementById('dropinInput').focus();">+ 随手投喂</button>
         <button class="btn btn-ghost-dark" onclick="queueManualScan('ALL')">立即巡检</button>
+        <button class="btn btn-ghost-dark" id="motionToggleBtn" onclick="toggleAmbientMotion()" title="切换顶部横幅动态微光或纯静态">动态微光：开</button>
         <button class="btn btn-ghost-dark" onclick="document.getElementById('stateFileInput').click()">载入 state.json</button>
         <input type="file" id="stateFileInput" accept="application/json" style="display:none" onchange="importStateJson(event)" />
         <button class="btn btn-ghost-dark" onclick="exportStateJson()">导出 JSON</button>
@@ -2425,8 +2476,33 @@
     }
 
     // =========================================================================
-    // 13. Bootstrap Render
+    // 13. Ambient Header Motion Control & Bootstrap Render
     // =========================================================================
+    let ambientMotionOn = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    function applyAmbientMotion() {
+      const strip = document.getElementById("execStrip");
+      const video = document.getElementById("heroAmbientVideo");
+      const btn = document.getElementById("motionToggleBtn");
+      if (strip) strip.classList.toggle("motion-off", !ambientMotionOn);
+      if (btn) btn.textContent = ambientMotionOn ? "动态微光：开" : "静态横幅";
+      if (video) {
+        try {
+          if (ambientMotionOn) {
+            const p = video.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            video.pause();
+          }
+        } catch (e) {}
+      }
+    }
+
+    function toggleAmbientMotion() {
+      ambientMotionOn = !ambientMotionOn;
+      applyAmbientMotion();
+    }
+
     function renderAll() {
       updateKPIs();
       renderP0Alerts();
@@ -2439,6 +2515,7 @@
       renderMetaEvolution();
       renderFleet();
       renderSyncDock();
+      applyAmbientMotion();
     }
 
     renderAll();
