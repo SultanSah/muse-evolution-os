@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-self-tests:
+    name: Python Self-Tests (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run L1 runtime diff self-test
+        run: python3 scripts/watch_runtime_diff.py --self-test
+      - name: Run static security scanner self-test
+        run: python3 scripts/static_security_scan.py --self-test
+      - name: Run Space data builder self-test
+        run: python3 scripts/build_space_data.py --self-test
+      - name: Dogfood security scan on prompts and docs
+        run: |
+          python3 scripts/static_security_scan.py prompts --format markdown
+          python3 scripts/static_security_scan.py docs/architecture.md --format markdown
+          python3 scripts/static_security_scan.py docs/deployment-guide.md --format markdown
+
+  space-frontend-check:
+    name: Space HTML & JS Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Space HTML sync, JS syntax, and interaction smoke test
+        run: node scripts/test_space_frontend.js
