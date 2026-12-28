@@ -79,8 +79,8 @@ button{min-height:38px;cursor:pointer}
   background:linear-gradient(90deg,transparent,var(--gold) 24%,var(--gold-2) 50%,var(--gold) 76%,transparent);
   opacity:.65;
 }
-.cmd .wrap{position:relative;z-index:1;padding-top:26px;padding-bottom:24px}
-.cmd-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.cmd .wrap{position:relative;z-index:1;padding-top:16px;padding-bottom:20px}
+.cmd-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
 @media(min-width:761px){.cmd-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}}
 .brand-row{display:flex;align-items:flex-start;gap:14px}
 .brand-avatar{
@@ -94,10 +94,10 @@ button{min-height:38px;cursor:pointer}
   border:1.5px solid rgba(230,196,124,.55);background:linear-gradient(145deg,#0c2434,#163d54);
   box-shadow:0 6px 18px rgba(0,0,0,.42),0 0 14px rgba(230,196,124,.15);
 }
-.cmd h1{margin:0;font-family:var(--mono);font-size:clamp(24px,4.2vw,34px);letter-spacing:.05em;line-height:1.2;font-weight:700}
+.cmd h1{margin:0;font-family:var(--mono);font-size:clamp(24px,4.2vw,32px);letter-spacing:.05em;line-height:1.18;font-weight:700}
 .cmd h1 .en{font-family:var(--mono);font-size:.38em;font-weight:600;letter-spacing:.28em;color:var(--gold-2);vertical-align:middle;margin-left:10px}
-.cmd-sub{margin:7px 0 0;color:#b8c7d4;font-size:13.5px;max-width:740px;line-height:1.68}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.cmd-sub{margin:4px 0 0;color:#b8c7d4;font-size:13px;max-width:740px;line-height:1.5}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
 .badge{
   display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
   font-family:var(--mono);font-size:12px;backdrop-filter:blur(6px);
@@ -130,8 +130,8 @@ button{min-height:38px;cursor:pointer}
 
 /* 任务状态带 */
 .taskband{
-  position:relative;overflow:hidden;margin-top:16px;border:1px solid #303c47;border-radius:14px;
-  background:rgba(255,255,255,.032);padding:12px 15px 13px;
+  position:relative;overflow:hidden;margin-top:10px;border:1px solid #303c47;border-radius:14px;
+  background:rgba(255,255,255,.032);padding:9px 13px 10px;
 }
 .taskband::after{
   content:"";position:absolute;top:0;bottom:0;width:180px;left:-200px;pointer-events:none;
@@ -145,27 +145,27 @@ button{min-height:38px;cursor:pointer}
   box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:tbPulse 1.6s ease-out infinite}
 @keyframes tbPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .tb-heart{margin-left:auto;color:#c7d3de;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.tb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.tb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:7px}
 @media(max-width:1024px){.tb-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.tb-grid{grid-template-columns:1fr 1fr;gap:8px}.tb-heart{margin-left:0}}
-.tb{border:1px solid #26313b;border-radius:11px;padding:9px 11px;background:rgba(8,13,18,.62);min-width:0}
+.tb{border:1px solid #26313b;border-radius:10px;padding:7px 10px;background:rgba(8,13,18,.62);min-width:0}
 .tb-top{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;justify-content:space-between}
-.tb-top b{font-size:13px;color:#f4f6f4}
+.tb-top b{font-size:12.5px;color:#f4f6f4}
 .tb-tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;color:#c7d3de;
   border:1px solid #384654;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .tb-tag.on{color:var(--ok);border-color:rgba(74,222,128,.55)}
-.tb p{margin:6px 0 0;font-size:11.5px;line-height:1.58;color:#b2bfcc}
-.tb .tb-cd{font-family:var(--mono);font-size:11.5px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;display:inline}
+.tb p{margin:4px 0 0;font-size:11px;line-height:1.42;color:#b2bfcc}
+.tb .tb-cd{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;display:inline}
 
 /* 神经指挥舞台 */
-.stage{position:relative;height:486px;margin-top:14px}
-@media(max-width:1024px){.stage{height:470px}}
+.stage{position:relative;height:422px;margin-top:8px}
+@media(max-width:1024px){.stage{height:412px}}
 #neuralCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nodes{position:absolute;inset:0}
 .node{
-  position:absolute;transform:translate(-50%,-50%);width:172px;text-align:left;
-  background:rgba(9,14,19,.9);border:1px solid #35434f;border-radius:11px;
-  padding:7px 11px;color:var(--ink);backdrop-filter:blur(4px);will-change:transform;
+  position:absolute;transform:translate(-50%,-50%);width:170px;text-align:left;
+  background:rgba(9,14,19,.9);border:1px solid #35434f;border-radius:10px;
+  padding:5px 10px;color:var(--ink);backdrop-filter:blur(4px);will-change:transform;
   transition:border-color .2s,box-shadow .25s,background .2s;
   animation:nodeBreath 3.8s ease-in-out infinite;
 }
@@ -214,12 +214,12 @@ button{min-height:38px;cursor:pointer}
 @media(max-width:1024px){.node{width:144px;padding:7px 9px}.node.inner{width:120px}.node-title{font-size:11.5px}}
 
 .core{
-  position:absolute;left:50%;top:50%;width:164px;height:164px;border-radius:50%;border:0;cursor:pointer;
+  position:absolute;left:50%;top:50%;width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;
   transform:translate(-50%,-50%);color:#06090c;text-align:center;padding:0;z-index:4;
   background:radial-gradient(circle at 50% 38%,#ffffff,#e6ebe8 56%,#b7c4cc 84%,#8b9aa6);
   animation:corePulse 3.8s ease-in-out infinite,coreGlow 3.8s ease-in-out infinite;
 }
-@media(max-width:1024px){.core{width:154px;height:154px}}
+@media(max-width:1024px){.core{width:142px;height:142px}}
 @keyframes corePulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
 @keyframes coreGlow{
   0%,100%{box-shadow:0 0 42px rgba(255,255,255,.42),0 0 116px rgba(230,196,124,.16),inset 0 0 30px rgba(0,0,0,.14)}
@@ -1612,8 +1612,8 @@ function layout(){
   mobile = iw <= 760;
   var outer = defs.filter(function(d){return d.ring === "outer";});
   var inner = defs.filter(function(d){return d.ring === "inner";});
-  var rxO = iw > 1024 ? 41.5 : 40, ryO = 38;
-  var rxI = iw > 1024 ? 24.5 : 24, ryI = 24;
+  var rxO = iw > 1024 ? 41.5 : 40, ryO = 36.5;
+  var rxI = iw > 1024 ? 25 : 24, ryI = 22.5;
   var stepO = 360 / Math.max(1, outer.length);
   var stepI = 360 / Math.max(1, inner.length);
   outer.forEach(function(d, i){
