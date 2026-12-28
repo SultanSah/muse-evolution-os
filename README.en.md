@@ -16,9 +16,18 @@
 > An open-source, battle-tested **autonomous self-evolution operating system** for **Meta Muse** personal AI agents (**v3.1 Production-Audited Universal Edition**).  
 > Upgraded from live production Muse deployments (1,733-file L1 baselines, real trial scans, CR landings, and Step 5 full audits): fuses a **Dynamic Neural Command Graph Space UI**, a **zero-privacy Portable Installer Kit with `SHA256SUMS.txt`**, **deterministic security guardrails**, **6-layer omni-source intelligence**, **4-track derivative absorption**, and **sandboxed rollback & anti-entropy pruning** — all with zero external dependencies.
 
+> [!TIP]
+> ### 2-Step Quick Start (Plug-and-Play for Any Meta Muse)
+> 1. **Preview Live Demo**: Open the interactive Dynamic Neural Command Graph Space → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**
+> 2. **One-ZIP Auto-Install**: Download **[`muse-evolution-os-portable-kit-v3.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v3.1.0/muse-evolution-os-portable-kit-v3.1.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and paste this starter message:
+>
+> ```text
+> Please unzip the attached muse-evolution-os-portable-kit-v3.1.0.zip, read INSTALL_PROMPT.md inside it, and install & verify Muse Evolution OS step by step from Step 0 through Step 5. Pause after each step with a 3-column status report and wait for my approval—do not skip steps or enable scheduled automations early.
+> ```
+
 ---
 
-## What's New in v3.0 (Battle-Tested from Live Muse Deployments)
+## What's New in v3.1 (Battle-Tested & Production-Audited)
 
 - **Dynamic Neural Command Graph Space UI**
   - Try it live at **[sultansah.github.io/muse-evolution-os](https://sultansah.github.io/muse-evolution-os/)** or open [`space/index.html`](./space/index.html) offline.
@@ -94,11 +103,11 @@ muse-evolution-os/
 ## 3-Minute Quick Start
 
 ### Option A: One-ZIP Portable Install on Any Meta Muse (Recommended)
-1. Download `muse-evolution-os-portable-kit-v3.1.0.zip` from **[Latest Release](https://github.com/SultanSah/muse-evolution-os/releases/latest)** (or generate it locally with `python3 scripts/package_portable_kit.py`).
-2. Create a dedicated side chat in Meta Muse named **`Muse Evolution OS`**, and upload the ZIP alongside [`prompts/install-prompt.md`](./prompts/install-prompt.md).
+1. Download **[`muse-evolution-os-portable-kit-v3.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v3.1.0/muse-evolution-os-portable-kit-v3.1.0.zip)** directly (or check [Latest Release](https://github.com/SultanSah/muse-evolution-os/releases/latest) / build locally with `python3 scripts/package_portable_kit.py`).
+2. Create a dedicated side chat in Meta Muse named **`Muse Evolution OS`**, upload the ZIP (which already bundles `INSTALL_PROMPT.md` and `SHA256SUMS.txt`), and paste the starter message from the top callout above.
 3. Let Muse execute **Step 0 → Step 5** step-by-step, pausing after each step for your approval.
 
-### Option B: Preview Online & Run All 6 Built-In Tests Locally
+### Option B: Preview Online & Run All 7 Built-In Tests Locally
 - **Live Neural Command Graph Demo**: **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**
 - **Run all 7 built-in tests & full Step 0 → Step 5 E2E simulation (zero dependencies)**:
 ```bash

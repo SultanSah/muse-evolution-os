@@ -16,9 +16,18 @@
 > 一套面向 **Meta Muse** 的**开源通用自主进化操作系统（v3.1 生产核验版）**。  
 > 经过真实 Meta Muse 实例从 Step 0 验包、L1 1,733 文件基线、首轮试扫落地 CR 到 Step 5 全面核验的闭环实战反哺，融合 **全动态神经指挥图 Space × 零隐私可移植安装包（SHA-256 验包）× 确定性护栏套件 × 六维全域采集 × 四轨衍生吸收 × 沙盒回滚与反熵增剪枝**，开箱即用、零第三方依赖。
 
+> [!TIP]
+> ### 2 步极速上手（任意 Meta Muse 通用）
+> 1. **在线预览效果**：直接打开全动态神经指挥图 Space 演示 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**
+> 2. **一键自动安装**：直接下载可移植安装包 **[`muse-evolution-os-portable-kit-v3.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v3.1.0/muse-evolution-os-portable-kit-v3.1.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后直接复制发送下面这句话即可：
+>
+> ```text
+> 请解压我上传的 muse-evolution-os-portable-kit-v3.1.0.zip，读取包内的 INSTALL_PROMPT.md，严格按 Step 0 → Step 5 分步为我安装与验收「Muse 进化中枢 OS」。每步完成后停下用三栏汇报并等我拍板，不要跳步，也不要提前开启定时任务。
+> ```
+
 ---
 
-## v3.0 核心升级亮点（源自真实 Muse 部署反哺）
+## v3.1 核心升级亮点（源自真实 Muse 部署与全量核验反哺）
 
 - **全动态神经指挥图 Space（Live Demo）**
   - 打开 **[在线神经指挥图演示](https://sultansah.github.io/muse-evolution-os/)** 或本地直接双击 [`space/index.html`](./space/index.html) 体验：
@@ -61,7 +70,7 @@ muse-evolution-os/
 ├── LICENSE                              # MIT 开源协议
 ├── .github/workflows/ci.yml             # 5 套 Python 自测 + 安全狗食测试 + Space 前端与水合测试 CI
 ├── prompts/
-│   ├── install-prompt.md                # ★ v3.0 精简 6 步实操安装与验收 Prompt（Step 0 → Step 5）
+│   ├── install-prompt.md                # ★ v3.1 精简 6 步实操安装与验收 Prompt（Step 0 → Step 5）
 │   └── master-prompt.md                 # 完整版一键部署主 Prompt
 ├── policy/
 │   ├── EVOLUTION_POLICY_TEMPLATE.md     # 进化方针模板（合并总管层/节奏/阈值/L4/审批门）
@@ -94,8 +103,8 @@ muse-evolution-os/
 ## 3 分钟快速上手
 
 ### 方式 A：直接下载可移植安装包发给你的 Meta Muse（最推荐）
-1. 前往 **[Latest Release](https://github.com/SultanSah/muse-evolution-os/releases/latest)** 下载 `muse-evolution-os-portable-kit-v3.1.0.zip`（或本地运行 `python3 scripts/package_portable_kit.py` 自行打包）。
-2. 在 Meta Muse 中新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 与 [`prompts/install-prompt.md`](./prompts/install-prompt.md)。
+1. 直接点击下载 **[`muse-evolution-os-portable-kit-v3.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v3.1.0/muse-evolution-os-portable-kit-v3.1.0.zip)**（或前往 [Latest Release](https://github.com/SultanSah/muse-evolution-os/releases/latest) / 本地运行 `python3 scripts/package_portable_kit.py` 自行打包）。
+2. 在 Meta Muse 中新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP（包内已包含 `INSTALL_PROMPT.md` 与 `SHA256SUMS.txt`），发送顶部提示框中的一句话开场指令即可。
 3. 让 Muse 严格按 **Step 0 → Step 5** 分步执行（每步停下汇报并等待你拍板），即可自动完成验包、L1 建基线、护栏巡检、私有神经指挥图 Space 搭建、首轮试扫与全面验收。
 
 ### 方式 B：在线预览与本地全套自测（纯标准库，零依赖）
