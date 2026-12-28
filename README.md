@@ -7,43 +7,120 @@
 **简体中文** | [English](./README.en.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v3.1%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
+[![Version](https://img.shields.io/badge/version-v4.0%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
 [![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> 一套面向 **Meta Muse** 的**开源通用自主进化操作系统（v3.1 生产核验版）**。  
-> 经过真实 Meta Muse 实例从 Step 0 验包、L1 1,733 文件基线、首轮试扫落地 CR 到 Step 5 全面核验的闭环实战反哺，融合 **全动态神经指挥图 Space × 零隐私可移植安装包（SHA-256 验包）× 确定性护栏套件 × 六维全域采集 × 四轨衍生吸收 × 沙盒回滚与反熵增剪枝**，开箱即用、零第三方依赖。
+> 一套面向 **Meta Muse** 的**开源通用自主进化操作系统（v4.0 旗舰双主题 · 原生 Hatch Hook 版）**。  
+> 融合 **双主题极境神经指挥图（曜石金轨 × 翡翠瓷韵）+ `⌘K` 全局检索 × Meta Muse 原生零 Token Hatch Hook × 一键五项体检 `doctor.py` × 无损平滑升级三条铁律 × 零隐私可移植安装包（SHA-256 验包）× 确定性安全护栏与可回滚台账**，纯 Python 标准库 + 单文件零构建前端，开箱即用。
 
 > [!TIP]
 > ### 2 步极速上手（任意 Meta Muse 通用）
-> 1. **在线预览效果**：直接打开全动态神经指挥图 Space 演示 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**
-> 2. **一键自动安装**：直接下载可移植安装包 **[`muse-evolution-os-portable-kit-v3.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v3.1.0/muse-evolution-os-portable-kit-v3.1.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后直接复制发送下面这句话即可：
+> 1. **在线体验旗舰双主题指挥图**：直接打开 **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角一键切换 **曜石暗黑 / 翡翠浅色**，按 `Ctrl+K` / `⌘K` 体验全局指挥检索）。
+> 2. **一键自动安装**：直接下载可移植安装包 **[`muse-evolution-os-portable-kit-v4.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.0/muse-evolution-os-portable-kit-v4.0.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送下面这句话即可：
 >
 > ```text
-> 请解压我上传的 muse-evolution-os-portable-kit-v3.1.0.zip，读取包内的 INSTALL_PROMPT.md，严格按 Step 0 → Step 5 分步为我安装与验收「Muse 进化中枢 OS」。每步完成后停下用三栏汇报并等我拍板，不要跳步，也不要提前开启定时任务。
+> 请解压我上传的 muse-evolution-os-portable-kit-v4.0.0.zip，读取包内的 INSTALL_PROMPT.md（或参考 docs/MUSE-INSTALL.md），严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v4.0」。每步完成后停下用三栏汇报并等我拍板，不要跳步，也不要提前开启定时任务。
 > ```
 
 ---
 
-## v3.1 核心升级亮点（源自真实 Muse 部署与全量核验反哺）
+## 4 种安装与使用方式怎么选？
 
-- **全动态神经指挥图 Space（Live Demo）**
-  - 打开 **[在线神经指挥图演示](https://sultansah.github.io/muse-evolution-os/)** 或本地直接双击 [`space/index.html`](./space/index.html) 体验：
-  - **活体神经舞台**：Canvas 粒子脑云呼吸旋转 + 双刻度轨道环反向转动 + 16 枚双环放射交互节点（外圈提案卡 + 内圈 L1–L5/CR/技能库/自动化）+ 双向脉冲流 + 随机生长突触 + 周期全图激活波 + 悬停邻居点亮与点击涟漪爆发（右上角支持一键切换「全动态 / 静态省电」）。
-  - **诚实自动化状态带 & 5 栏遥测面板**：明确区分「待命」与「执行中」（绝不假装在跑），内置周期自动推算的永不过期倒计时、午夜 `00:` 制实时时钟、SVG 圆形评分环、运行日志打字机与 D+7/D+14/D+30 观测倒计时。
-  - **10 项 WebView/移动端实测修复内置**：底部节点避让指令坞、筛选/搜索不瞬移、同卡改选决策自动替换防冲突、跨筛选保留选中态、剪贴板失败不假报成功、移动端两列自适应零溢出。
-- **开箱即用可移植安装包（Portable Kit + SHA-256 验包）**
-  - 在 [Releases](https://github.com/SultanSah/muse-evolution-os/releases/latest) 直接下载 `muse-evolution-os-portable-kit-v3.1.0.zip`，连同 [`prompts/install-prompt.md`](./prompts/install-prompt.md) 发给任意 Meta Muse，即可按 **Step 0（SHA-256 验包）→ Step 5（全面对账验收）** 自动部署；
-  - 任何用户也可运行 `python3 scripts/package_portable_kit.py` 一键重打包最新的零隐私校验包（内置隐私防泄漏门禁与空 `data/*.json` 模板）。
-- **确定性运行时护栏套件（Prompt → Setup 实测沉淀）**
-  - [`scripts/checks/guardrails.py`](./scripts/checks/guardrails.py)：离线只读巡检全部 `custom-skills/*/SKILL.md` 危险模式（自动忽略禁止/反例行）、核查 MCP 写权限是否带 `waiver`、校验 `RUNTIME_MANIFEST.json` 与 `data/*.json` 完整性；
-  - [`policy/FREE_MODEL_PRIVACY_GUARDRAIL.md`](./policy/FREE_MODEL_PRIVACY_GUARDRAIL.md)：禁止敏感任务路由至可能留存训练的 `:free` 通道；
-  - [`policy/MCP_SKILLS_GA_PLAN.md`](./policy/MCP_SKILLS_GA_PLAN.md)：针对 MCP 服务器动态下发技能的前置来源白名单与只读默认治理预案。
-- **L1 零 Token 自省防误报 & 数据—页面闭环同步**
-  - [`scripts/watch_runtime_diff.py`](./scripts/watch_runtime_diff.py)：实测修复 `self_improvement` 后台笔记关键词误报 P0 的问题，内置 `--close-pending` 一键研判关闭队列并写审计日志（8 项回归断言）；
-  - [`scripts/build_space_data.py`](./scripts/build_space_data.py)：实时扫描技能目录（不写死技能数），聚合 `data/*.json` 输出 `space/space_data.json` 并以幂等、防 XSS 方式直接注入 `space/index.html`，彻底闭合“只刷数据页面不更新”的缺口。
+| 适用场景 | 推荐入口 | 核心特点 | 一句话怎么做 |
+| :--- | :--- | :--- | :--- |
+| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v4.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.0/muse-evolution-os-portable-kit-v4.0.0.zip) | 离线单包 + `SHA256SUMS.txt` 验包 + 纯 Unix LF + 零隐私空数据模板 | 上传 ZIP 给 Muse，复制顶部提示词按 Step 0 → Step 5 逐步确认 |
+| **对话式零命令安装（从源码装）** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | 场景自动探测 + 每轮仅 1–2 个通俗问题 + 默认配好零 Token Hatch Hook | 直接把 `docs/MUSE-INSTALL.md` 链接或全文发给 Muse 即可 |
+| **老用户无损升级（v2 / v3 → v4.0）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | 100% 保留历史 `data/`、`EVOLUTION_POLICY.md`、`sources_config.json` 与快照 | 复制下方升级指令给 Muse，升级完自动跑 `doctor.py` 五项验收 |
+| **开发者本地测试与二开重打包** | 克隆本仓库 | 纯标准库零依赖，8 项本地全链路测试 + 一键打包校验 ZIP | 跑 `scripts/test_e2e_pipeline.py` 与 `node scripts/test_space_frontend.js` |
+
+---
+
+## 旗舰双主题视觉实景（曜石金轨 Dark × 翡翠瓷韵 Light）
+
+> 以下 4 张均为 [线上真实 GitHub Pages](https://sultansah.github.io/muse-evolution-os/) 1280×800 实景截取，0 报错、0 遮挡；单文件内置双主题实时切换与 `localStorage` 持久化。
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./docs/assets/ui-neural-dark.jpg"><img src="./docs/assets/ui-neural-dark.jpg" alt="曜石金轨暗黑神经指挥图" width="100%" /></a><br/>
+      <strong>曜石金轨（Obsidian Gold · 暗黑）</strong><br/>
+      <sub>深邃坐标网格 + 金银粒子脑云 + 双刻度反向轨道环 + 16 枚放射交互节点</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="./docs/assets/ui-neural-light.jpg"><img src="./docs/assets/ui-neural-light.jpg" alt="翡翠瓷韵浅色神经指挥图" width="100%" /></a><br/>
+      <strong>翡翠瓷韵（Porcelain Jade · 浅色）</strong><br/>
+      <sub>温润青瓷网格 + 水墨玉色星图 Canvas + 暖金聚焦环，日间久看不累眼</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="./docs/assets/ui-triage-cards.jpg"><img src="./docs/assets/ui-triage-cards.jpg" alt="提案分诊台 Before/After 对比与悬浮指令坞" width="100%" /></a><br/>
+      <strong>提案分诊台 · Before / After 演进对比</strong><br/>
+      <sub>SVG 圆形评分环 + 左右双栏改造对比 + 底部悬浮同步指令坞实时汇总</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="./docs/assets/ui-palette-dark.jpg"><img src="./docs/assets/ui-palette-dark.jpg" alt="Ctrl+K 全局指挥检索面板" width="100%" /></a><br/>
+      <strong><code>⌘K</code> 全局指挥检索面板（Spotlight）</strong><br/>
+      <sub>一键直达全部提案卡、L1–L6 信源、CR 台账、自定义技能与快捷动作</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## v4.0 核心升级亮点（深度适配 Meta Muse × 旗舰级美学重构）
+
+- **1. 双主题极境视觉美学 + `⌘K` 全局指挥检索 + Before / After 对比卡**
+  - [`space/index.html`](./space/index.html) 完整手工精调两套独立色彩、网格底纹与实时双调色板 Canvas（**曜石金轨暗黑** ↔ **翡翠瓷韵浅色**），右上角一键切换并自动记忆偏好；
+  - 新增 **`Ctrl+K` / `⌘K` 全局检索命令面板**，键盘 `↑↓` / `Enter` / `Esc` 毫秒级直达任意提案卡、L1–L6 模块、CR 台账、自定义技能，或直接触发主题切换、动效开关、`doctor.py` 体检指令与 L5 投喂；
+  - 每张提案卡升级左缘状态光带与展开式 **BEFORE（现状）vs AFTER（采纳后变化）** 并排视觉对比卡，决策一目了然；
+  - 完整保留首屏零遮挡布局、诚实自动化状态带、永不过期周期倒计时、同卡决策去冲突、实机空态不泄演示数据与 `javascript:` URI 防 XSS 护栏。
+- **2. Meta Muse 原生零 Token Hatch Hook 套件（`ops/muse-hook/`）**
+  - 原生对接 Meta Muse `$HATCH_HOOK_RUNTIME`（`silent` / `wake` / `log`），内置两套可直接安装的零 Token 巡检 Hook：
+    - [`ops/muse-hook/evolution-l1-hook.sh`](./ops/muse-hook/evolution-l1-hook.sh)：执行 L1 运行时自省，无变更时调 `silent` **零 Token 空转**，真变更时按指纹做 **300 秒冷却去重**后 `wake` 唤醒；支持 **连续 5 次异常自报**防止静默假死；
+    - [`ops/muse-hook/evolution-guardrails-hook.sh`](./ops/muse-hook/evolution-guardrails-hook.sh)：离线只读巡检技能安全、MCP `waiver` 与 JSON 完整性，无告警静默、有告警精确唤醒（绝不擅自删除用户技能）。
+  - 配套定义模板（`*.definition.json` 默认 `"enabled": false`，先干跑验证再由用户拍板开启）与独立沙盒干跑模式 `HATCH_HOOK_DRY_RUN=1`。
+- **3. 一键五项健康体检与云电脑重启自检 CLI（`scripts/doctor.py`）**
+  - 运行 `python3 scripts/doctor.py` 1 秒输出 5 项硬核体检结果（支持 `markdown` / `json`），既做安装 Step 5 验收，也做 Meta Muse VM 重启后的恢复核验：
+    1. `workspace_tree`：持久目录结构完整性（强制拦截误放 `/tmp`）；
+    2. `l1_baseline`：`RUNTIME_MANIFEST.json` 真实 `entries` 计数 + 未闭环 `pending` 队列数；
+    3. `guardrails`：调用 `scripts/checks/guardrails.py` 实扫技能、MCP 与 `data/*.json`；
+    4. `space_sync`：核验 `space_data.json` 与注入版 `space/dist/index.html` 同步状态；
+    5. `hatch_hook`：核验 L1 Hatch Hook 存在性、纯 Unix LF（零 CRLF）与可执行位。
+- **4. 对话式引导安装手册 + 无损升级保障（`docs/MUSE-INSTALL.md` & `.gitattributes`）**
+  - [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) 内置 **Scene 0 自动探测（全新安装 / 旧版无损升级 / 体检修 Hook）** 与「每轮最多问 1–2 个通俗问题」对话节奏，同时附带可选 **Muse App Spaces 原生直连模式**（`ctx.agent.spawnTask` / `getChangeStamp`）设计说明；
+  - 仓库根目录加入 [`.gitattributes`](./.gitattributes)，全链路永久锁定 `.sh` / `.py` / `.js` / `.html` / `.json` / `.md` 为 Unix LF，彻底消灭跨平台 CRLF 坑。
+- **5. 历经实战验证的确定性安全与 L1 自省底座**
+  - [`scripts/watch_runtime_diff.py`](./scripts/watch_runtime_diff.py)（含 `self_improvement` 防误报 + `--close-pending` 闭环）、[`scripts/checks/guardrails.py`](./scripts/checks/guardrails.py)、[`scripts/static_security_scan.py`](./scripts/static_security_scan.py)、[`scripts/build_space_data.py`](./scripts/build_space_data.py) 与 [`scripts/package_portable_kit.py`](./scripts/package_portable_kit.py) 均通过 100% 自动化单测与 Step 0 → Step 5 端到端实景回归。
+
+---
+
+## 3 分钟日常使用指南
+
+| 频率 | 你只需要做什么 | 系统背后在做什么 |
+| :--- | :--- | :--- |
+| **每天（0 秒打扰）** | 什么都不用做 | `evolution-l1-hook.sh` 定时零 Token 自省：无真变更静默跳过；遇 P0/能力升级才在旁聊唤醒你 |
+| **随时（10 秒）** | 看到好帖子/仓库/论文，点 Space 右上角 **`+ 随手投喂`** 或直接丢进旁聊 | L5 投喂通道自动记录到 `sources/inbox/`，静默完成去重、安全扫描与 100 分净价值评分 |
+| **每周 1–2 次（2 分钟）** | 打开神经指挥图 Space（按 `⌘K` 秒搜），看 **Before / After** 对比并点选决策 → 点底部 **`一键复制指令`** 发回旁聊 | Mode 1 批量接收你的全部决策，按 L0–L3 审批门先做快照与 `ROLLBACK.md` 再沙盒落地，绝不越权 |
+| **VM 重启 / 升级后（5 秒）** | 在旁聊说「跑一下进化中枢体检」或执行 `python3 scripts/doctor.py` | 1 秒核验持久目录、L1 基线、护栏、Space 同步与 Hatch Hook 5 项全绿 |
+
+---
+
+## 老用户无损升级（三条铁律）
+
+如果你已经装过 `v2.x` 或 `v3.x` 版本的 Muse 进化中枢，**严禁删除 `~/workspace/evolution-os/` 重装**！升级遵循三条不可逾越的铁律：
+1. **数据零损**：绝不覆盖 `data/*.json`、`data/*.jsonl`、`policy/RUNTIME_MANIFEST.json` 与 `snapshots/`；
+2. **偏好零损**：绝不覆盖用户已定制的 `policy/EVOLUTION_POLICY.md` 与 `sources/sources_config.json`；
+3. **只替换代码与模板**：仅更新 `scripts/`、`space/index.html`、`ops/muse-hook/` 与文档，随后重新执行 `build_space_data.py` 与 `doctor.py` 验收即可。
+
+直接把下面这句话发给你的 Meta Muse 即可一键完成无损升级：
+
+```text
+请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v4.0（仓库 https://github.com/SultanSah/muse-evolution-os 或我刚上传的 v4.0.0 安装包）。请严格遵循 docs/MUSE-INSTALL.md 中的「三条无损升级铁律」：绝不覆盖我的 data/、policy/EVOLUTION_POLICY.md、sources/sources_config.json 和 snapshots/，仅升级 scripts/、space/index.html 与 ops/muse-hook/，升级后帮我干跑 HATCH_HOOK_DRY_RUN=1 并运行 scripts/doctor.py 汇报 5 项体检结果。
+```
 
 ---
 
@@ -51,11 +128,11 @@
 
 ```mermaid
 flowchart TD
-    S["六维全域源 (L1零Token Diff / L2社交视频 / L3开源跨Agent / L4垂类雷达 / L5投喂Inbox / L6内生体检)"]
+    S["六维全域源 (L1原生Hatch Hook / L2社交视频 / L3开源跨Agent / L4垂类雷达 / L5投喂Inbox / L6内生体检)"]
     --> I["零信任采集与三层复合去重 (单源熔断 + 72h水位续跑 + 一手溯源)"]
-    --> B["静态安全扫描 + 确定性护栏(guardrails.py) + 100分净价值路由 + 四轨分流"]
-    --> U["全动态神经指挥图 Space (build_space_data.py 闭环注入 + Mode 1 指令坞)"]
-    --> E["L0-L3 分级审批 -> 快照与 ROLLBACK.md -> 沙盒 Dry-Run -> Step 5 全面核验"]
+    --> B["静态安全防火墙 + 确定性护栏(guardrails.py) + 100分净价值路由 + 四轨分流"]
+    --> U["双主题神经指挥图 Space (曜石金轨/翡翠瓷韵 + ⌘K检索 + Before/After对比 + 指令坞)"]
+    --> E["L0-L3 分级审批 -> 快照与 ROLLBACK.md -> 沙盒 Dry-Run -> doctor.py 五项体检"]
     --> M["D+7/14/30 观测 + 周度元复盘 + 月度反熵增剪枝 + 零隐私可移植重打包"]
 ```
 
@@ -65,13 +142,21 @@ flowchart TD
 
 ```text
 muse-evolution-os/
-├── README.md                            # 中文总览
-├── README.en.md                         # English Overview
+├── README.md                            # 中文旗舰总览
+├── README.en.md                         # English Flagship Overview
 ├── LICENSE                              # MIT 开源协议
-├── .github/workflows/ci.yml             # 5 套 Python 自测 + 安全狗食测试 + Space 前端与水合测试 CI
+├── .gitattributes                       # 永久锁定 Unix LF，杜绝跨平台 CRLF 陷阱
+├── .github/workflows/ci.yml             # Python 3.10/3.12 全套测试 + bash -n + 安全自测 + Node 前端测试 CI
 ├── prompts/
-│   ├── install-prompt.md                # ★ v3.1 精简 6 步实操安装与验收 Prompt（Step 0 → Step 5）
+│   ├── install-prompt.md                # ★ v4.0 精简 6 步安装与验收 Prompt（Step 0 → Step 5）
 │   └── master-prompt.md                 # 完整版一键部署主 Prompt
+├── ops/
+│   └── muse-hook/                       # ★ Meta Muse 原生零 Token Hatch Hook 套件
+│       ├── README.md                    # 3 步安装、HATCH_HOOK_DRY_RUN 干跑与重启恢复说明
+│       ├── evolution-l1-hook.sh         # L1 自省 Hook（silent 零消耗 + 300s 冷却 + 5 次异常自报）
+│       ├── evolution-l1-hook.definition.json
+│       ├── evolution-guardrails-hook.sh # 确定性护栏巡检 Hook（只读告警，绝不误删用户技能）
+│       └── evolution-guardrails-hook.definition.json
 ├── policy/
 │   ├── EVOLUTION_POLICY_TEMPLATE.md     # 进化方针模板（合并总管层/节奏/阈值/L4/审批门）
 │   ├── FREE_MODEL_PRIVACY_GUARDRAIL.md  # 免费模型通道隐私护栏（敏感任务禁走 :free）
@@ -85,63 +170,65 @@ muse-evolution-os/
 │   ├── checks/guardrails.py             # 确定性护栏巡检（技能扫描 + MCP waiver + JSON 完整性）
 │   ├── static_security_scan.py          # 采纳前 10 规则静态安全防火墙
 │   ├── build_space_data.py              # 聚合真实数据 + 实扫技能数 + 防 XSS 注入 Space 页面
-│   ├── package_portable_kit.py          # 一键打包零隐私可移植安装包 + 生成 SHA256SUMS.txt（强制 Unix LF）
-│   ├── test_e2e_pipeline.py             # Step 0 → Step 5 全链路端到端实景集成测试
-│   └── test_space_frontend.js           # Node 零依赖前端语法、空态/水合、防 XSS 与零 404 回归测试
+│   ├── doctor.py                        # ★ 一键五项健康体检与云电脑重启恢复自检 CLI
+│   ├── package_portable_kit.py          # 一键打包零隐私可移植 ZIP + SHA256SUMS.txt（含 Hatch Hook）
+│   ├── test_e2e_pipeline.py             # Step 0 → Step 5 + Hatch Hook + doctor 5/5 端到端集成测试
+│   └── test_space_frontend.js           # Node 零依赖双主题、⌘K、Before/After、空态/水合与防 XSS 回归测试
 ├── space/
-│   ├── index.html                       # 全动态神经指挥图单文件 Space（支持数据注入与离线演示）
-│   └── NEURAL_SPACE_SPEC.md             # 神经指挥图视觉、动效与 10 项避坑规范
+│   ├── index.html                       # 双主题全动态神经指挥图单文件 Space（支持离线演示与真实注入）
+│   └── NEURAL_SPACE_SPEC.md             # 神经指挥图双主题美学、动效与交互规范
 └── docs/
+    ├── MUSE-INSTALL.md                  # ★ 对话式场景探测安装 + 无损升级三条铁律 + App Space 说明
     ├── architecture.md                  # 全景规划与架构升级方案
     ├── deployment-guide.md              # 详细部署手册
     ├── index.html                       # GitHub Pages 在线演示（与 space/index.html 字节一致）
-    └── assets/                          # 品牌视觉素材（3:1 横幅 / 16:9 封面 / 1:1 头像 / 动态循环）
+    └── assets/                          # 品牌视觉素材 + 4 张线上真实双主题 UI 截图
 ```
 
 ---
 
-## 3 分钟快速上手
+## 本地全套自动化验收与常用运行命令
 
-### 方式 A：直接下载可移植安装包发给你的 Meta Muse（最推荐）
-1. 直接点击下载 **[`muse-evolution-os-portable-kit-v3.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v3.1.0/muse-evolution-os-portable-kit-v3.1.0.zip)**（或前往 [Latest Release](https://github.com/SultanSah/muse-evolution-os/releases/latest) / 本地运行 `python3 scripts/package_portable_kit.py` 自行打包）。
-2. 在 Meta Muse 中新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP（包内已包含 `INSTALL_PROMPT.md` 与 `SHA256SUMS.txt`），发送顶部提示框中的一句话开场指令即可。
-3. 让 Muse 严格按 **Step 0 → Step 5** 分步执行（每步停下汇报并等待你拍板），即可自动完成验包、L1 建基线、护栏巡检、私有神经指挥图 Space 搭建、首轮试扫与全面验收。
-
-### 方式 B：在线预览与本地全套自测（纯标准库，零依赖）
-- **在线体验全动态神经指挥图**：**[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**
-- **一键运行全部 7 项自动化自测与端到端集成测试**：
+### 一键运行全部 8 项自动化测试（纯标准库，零依赖）
 ```bash
 python3 scripts/watch_runtime_diff.py --self-test
 python3 scripts/checks/guardrails.py --self-test
 python3 scripts/static_security_scan.py --self-test
 python3 scripts/build_space_data.py --self-test
+python3 scripts/doctor.py --self-test
 python3 scripts/package_portable_kit.py --self-test
 python3 scripts/test_e2e_pipeline.py
 node scripts/test_space_frontend.js
 ```
 
-### 常用运行命令（Meta Muse VM 内）
+### Meta Muse VM 内常用命令
 ```bash
 # 1. 初始化 L1 基线并干跑验证 NOOP
 python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --init
 python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --dry-run --format markdown
 
-# 2. L1 每日 Hook 命令（无变更静默 0 输出，有效变更退出码 2 唤醒；研判后 --close-pending 清零）
-python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --run --quiet-noop --exit-code-on-change
+# 2. 原生 Hatch Hook 离线干跑验证（不修改任何状态，验证 0 Token silent 输出）
+HATCH_HOOK_DRY_RUN=1 bash ~/hooks/scripts/evolution-l1-hook.sh
+HATCH_HOOK_DRY_RUN=1 bash ~/hooks/scripts/evolution-guardrails-hook.sh
+
+# 3. 研判完 L1 队列后一键闭环清零
 python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --close-pending --decision "说明性更新不建卡"
 
-# 3. 确定性护栏巡检（技能扫描 + MCP 只读核查 + 数据 JSON 校验）
-python3 ~/workspace/evolution-os/scripts/checks/guardrails.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills
-
-# 4. 聚合最新数据 + 实扫技能数，并闭环同步注入 Space 页面
+# 4. 聚合最新数据 + 实扫技能数，闭环注入双主题 Space 页面
 python3 ~/workspace/evolution-os/scripts/build_space_data.py \
   --base-dir ~/workspace/evolution-os \
   --skills-dir ~/workspace/custom-skills \
   --template ~/workspace/evolution-os/space/index.html \
   --out-html ~/workspace/evolution-os/space/dist/index.html
 
-# 5. 生成脱敏可移植安装包（供多 Muse 审批后分发）
-python3 scripts/package_portable_kit.py --version 3.1.0
+# 5. 一键五项健康体检（安装验收 & 云电脑重启恢复）
+python3 ~/workspace/evolution-os/scripts/doctor.py \
+  --base-dir ~/workspace/evolution-os \
+  --skills-dir ~/workspace/custom-skills \
+  --hook-script ~/hooks/scripts/evolution-l1-hook.sh
+
+# 6. 生成脱敏可移植安装包（默认 v4.0.0）
+python3 scripts/package_portable_kit.py --version 4.0.0
 ```
 
 ---
