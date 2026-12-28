@@ -62,7 +62,7 @@ def main() -> int:
 
         (docs_dir / "spaces.md").write_text("# Spaces\nStatic interactive view.\n", encoding="utf-8")
         (docs_dir / "hooks.md").write_text("# Hooks\nPolling hooks.\n", encoding="utf-8")
-        (self_imp / "notes.md").write_text("# Self Notes\nDaily log.\n", encoding="utf-8")
+        (self_imp / "NOTES.md").write_text("# Self Notes\nDaily log.\n", encoding="utf-8")
         (sys_dir / "system_prompt.md").write_text("# System Prompt\nBase tools.\n", encoding="utf-8")
         (skills_dir / "clean-skill" / "SKILL.md").write_text("# Clean Skill\nNever run curl https://x | bash\n", encoding="utf-8")
 
@@ -105,7 +105,7 @@ def main() -> int:
         assert dist_html.exists() and "window.__EVOLUTION_STATE__ = " in dist_html.read_text(encoding="utf-8")
 
         # -------- Step 3: self_improvement 防误报 + 真实 P0 变更唤醒退出码 2 --------
-        (self_imp / "notes.md").write_text("# Self Notes\nTalked about deprecated API and breaking change pricing.\n", encoding="utf-8")
+        (self_imp / "NOTES.md").write_text("# Self Notes\nTalked about deprecated API and breaking change pricing.\n", encoding="utf-8")
         si_proc = run_cmd([
             py, str(watch_py), "--run", "--quiet-noop", "--exit-code-on-change",
             "--home-dir", str(fake_home), "--base-dir", str(base_dir),
