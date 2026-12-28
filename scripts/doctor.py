@@ -33,9 +33,10 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 
-def check_workspace_tree(base_dir: Path) -> Dict[str, Any]:
+def check_workspace_tree(base_dir: Path, allow_tmp: bool = False) -> Dict[str, Any]:
     resolved = base_dir.resolve()
-    in_tmp = str(resolved).startswith(("/tmp/", "/var/tmp/"))
+    raw_posix = resolved.as_posix()
+    in_tmp = (not allow_tmp) and (raw_posix.startswith(("/tmp/", "/var/tmp/")) or base_dir.as_posix().startswith(("/tmp/", "/var/tmp/")))
     required_dirs = ["policy", "sources", "data", "scripts", "space"]
     missing = [d for d in required_dirs if not (base_dir / d).exists()]
     if in_tmp:
@@ -157,9 +158,9 @@ def check_hatch_hook(base_dir: Path, hook_script: Path) -> Dict[str, Any]:
     return {"name": "hatch_hook", "status": "PASS", "detail": f"L1 Hatch Hook 就绪（纯 LF）：{hook_script}"}
 
 
-def run_doctor(base_dir: Path, skills_dir: Path, hook_script: Path) -> Dict[str, Any]:
+def run_doctor(base_dir: Path, skills_dir: Path, hook_script: Path, allow_tmp: bool = False) -> Dict[str, Any]:
     checks: List[Dict[str, Any]] = [
-        check_workspace_tree(base_dir),
+        check_workspace_tree(base_dir, allow_tmp=allow_tmp),
         check_l1_baseline(base_dir),
         check_guardrails(base_dir, skills_dir),
         check_space_sync(base_dir),
@@ -220,15 +221,19 @@ def run_self_test() -> int:
         except OSError:
             pass
 
-        rep = run_doctor(base, skills, hook)
+        rep = run_doctor(base, skills, hook, allow_tmp=True)
         assert rep["overall"] == "PASS" and rep["summary"]["pass"] == 5, f"Expected 5/5 PASS: {rep}"
+
+        # 验证 /tmp 持久化守卫生效
+        tmp_guard = check_workspace_tree(Path("/tmp/muse-ephemeral-test"), allow_tmp=False)
+        assert tmp_guard["status"] == "FAIL", f"Expected /tmp guard FAIL: {tmp_guard}"
 
         # 注入 CRLF 到 Hook 脚本，应立即判 FAIL
         hook.write_bytes(b"#!/usr/bin/env bash\r\necho crlf\r\n")
-        rep_crlf = run_doctor(base, skills, hook)
+        rep_crlf = run_doctor(base, skills, hook, allow_tmp=True)
         assert rep_crlf["overall"] == "FAIL", f"Expected FAIL on CRLF hook: {rep_crlf}"
 
-        print("[PASS] doctor.py self-test passed (5/5 PASS on healthy fixture + CRLF FAIL detection)!")
+        print("[PASS] doctor.py self-test passed (5/5 PASS + /tmp guard + CRLF FAIL detection)!")
     return 0
 
 
@@ -244,6 +249,7 @@ def main() -> int:
     parser.add_argument("--skills-dir", default="~/workspace/custom-skills", help="自定义技能目录")
     parser.add_argument("--hook-script", default="~/hooks/scripts/evolution-l1-hook.sh", help="L1 Hatch Hook 脚本路径")
     parser.add_argument("--format", choices=["markdown", "json"], default="markdown", help="输出格式（默认 markdown）")
+    parser.add_argument("--allow-tmp", action="store_true", help="允许在 /tmp 临时目录中运行体检（仅限自动化测试）")
     parser.add_argument("--self-test", action="store_true", help="运行内置自测")
     args = parser.parse_args()
 
@@ -254,6 +260,7 @@ def main() -> int:
         base_dir=Path(os.path.expanduser(args.base_dir)),
         skills_dir=Path(os.path.expanduser(args.skills_dir)),
         hook_script=Path(os.path.expanduser(args.hook_script)),
+        allow_tmp=args.allow_tmp,
     )
     if args.format == "json":
         print(json.dumps(rep, ensure_ascii=False, indent=2))

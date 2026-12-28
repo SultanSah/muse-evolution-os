@@ -37,17 +37,17 @@ def run_cmd(cmd: list[str], cwd: Path, expect_codes=(0,)) -> subprocess.Complete
 
 def main() -> int:
     py = sys.executable
-    with tempfile.TemporaryDirectory(prefix="muse_e2e_v31_") as td:
+    with tempfile.TemporaryDirectory(prefix="muse_e2e_v40_") as td:
         tmp = Path(td)
 
         # -------- Step 0: 打包可移植 ZIP -> 解压 -> 校验 SHA256SUMS & 零 CRLF --------
-        zip_path = tmp / "muse-evolution-os-portable-kit-v3.1.0-e2e.zip"
-        run_cmd([py, str(REPO_ROOT / "scripts" / "package_portable_kit.py"), "--version", "3.1.0-e2e", "--out", str(zip_path)], REPO_ROOT)
+        zip_path = tmp / "muse-evolution-os-portable-kit-v4.0.0-e2e.zip"
+        run_cmd([py, str(REPO_ROOT / "scripts" / "package_portable_kit.py"), "--version", "4.0.0-e2e", "--out", str(zip_path)], REPO_ROOT)
 
         extract_root = tmp / "extracted"
         with zipfile.ZipFile(zip_path, "r") as zf:
             zf.extractall(extract_root)
-        kit_dir = extract_root / "muse-evolution-os-kit-v3.1.0-e2e"
+        kit_dir = extract_root / "muse-evolution-os-kit-v4.0.0-e2e"
         assert (kit_dir / "SHA256SUMS.txt").exists(), "Missing SHA256SUMS.txt in extracted kit"
         assert (kit_dir / "INSTALL_PROMPT.md").exists(), "Missing INSTALL_PROMPT.md in extracted kit"
 
@@ -185,6 +185,7 @@ def main() -> int:
             "--base-dir", str(base_dir),
             "--skills-dir", str(skills_dir),
             "--hook-script", str(hook_dst),
+            "--allow-tmp",
             "--format", "json",
         ], base_dir).stdout)
         assert doc_res["overall"] == "PASS" and doc_res["summary"]["pass"] == 5, f"doctor.py 5/5 PASS failed: {doc_res}"
