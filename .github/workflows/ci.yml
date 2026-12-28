@@ -31,14 +31,21 @@ jobs:
         run: python3 scripts/static_security_scan.py --self-test
       - name: Run Space data builder self-test
         run: python3 scripts/build_space_data.py --self-test
+      - name: Run five-point health doctor self-test
+        run: python3 scripts/doctor.py --self-test
       - name: Run portable kit packager & SHA-256 verification self-test
         run: python3 scripts/package_portable_kit.py --self-test
       - name: Run Step 0 -> Step 5 full end-to-end integration test
         run: python3 scripts/test_e2e_pipeline.py
+      - name: Validate Hatch Hook shell script syntax (bash -n)
+        run: |
+          bash -n ops/muse-hook/evolution-l1-hook.sh
+          bash -n ops/muse-hook/evolution-guardrails-hook.sh
       - name: Dogfood security scan on prompts, policy templates, and docs
         run: |
           python3 scripts/static_security_scan.py prompts --format markdown
           python3 scripts/static_security_scan.py policy --format markdown
+          python3 scripts/static_security_scan.py docs/MUSE-INSTALL.md --format markdown
           python3 scripts/static_security_scan.py docs/architecture.md --format markdown
           python3 scripts/static_security_scan.py docs/deployment-guide.md --format markdown
 
@@ -50,5 +57,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run v3.0 Neural Space HTML sync, JS syntax, interaction, and hydration tests
+      - name: Run v4.0 Dual-Theme Neural Space HTML sync, JS syntax, Ctrl+K, theme & hydration tests
         run: node scripts/test_space_frontend.js

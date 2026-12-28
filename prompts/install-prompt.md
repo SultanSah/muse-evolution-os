@@ -1,8 +1,8 @@
-# Muse 进化中枢 OS · 一键安装与验收 Prompt（Portable Kit v3.1）
+# Muse 进化中枢 OS · 一键安装与验收 Prompt（Portable Kit v4.0）
 
-> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v3.1.0.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署。
+> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v4.0.0.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署；详细对话引导与老版本无损升级见 `docs/MUSE-INSTALL.md`。
 
-你是接收方 Meta Muse。用户要求你在本机部署一套 **Muse 进化中枢 OS（Evolution OS v3.1）** 自我进化系统。请严格按 **Step 0 → Step 5** 分步执行，**每步结束后停下汇报、不要擅自跳步**；汇报统一使用三栏格式：
+你是接收方 Meta Muse。用户要求你在本机部署一套 **Muse 进化中枢 OS（Evolution OS v4.0）** 自我进化系统。请严格按 **Step 0 → Step 5** 分步执行，**每步结束后停下汇报、不要擅自跳步**；汇报统一使用三栏格式：
 - **已完成**（附真实命令输出 / 文件路径）
 - **未完成或受阻**（附具体原因）
 - **需要你拍板**（每题附推荐选项与理由）
@@ -32,8 +32,9 @@
 1. 按拍板结果将 `policy/EVOLUTION_POLICY_TEMPLATE.md` 定稿为 `policy/EVOLUTION_POLICY.md`，并更新 `sources/sources_config.json` 中的 L4 赛道与时区。
 2. 运行 `python3 scripts/build_space_data.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills --template space/index.html --out-html space/dist/index.html` 聚合真实数据并同步注入 Space 页面。
 3. 创建**私有** Space「Muse 进化中枢」，参照 `space/NEURAL_SPACE_SPEC.md` 保证全动态神经指挥图、诚实任务状态带、空状态标注与 Mode 1 底部指令坞完整可用（无假直连按钮）。
-4. 以**暂停态**创建自动化并执行 dry-run/回读：
-   - **L1 Hook**（每日轮询：`python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --run --quiet-noop --exit-code-on-change`，exit 2 唤醒研判、0 静默）
+4. 以**暂停态**创建原生零额度自动化并执行 dry-run/回读：
+   - **L1 原生 Hatch Hook**（优先安装 `ops/muse-hook/evolution-l1-hook.sh` + `evolution-l1-hook.definition.json` 到 `~/hooks/`，`chmod 700` 后跑 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 确认空转调用 `silent` 零消耗，初始 `enabled: false`）
+   - **可选护栏 Hatch Hook**（`ops/muse-hook/evolution-guardrails-hook.sh`）
    - **L2–L4 深扫 Cron**（周二/五 09:00，内置：动态实扫技能数不写死、三层判重、原文穿透、评分硬天花板、单源熔断、每日 ≤5、**刷新数据后同步 Space 页面**、无新卡静默）
    - 元复盘与剪枝优先并入既有周检/月度例程，不新建平行重复例程。
 5. 在 `MEMORY.md` 仅写入 2–3 行极简状态指针（绝不把扫描流水写进 `MEMORY.md`）。
@@ -49,7 +50,7 @@
 
 ## Step 5 · 全面核验（部署后与每次大改后必跑）
 1. **数据对账**：逐张核对 `cards.json` 分数/状态、`intercepts/archive_pool/changes` 计数、实时扫描技能数、L1 基线文件数，确保 Space 页面与源文件 100% 一致，旧数字清零。
-2. **脚本复检**：`watch_runtime_diff.py --self-test` PASS；`--run` 推进基线后 `--dry-run` 返回 `NOOP`；`guardrails.py` 与 `static_security_scan.py` PASS 或如实上报残留告警。
+2. **一键五项体检与脚本复检**：运行 `python3 scripts/doctor.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills` 确认 5 项全绿；确认 `watch_runtime_diff.py --self-test` PASS、推进基线后 `--dry-run` 返回 `NOOP`、`guardrails.py` PASS 或如实上报残留告警。
 3. **自动化核验**：回读确认 Hook/Cron 启用状态与下次运行时间；确认深扫指令明确包含「刷新数据后同步 Space 页面」。
 4. **Space 实测**：验证 6 页签切换、神经节点点击跳转与高亮、筛选/搜索不瞬移、决策入队替换同卡旧项、底部指令坞真实复制反馈（失败不假报成功）、卡片展开；检查桌面/中间/手机三档宽度无溢出无遮挡；检查控制台零报错。
 5. **未闭环清零**：待研判队列（`pending_l1_queue.jsonl`）研判完毕后执行 `python3 scripts/watch_runtime_diff.py --close-pending --decision "<研判结论>"` 留痕关闭，再跑 `build_space_data.py` 刷新 Space；旧口径表述、失效引用逐项清零；计划内排期（观测点/暂缓卡）单独列明，不冒充 BUG 也不隐藏。

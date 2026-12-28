@@ -168,9 +168,30 @@ def main() -> int:
         ], base_dir).stdout)
         assert gr_final["verdict"] == "PASS", f"Final guardrails check failed: {gr_final}"
 
+        # 安装并验证原生 L1 Hatch Hook + 一键 doctor.py 五项全绿体检
+        hook_src = base_dir / "ops" / "muse-hook" / "evolution-l1-hook.sh"
+        assert hook_src.exists() and b"\r\n" not in hook_src.read_bytes(), "Missing or CRLF Hatch Hook script in kit"
+        hook_dst = fake_home / "hooks" / "scripts" / "evolution-l1-hook.sh"
+        hook_dst.parent.mkdir(parents=True, exist_ok=True)
+        hook_dst.write_bytes(hook_src.read_bytes())
+        try:
+            hook_dst.chmod(0o700)
+        except OSError:
+            pass
+
+        doctor_py = base_dir / "scripts" / "doctor.py"
+        doc_res = json.loads(run_cmd([
+            py, str(doctor_py),
+            "--base-dir", str(base_dir),
+            "--skills-dir", str(skills_dir),
+            "--hook-script", str(hook_dst),
+            "--format", "json",
+        ], base_dir).stdout)
+        assert doc_res["overall"] == "PASS" and doc_res["summary"]["pass"] == 5, f"doctor.py 5/5 PASS failed: {doc_res}"
+
         print(
             f"[PASS] Full Step 0 -> Step 5 E2E pipeline test passed "
-            f"(kit verified, L1={real_l1_count} entries, self_improvement NOOP, P0 exit-2 -> close-pending -> Space sync PASS)!"
+            f"(kit verified, L1={real_l1_count} entries, self_improvement NOOP, P0 exit-2 -> close-pending -> Space sync -> doctor 5/5 PASS)!"
         )
     return 0
 

@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 
-KIT_TEXT_EXTS = {".md", ".py", ".json", ".html", ".txt", ".yml", ".yaml"}
+KIT_TEXT_EXTS = {".md", ".py", ".json", ".html", ".txt", ".yml", ".yaml", ".sh"}
 
 PRIVACY_BANNED_PATTERNS: List[Tuple[str, str]] = [
     ("EMAIL", r"[A-Za-z0-9._%+-]+@(gmail|qq|163|outlook|hotmail)\.com\b"),
@@ -65,6 +65,7 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
     """收集可移植安装包内的所有逻辑文件（不含任何运行态私人数据）。"""
     mapping: List[Tuple[str, str]] = [
         ("prompts/install-prompt.md", "INSTALL_PROMPT.md"),
+        ("docs/MUSE-INSTALL.md", "docs/MUSE-INSTALL.md"),
         ("policy/EVOLUTION_POLICY_TEMPLATE.md", "policy/EVOLUTION_POLICY_TEMPLATE.md"),
         ("policy/FREE_MODEL_PRIVACY_GUARDRAIL.md", "policy/FREE_MODEL_PRIVACY_GUARDRAIL.md"),
         ("policy/MCP_SKILLS_GA_PLAN.md", "policy/MCP_SKILLS_GA_PLAN.md"),
@@ -74,7 +75,13 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
         ("scripts/watch_runtime_diff.py", "scripts/watch_runtime_diff.py"),
         ("scripts/static_security_scan.py", "scripts/static_security_scan.py"),
         ("scripts/build_space_data.py", "scripts/build_space_data.py"),
+        ("scripts/doctor.py", "scripts/doctor.py"),
         ("scripts/checks/guardrails.py", "scripts/checks/guardrails.py"),
+        ("ops/muse-hook/evolution-l1-hook.sh", "ops/muse-hook/evolution-l1-hook.sh"),
+        ("ops/muse-hook/evolution-l1-hook.definition.json", "ops/muse-hook/evolution-l1-hook.definition.json"),
+        ("ops/muse-hook/evolution-guardrails-hook.sh", "ops/muse-hook/evolution-guardrails-hook.sh"),
+        ("ops/muse-hook/evolution-guardrails-hook.definition.json", "ops/muse-hook/evolution-guardrails-hook.definition.json"),
+        ("ops/muse-hook/README.md", "ops/muse-hook/README.md"),
         ("sources/sources_config.json", "sources/sources_config.json"),
         ("space/NEURAL_SPACE_SPEC.md", "space/NEURAL_SPACE_SPEC.md"),
         ("space/index.html", "space/index.html"),
@@ -92,14 +99,17 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
 
 ## 包内清单
 - `INSTALL_PROMPT.md` — 6 步实操安装与全面核验 Prompt（Step 0 验包 → Step 5 验收）。
+- `docs/MUSE-INSTALL.md` — 对话式部署、老版本无损升级与云电脑重启恢复完整指南。
 - `SHA256SUMS.txt` — 包内全部文件 SHA-256 校验清单（Unix LF 格式，可直接 `sha256sum -c SHA256SUMS.txt`）。
+- `ops/muse-hook/` — 原生适配 Meta Muse `$HATCH_HOOK_RUNTIME` 的零额度 L1 自省与护栏 Hatch Hook 套件。
 - `policy/` — 进化方针模板、免费模型隐私护栏、MCP Skills GA 治理预案、完整架构规划与部署手册。
 - `scripts/watch_runtime_diff.py` — L1 运行时自省零 Token Diff 探测脚本（含 `self_improvement` 防误报与 `--close-pending` 队列关闭）。
 - `scripts/checks/guardrails.py` — 确定性运行时护栏巡检（技能危险模式 + 提示词注入 + MCP 只读 waiver + `RUNTIME_MANIFEST` + JSON 完整性）。
 - `scripts/static_security_scan.py` — 外部候选仓库/技能采纳前 10 规则静态安全防火墙。
 - `scripts/build_space_data.py` — 聚合 `data/*.json` 与实时技能扫描，闭环同步注入 `space/index.html`。
+- `scripts/doctor.py` — 一键五项全景健康体检与云电脑重启自检 CLI。
 - `sources/sources_config.json` — L1–L6 通用信源与评分阈值模板（部署时按需定制 L4 垂类）。
-- `space/index.html` & `space/NEURAL_SPACE_SPEC.md` — 全动态神经指挥图 Space 单文件模板与规格（零 404、支持实机空态与数据水合）。
+- `space/index.html` & `space/NEURAL_SPACE_SPEC.md` — 双主题全动态神经指挥图 Space（曜石暗黑 × 翡翠浅色 + `Ctrl+K` 全局指令面板 + 零 404 + 实机空态水合）。
 - `data/*.json` — 100% 空数据模板，零私人数据残留。
 """
     entries["README.md"] = kit_readme.replace("\r\n", "\n").encode("utf-8")
@@ -206,7 +216,7 @@ def main() -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · 可移植安装包构建脚本")
-    parser.add_argument("--version", default="3.1.0", help="安装包版本号（默认 3.1.0）")
+    parser.add_argument("--version", default="4.0.0", help="安装包版本号（默认 4.0.0）")
     parser.add_argument("--out", default="", help="输出 ZIP 路径")
     parser.add_argument("--self-test", action="store_true", help="运行打包与 SHA-256 完整性端到端自测")
     args = parser.parse_args()

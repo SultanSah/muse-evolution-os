@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "evolution-os-guardrails-check",
+  "enabled": false,
+  "script_path": "~/hooks/scripts/evolution-guardrails-hook.sh",
+  "prompt": "Muse 进化中枢确定性护栏巡检脚本（guardrails.py）检测到技能危险模式、未豁免 MCP 写权限或数据 JSON 异常（详情见载荷 alerts）。请按铁律处置：\n1. 如实整理告警清单向用户汇报，附推荐修复方案。\n2. 严禁擅自删除或覆盖用户的自定义技能与配置，须等用户逐项批准后再执行清理与快照留痕。",
+  "poll_interval_secs": 86400,
+  "script_timeout_secs": 45,
+  "delivery": {
+    "surface": "side_chat"
+  },
+  "presentation_locale": "zh-CN"
+}

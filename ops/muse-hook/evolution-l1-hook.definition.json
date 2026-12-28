@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "evolution-os-l1-runtime-diff",
+  "enabled": false,
+  "script_path": "~/hooks/scripts/evolution-l1-hook.sh",
+  "prompt": "Muse 进化中枢 L1 运行时自省钩子检测到有效变更（载荷包含 event_id、p0_count、l1_count、event_file 与 changed_keys）。请严格按以下闭环处理：\n1. 阅读 event_file 与 ~/workspace/evolution-os/data/pending_l1_queue.jsonl 中的未关闭项，严禁凭猜测编造内容。\n2. 若属于说明性或无需改动的更新，直接运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --close-pending --decision \"说明性更新不建卡\"` 留痕关闭。\n3. 若命中 P0 告警或具备吸收价值，按《进化方针》评分建卡写入 data/cards.json，调用 `python3 ~/workspace/evolution-os/scripts/build_space_data.py` 同步刷新 Space 页面，然后仅向「Muse 进化中枢」专用旁聊发送 3–5 行极简摘要等待用户拍板。\n4. 严禁未经用户批准修改核心 5 文件、删除自定义技能或开启外部连接。",
+  "poll_interval_secs": 86400,
+  "script_timeout_secs": 60,
+  "delivery": {
+    "surface": "side_chat"
+  },
+  "presentation_locale": "zh-CN"
+}
