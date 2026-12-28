@@ -619,6 +619,47 @@ def run_check(
     return event
 
 
+def close_pending_queue(base_dir: Path, decision: str) -> dict:
+    """将 pending_l1_queue.jsonl 中所有未关闭项标记为已研判关闭，并写入 run_logs.jsonl 留痕。"""
+    queue_path = base_dir / "data" / "pending_l1_queue.jsonl"
+    run_log_path = base_dir / "data" / "run_logs.jsonl"
+    closed_at = now_local_iso()
+
+    if not queue_path.exists():
+        return {"status": "NOOP", "closed_count": 0, "closed_at": closed_at, "decision": decision}
+
+    rows = []
+    closed_count = 0
+    for line in queue_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = line.strip()
+        if not raw:
+            continue
+        try:
+            obj = json.loads(raw)
+        except Exception:
+            continue
+        if obj.get("status") != "closed" and not obj.get("decision"):
+            obj["status"] = "closed"
+            obj["closed_at"] = closed_at
+            obj["decision"] = decision
+            closed_count += 1
+        rows.append(obj)
+
+    queue_path.write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+        encoding="utf-8",
+    )
+    append_jsonl(run_log_path, {
+        "ts": closed_at,
+        "source": "L1_runtime_diff",
+        "mode": "close-pending",
+        "status": "L1_CLOSED",
+        "closed_count": closed_count,
+        "decision": decision,
+    })
+    return {"status": "L1_CLOSED", "closed_count": closed_count, "closed_at": closed_at, "decision": decision}
+
+
 def run_self_test() -> int:
     """无外部依赖的完整端到端自测，验证 Init -> NOOP -> Dry-Run -> Real Run -> P0/L1/脱敏。"""
     with tempfile.TemporaryDirectory(prefix="muse_l1_selftest_") as td:
@@ -687,7 +728,13 @@ def run_self_test() -> int:
         r5 = run_check(base_dir, targets, mode="run", include_minor=False)
         assert r5["status"] == "NOOP", f"Post-run NOOP failed: {r5}"
 
-        print("[PASS] watch_runtime_diff.py self-test passed all 7 assertions (incl. self_improvement anti-false-positive)!")
+        # 8) --close-pending 研判关闭队列并留痕
+        r6 = close_pending_queue(base_dir, decision="已研判关闭（self-test）")
+        assert r6["status"] == "L1_CLOSED" and r6["closed_count"] == 3, f"Close-pending failed: {r6}"
+        r6_again = close_pending_queue(base_dir, decision="重复关闭应为 0")
+        assert r6_again["closed_count"] == 0, f"Idempotent close-pending failed: {r6_again}"
+
+        print("[PASS] watch_runtime_diff.py self-test passed all 8 assertions (incl. self_improvement & close-pending)!")
         print(render_markdown_report(r4))
     return 0
 
@@ -703,10 +750,12 @@ def main() -> int:
     mode_group.add_argument("--init", action="store_true", help="首次建立基线哈希清单与快照（不触发告警）")
     mode_group.add_argument("--dry-run", action="store_true", help="只读预演检测变更，不更新基线（适配 hooks.dry_run）")
     mode_group.add_argument("--run", action="store_true", help="正式运行并落盘事件/队列、推进基线（默认模式）")
-    mode_group.add_argument("--self-test", action="store_true", help="在临时目录运行完整 6 步端到端自测")
+    mode_group.add_argument("--close-pending", action="store_true", help="将 pending_l1_queue.jsonl 中未关闭项标记为已研判关闭并留痕")
+    mode_group.add_argument("--self-test", action="store_true", help="在临时目录运行完整 8 步端到端自测")
 
     parser.add_argument("--base-dir", default="~/workspace/evolution-os", help="进化中枢持久化根目录")
     parser.add_argument("--home-dir", default="~", help="Muse 用户主目录（默认为 ~）")
+    parser.add_argument("--decision", default="已研判关闭", help="配合 --close-pending 记录的研判结论")
     parser.add_argument("--format", choices=["json", "markdown"], default="json", help="输出格式（默认 json）")
     parser.add_argument("--include-minor", action="store_true", help="包含轻微文档编辑（默认仅上报 P0 与 L1 能力更新）")
     parser.add_argument("--quiet-noop", action="store_true", help="无变更（NOOP）时不输出任何内容，降低 Hook 噪音")
@@ -717,9 +766,14 @@ def main() -> int:
     if args.self_test:
         return run_self_test()
 
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    if args.close_pending:
+        res = close_pending_queue(base_dir=base_dir, decision=args.decision)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
     mode = "init" if args.init else ("dry-run" if args.dry_run else "run")
     home_dir = Path(os.path.expanduser(args.home_dir))
-    base_dir = Path(os.path.expanduser(args.base_dir))
     targets = default_watch_targets(home_dir)
 
     result = run_check(base_dir=base_dir, targets=targets, mode=mode, include_minor=args.include_minor)

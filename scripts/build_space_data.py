@@ -128,8 +128,14 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
     l1_events_dir = base_dir / "data" / "l1_events"
     recent_l1_events = sorted(p.name for p in l1_events_dir.glob("*.json"))[-10:] if l1_events_dir.exists() else []
 
+    # 仅统计未研判关闭的 pending_l1_queue 条目（已标记 status=closed 或含 decision 的留痕记录不误报）
+    open_l1_queue = [
+        item for item in l1_queue
+        if isinstance(item, dict) and item.get("status") != "closed" and not item.get("decision")
+    ]
+
     p0_alerts = []
-    for item in l1_queue:
+    for item in open_l1_queue:
         if item.get("priority") == "P0":
             p0_alerts.append({
                 "id": item.get("event_id", "P0-L1"),
@@ -139,18 +145,22 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
                 "detected_at": item.get("queued_at", now_short),
             })
 
-    # 统计 L1 文件按分类分布
+    # 统计 L1 文件按分类分布（优先读 watch_runtime_diff.py 规范字段 entries，兼容 files）
     l1_breakdown: Dict[str, int] = {}
-    manifest_files = manifest.get("files", {}) if isinstance(manifest, dict) else {}
-    if isinstance(manifest_files, dict):
-        for entry in manifest_files.values():
-            if isinstance(entry, dict):
-                cat = entry.get("category", "other")
-                l1_breakdown[cat] = l1_breakdown.get(cat, 0) + 1
+    manifest_files: Dict[str, Any] = {}
+    if isinstance(manifest, dict):
+        if isinstance(manifest.get("entries"), dict):
+            manifest_files = manifest["entries"]
+        elif isinstance(manifest.get("files"), dict):
+            manifest_files = manifest["files"]
+    for entry in manifest_files.values():
+        if isinstance(entry, dict):
+            cat = entry.get("category", "other")
+            l1_breakdown[cat] = l1_breakdown.get(cat, 0) + 1
 
     total_l1_files = manifest.get("total_files") if isinstance(manifest, dict) else None
-    if total_l1_files is None:
-        total_l1_files = len(manifest_files) if isinstance(manifest_files, dict) and manifest_files else 0
+    if not isinstance(total_l1_files, int):
+        total_l1_files = len(manifest_files)
 
     counts = {
         "cards_total": len(cards),
@@ -164,15 +174,15 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
         "archive_pool": len(archive_pool),
         "changes": len(changes),
         "l1_files": total_l1_files,
-        "l1_pending": len(l1_queue),
+        "l1_pending": len(open_l1_queue),
         "skills": len(live_skills),
     }
 
-    return {
-        "schema_version": "3.0",
+    state_obj: Dict[str, Any] = {
+        "schema_version": "3.1",
         "generated_at": now_iso,
         "snapshot_label": now_short,
-        "policy_version": meta_cfg.get("policy_version", "v3.0"),
+        "policy_version": meta_cfg.get("policy_version", "v3.1"),
         "mode": "Mode 1 静态视图（批处理指令复制回旁聊执行，无假按钮）",
         "counts": counts,
         "p0_alerts": p0_alerts,
@@ -187,7 +197,7 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
         "l1": {
             "manifest_updated_at": manifest.get("updated_at", "UNKNOWN") if isinstance(manifest, dict) else "UNKNOWN",
             "total_files": total_l1_files,
-            "pending_count": len(l1_queue),
+            "pending_count": len(open_l1_queue),
             "breakdown": l1_breakdown,
             "target_status": manifest.get("target_status", []) if isinstance(manifest, dict) else [],
             "recent_events": recent_l1_events,
@@ -195,6 +205,9 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
         "run_logs": run_logs,
         "endogenous_findings": friction,
     }
+    if isinstance(meta_cfg, dict) and meta_cfg.get("brand_avatar"):
+        state_obj["brand_avatar"] = str(meta_cfg["brand_avatar"])
+    return state_obj
 
 
 def inject_state_into_html(template_html: str, state: Dict[str, Any]) -> str:
@@ -254,24 +267,36 @@ def run_self_test() -> int:
         (base / "policy" / "RUNTIME_MANIFEST.json").write_text(json.dumps({
             "updated_at": "2026-12-27T23:14:00+08:00",
             "total_files": 2,
-            "files": {
+            "entries": {
                 "docs:a.md": {"category": "docs"},
                 "system_skills:b.md": {"category": "system_skills"},
             },
         }), encoding="utf-8")
-        (base / "data" / "pending_l1_queue.jsonl").write_text(json.dumps({
-            "event_id": "L1-TEST-01",
-            "priority": "P0",
-            "rel_key": "docs:spaces.md",
-            "reasons": ["breaking change"],
-            "queued_at": "2026-12-27 10:00",
-        }) + "\n", encoding="utf-8")
+        (base / "data" / "pending_l1_queue.jsonl").write_text(
+            json.dumps({
+                "event_id": "L1-TEST-01",
+                "priority": "P0",
+                "rel_key": "docs:spaces.md",
+                "reasons": ["breaking change"],
+                "queued_at": "2026-12-27 10:00",
+            }) + "\n" + json.dumps({
+                "event_id": "L1-TEST-CLOSED",
+                "priority": "P0",
+                "status": "closed",
+                "decision": "说明性更新不建卡",
+                "rel_key": "docs:old.md",
+                "reasons": ["closed item"],
+                "queued_at": "2026-12-26 10:00",
+            }) + "\n",
+            encoding="utf-8",
+        )
 
         state = build_state(base, skills_dir=skills)
         assert state["counts"]["cards_total"] == 1, "Card aggregation failed"
         assert state["counts"]["skills"] == 2, f"Live skill scan failed: {state['counts']}"
-        assert state["counts"]["p0"] == 1, f"P0 aggregation failed: {state['counts']}"
-        assert state["l1"]["breakdown"]["docs"] == 1, f"L1 breakdown failed: {state['l1']}"
+        assert state["counts"]["p0"] == 1, f"Closed L1 item should not count as open P0: {state['counts']}"
+        assert state["counts"]["l1_pending"] == 1, f"Closed L1 item should not count as pending: {state['counts']}"
+        assert state["l1"]["breakdown"]["docs"] == 1 and state["l1"]["breakdown"]["system_skills"] == 1, f"L1 entries breakdown failed: {state['l1']}"
 
         fake_tpl = "<html><body>\n<script>\nconsole.log(window.__EVOLUTION_STATE__);\n</script>\n</body></html>"
         out_html = inject_state_into_html(fake_tpl, state)

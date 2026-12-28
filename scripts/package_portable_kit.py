@@ -92,23 +92,27 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
 
 ## 包内清单
 - `INSTALL_PROMPT.md` — 6 步实操安装与全面核验 Prompt（Step 0 验包 → Step 5 验收）。
-- `SHA256SUMS.txt` — 包内全部文件 SHA-256 校验清单。
-- `policy/` — 进化方针模板、免费模型隐私护栏、MCP Skills GA 治理预案、完整架构规划与 4 轮部署手册。
-- `scripts/watch_runtime_diff.py` — L1 运行时自省零 Token Diff 探测脚本（含 self_improvement 防误报）。
-- `scripts/checks/guardrails.py` — 确定性运行时护栏巡检（技能危险模式 + MCP 只读默认 + JSON 完整性）。
-- `scripts/static_security_scan.py` — 外部候选仓库/技能静态安全扫描器。
-- `scripts/build_space_data.py` — 聚合 `data/*.json` 与实时技能扫描，同步渲染 `space/index.html`。
+- `SHA256SUMS.txt` — 包内全部文件 SHA-256 校验清单（Unix LF 格式，可直接 `sha256sum -c SHA256SUMS.txt`）。
+- `policy/` — 进化方针模板、免费模型隐私护栏、MCP Skills GA 治理预案、完整架构规划与部署手册。
+- `scripts/watch_runtime_diff.py` — L1 运行时自省零 Token Diff 探测脚本（含 `self_improvement` 防误报与 `--close-pending` 队列关闭）。
+- `scripts/checks/guardrails.py` — 确定性运行时护栏巡检（技能危险模式 + 提示词注入 + MCP 只读 waiver + `RUNTIME_MANIFEST` + JSON 完整性）。
+- `scripts/static_security_scan.py` — 外部候选仓库/技能采纳前 10 规则静态安全防火墙。
+- `scripts/build_space_data.py` — 聚合 `data/*.json` 与实时技能扫描，闭环同步注入 `space/index.html`。
 - `sources/sources_config.json` — L1–L6 通用信源与评分阈值模板（部署时按需定制 L4 垂类）。
-- `space/index.html` & `space/NEURAL_SPACE_SPEC.md` — 全动态神经指挥图 Space 单文件模板与复刻规格。
+- `space/index.html` & `space/NEURAL_SPACE_SPEC.md` — 全动态神经指挥图 Space 单文件模板与规格（零 404、支持实机空态与数据水合）。
 - `data/*.json` — 100% 空数据模板，零私人数据残留。
 """
-    entries["README.md"] = kit_readme.encode("utf-8")
+    entries["README.md"] = kit_readme.replace("\r\n", "\n").encode("utf-8")
 
     for src_rel, dst_rel in mapping:
         src_path = repo_root / src_rel
         if not src_path.exists():
             raise FileNotFoundError(f"Missing required kit source file: {src_rel}")
-        entries[dst_rel] = src_path.read_bytes()
+        raw = src_path.read_bytes()
+        # 统一规范为 Unix LF 行尾，避免 Windows 打包导致 Linux Muse VM 出现 ^M shebang 或校验差异
+        if Path(dst_rel).suffix.lower() in KIT_TEXT_EXTS:
+            raw = raw.replace(b"\r\n", b"\n")
+        entries[dst_rel] = raw
 
     for rel, content in EMPTY_DATA_TEMPLATES.items():
         entries[rel] = content.encode("utf-8")
@@ -169,10 +173,13 @@ def verify_portable_zip(zip_path: Path) -> int:
             assert actual_hex == expected_hex, f"SHA-256 mismatch for {rel}: {actual_hex} != {expected_hex}"
             verified += 1
 
-        # 确认 data/*.json 均为干净空模板
+        # 确认 data/*.json 均为干净空模板且脚本文本无 CRLF
         for rel, expected in EMPTY_DATA_TEMPLATES.items():
             raw = zf.read(f"{prefix}/{rel}").decode("utf-8")
             assert raw == expected, f"Non-empty template detected in {rel}: {raw}"
+        for name in names:
+            if Path(name).suffix.lower() in KIT_TEXT_EXTS:
+                assert b"\r\n" not in zf.read(name), f"CRLF detected inside portable zip entry: {name}"
 
     return verified
 
@@ -199,7 +206,7 @@ def main() -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · 可移植安装包构建脚本")
-    parser.add_argument("--version", default="3.0.0", help="安装包版本号（默认 3.0.0）")
+    parser.add_argument("--version", default="3.1.0", help="安装包版本号（默认 3.1.0）")
     parser.add_argument("--out", default="", help="输出 ZIP 路径")
     parser.add_argument("--self-test", action="store_true", help="运行打包与 SHA-256 完整性端到端自测")
     args = parser.parse_args()

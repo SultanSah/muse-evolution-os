@@ -17,46 +17,52 @@ flowchart LR
     T4 --> RUN["日常静默运行\n无事零打扰·有新卡5行摘要\n随时随手投喂"]
 ```
 
+## 快速路线选择
+
+- **路线 A（最推荐 · 1 个 ZIP 搞定）**：直接下载 Release 中的 **`muse-evolution-os-portable-kit-v3.1.0.zip`**，连同 [`prompts/install-prompt.md`](../prompts/install-prompt.md) 发给你的 Meta Muse，按 **Step 0 → Step 5** 自动完成验包、建基线、护栏体检、神经指挥图 Space 搭建与全面核验。
+- **路线 B（手动分步上传 · 4 轮对话法）**：按下方准备阶段与 4 轮指令逐步推进。
+
 ---
 
-## 准备阶段（1 分钟）：建旁聊 + 上传 4 份通用文件
+## 准备阶段（1 分钟）：建旁聊 + 上传通用文件
 
 ### 1. 必须新建一个专用旁聊（Side Chat）
 - 在 Meta Muse 客户端或 `muse.ai` 网页版新建一个原生旁聊，命名为：**`Muse 进化中枢`**。
 - **原因**：Meta Muse 会将在某旁聊中创建的定时任务、Hook 与监控结果自动回传至该旁聊。在专用旁聊中部署可天然隔离日常主聊与其他专项旁聊，做到互不干扰。
 
-### 2. 准备好这 4 份通用配套文件
-直接将以下 **4 个文件**拖拽上传到 **`Muse 进化中枢`** 旁聊窗口即可（无需开启额外桥接或电脑接管权限）：
-1. `Muse进化中枢空间-一键部署主Prompt.md`（通用运行宪章）
-2. `Muse进化中枢空间-全面规划与架构升级方案.md`（完整架构参考）
-3. `Muse进化中枢-Space原型.html`（7 视图诚实静态前端模板）
-4. `watch_runtime_diff.py`（L1 运行时自省零 Token Diff 探测脚本）
+### 2. 准备好通用配套文件
+直接将以下文件（或直接上传 **`muse-evolution-os-portable-kit-v3.1.0.zip`**）拖拽至 **`Muse 进化中枢`** 旁聊窗口即可（无需开启额外桥接或电脑接管权限）：
+1. `prompts/master-prompt.md`（或精简 6 步版 `prompts/install-prompt.md`）
+2. `docs/architecture.md`（完整架构参考）
+3. `space/index.html` 与 `space/NEURAL_SPACE_SPEC.md`（全动态神经指挥图诚实静态前端模板与规格）
+4. `scripts/watch_runtime_diff.py`、`scripts/checks/guardrails.py`、`scripts/static_security_scan.py`、`scripts/build_space_data.py`
 
 ---
 
-## 第 1 轮：自动落盘文件 + L1 脚本自测 + 自适应现状盘点
+## 第 1 轮：自动落盘文件 + L1/护栏脚本自测 + 自适应现状盘点
 
-> **操作**：将上述 4 个文件附在消息里，复制下面整段指令发送给 **`Muse 进化中枢`** 旁聊。
+> **操作**：将上述文件附在消息里，复制下面整段指令发送给 **`Muse 进化中枢`** 旁聊。
 
 ```text
-我已上传「Muse 进化中枢 OS（通用版 v2.0）」的全套规划、主 Prompt、Space 前端模板和 L1 探测脚本（共 4 个文件）。
-请你严格遵循《Muse进化中枢空间-一键部署主Prompt.md》的全部规范，自动适配我的当前环境并开始安装部署。
+我已上传「Muse 进化中枢 OS（通用版 v3.1）」的全套规划、主 Prompt、神经指挥图 Space 前端模板与核心脚本。
+请你严格遵循主 Prompt 与架构文档的全部规范，自动适配我的当前环境并开始安装部署。
 
 本轮（Phase 1 · Step 1）先只执行以下 4 件事，做完后停下来汇报，不要跳步，也不要擅自开启任何定时任务：
 
 1. 建立持久化目录树：在 ~/workspace/evolution-os/ 下创建完整子目录：
-   policy/、sources/inbox/、data/l1_events/、data/meta_reviews/、snapshots/、scripts/、space/
+   policy/、sources/inbox/、data/l1_events/、data/meta_reviews/、snapshots/、scripts/checks/、space/
    严禁把任何持久状态放进 /tmp，也严禁把流水和候选列表写入 ~/MEMORY.md。
 
-2. 安装并实测 L1 运行时自省脚本：
-   - 将 watch_runtime_diff.py 安装到 ~/workspace/evolution-os/scripts/watch_runtime_diff.py 并赋可执行权限；
-   - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --self-test` 校验完整逻辑；
+2. 安装并实测 L1 与护栏脚本：
+   - 将脚本归位至 ~/workspace/evolution-os/scripts/ 并赋可执行权限；
+   - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --self-test`（8 项断言 PASS）；
    - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --init` 建立当前 Muse VM 的真实基线清单；
-   - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --dry-run --format markdown` 验证基线正常且返回 NOOP。
+   - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --dry-run --format markdown` 验证返回 NOOP；
+   - 运行 `python3 ~/workspace/evolution-os/scripts/checks/guardrails.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills` 如实汇报既有技能扫描告警（绝不擅自删除）。
 
 3. 归档参考文档与前端模板：
-   - 将架构方案和主 Prompt 存入 ~/workspace/evolution-os/policy/；
-   - 将 Muse进化中枢-Space原型.html 存入 ~/workspace/evolution-os/space/template.html，作为后续构建真实 Space 的标准模板与微交互基准。
+   - 将架构方案、策略模板与主 Prompt 存入 ~/workspace/evolution-os/policy/；
+   - 将 space/index.html 与 space/NEURAL_SPACE_SPEC.md 存入 ~/workspace/evolution-os/space/，作为构建真实 Space 的标准模板与微交互基准。
 
 4. 执行自适应现状基线盘点（零重复提问）：
    - 通读我现有的核心文件（IDENTITY.md / SOUL.md / AGENTS.md / USER.md / MEMORY.md）、~/memory/（如有）、~/workspace/custom-skills/、cron.list、hooks.list、已有 Spaces、Goals 及我的本地时区；
@@ -67,7 +73,8 @@ flowchart LR
 ```
 
 ### 第 1 轮验收卡点（30 秒核对）
-- [ ] `watch_runtime_diff.py --self-test` 明确回报 **`[PASS]`**，且 `--init` 报告了真实扫描到的本地 `~/docs` 文件数。
+- [ ] `watch_runtime_diff.py --self-test` 明确回报 **`[PASS]`**，且 `--init` 报告了真实扫描到的本地文件数。
+- [ ] `guardrails.py` 准确报告了真实 L1 清单条目数与自定义技能实扫数。
 - [ ] 盘点结果基于你当前的真实记忆和工具，没有编造不存在的技能，也没有重复提问已知事实。
 - [ ] 提出的问题 ≤ 5 个且每题带推荐理由，此时未开启任何定时任务。
 
@@ -84,25 +91,23 @@ flowchart LR
 
 1. 定稿并保存基线宪法：
    - 写入 ~/workspace/evolution-os/policy/EVOLUTION_POLICY.md（标明日期与 v1.0 版本号）；
-   - 写入 ~/workspace/evolution-os/policy/BASELINE_INVENTORY.json 与 ~/workspace/evolution-os/sources/sources_config.json（首发启用 L1 运行时自省 + L2 X/Reddit/HN/YouTube公开字幕 + L3 GitHub/跨Agent生态 + L5 随手投喂；L4 垂类与 L6 内生先建好配置位，Phase 2 按周复盘扩容）。
+   - 写入 ~/workspace/evolution-os/policy/BASELINE_INVENTORY.json 与 ~/workspace/evolution-os/sources/sources_config.json（首发启用 L1 运行时自省 + L2 公开社交/字幕 + L3 GitHub/跨Agent生态 + L4 垂类 + L5 随手投喂；L6 内生先建好配置位，Phase 2 按周复盘扩容）。
 
 2. 搭建并交付私有 Space「Muse 进化中枢」：
-   - 基于 ~/workspace/evolution-os/space/template.html 的视觉规范与 7 视图结构（含：筛选改状态不瞬移、关联卡跳转清筛选高亮、Mode 1 诚实底部批处理复制栏、无假按钮），编写 ~/workspace/evolution-os/scripts/build_space_data.py 将 data/*.json 聚合成真实页面数据，并使用你的 Space/artifact 工具正式创建私有 Space「Muse 进化中枢」；
+   - 运行 `python3 ~/workspace/evolution-os/scripts/build_space_data.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills --template ~/workspace/evolution-os/space/index.html --out-html ~/workspace/evolution-os/space/dist/index.html` 聚合真实数据并同步注入神经指挥图页面（空态诚实显示 0 卡，不伪造假数据）；
+   - 使用你的 Space/artifact 工具正式创建私有 Space「Muse 进化中枢」；
    - 铁律：Space 保持完全私有，严禁设为公开或生成对外公开链接。
 
 3. 创建自动化任务（一律先保持暂停态 disabled，严禁提前开启）：
    - 创建 L1 运行时自省 Hook：调用 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --run --quiet-noop --exit-code-on-change`，建完先执行一次 `hooks.dry_run` 并把真实预演输出贴给我看（此时保持未启用）；
-   - 先用 `cron.list` 检查避免时间撞车，再按我的本地时区新建以下 3 个定时任务（全部先设为暂停态 disabled，路由目标锁定本旁聊「Muse 进化中枢」）：
-     a) 每日全域巡检（本地约 08:30，单源遇限流自动熔断、无新卡无告警彻底静默）；
-     b) 每周元进化复盘（周日本地约 20:00）；
-     c) 每月反熵增剪枝（每月最后一个周日本地约 20:30）；
+   - 先用 `cron.list` 检查避免时间撞车，优先把元复盘与剪枝并入既有周检/月度例程（不双轨），再新建 L2–L4 全域深扫定时任务（默认周二/周五本地 09:00，暂停态 disabled，正文须含「刷新数据后调用 build_space_data.py 同步 Space 页面」、单源熔断、无新卡静默，路由目标锁定本旁聊「Muse 进化中枢」）；
    - 建完后用 `cron.view` 与 `hooks.list` 回读确认状态。
 
 同样按三栏汇报，并直接附上「Muse 进化中枢」Space 的私有打开链接。
 ```
 
 ### 第 2 轮验收卡点（1 分钟核对）
-- [ ] 点开 Space 链接：确认**私有未公开**、7 个页签都能正常切换、顶部诚实标明 Mode 1、底部批处理栏工作正常。
+- [ ] 点开 Space 链接：确认**私有未公开**、神经舞台与 6 个页签正常切换、顶部显示「实机快照」与诚实空态、控制台零 404 报错、底部指令坞工作正常。
 - [ ] 看到真实的 `hooks.dry_run` 输出结果。
 - [ ] 3 个 Cron 在 `cron.list` 中均处于**暂停态（disabled）**，送达旁聊为「Muse 进化中枢」。
 
