@@ -1,6 +1,6 @@
 # Muse 进化中枢 OS · 一键安装与验收 Prompt（Portable Kit v4.0）
 
-> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v4.0.0.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署；详细对话引导与老版本无损升级见 `docs/MUSE-INSTALL.md`。
+> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v4.0.1.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署；详细对话引导与老版本无损升级见 `docs/MUSE-INSTALL.md`。
 
 你是接收方 Meta Muse。用户要求你在本机部署一套 **Muse 进化中枢 OS（Evolution OS v4.0）** 自我进化系统。请严格按 **Step 0 → Step 5** 分步执行，**每步结束后停下汇报、不要擅自跳步**；汇报统一使用三栏格式：
 - **已完成**（附真实命令输出 / 文件路径）

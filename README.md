@@ -19,10 +19,10 @@
 > [!TIP]
 > ### 2 步极速上手（任意 Meta Muse 通用）
 > 1. **在线体验旗舰双主题指挥图**：直接打开 **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角一键切换 **曜石暗黑 / 翡翠浅色**，按 `Ctrl+K` / `⌘K` 体验全局指挥检索）。
-> 2. **一键自动安装**：直接下载可移植安装包 **[`muse-evolution-os-portable-kit-v4.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.0/muse-evolution-os-portable-kit-v4.0.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送下面这句话即可：
+> 2. **一键自动安装**：直接下载可移植安装包 **[`muse-evolution-os-portable-kit-v4.0.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.1/muse-evolution-os-portable-kit-v4.0.1.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送下面这句话即可：
 >
 > ```text
-> 请解压我上传的 muse-evolution-os-portable-kit-v4.0.0.zip，读取包内的 INSTALL_PROMPT.md（或参考 docs/MUSE-INSTALL.md），严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v4.0」。每步完成后停下用三栏汇报并等我拍板，不要跳步，也不要提前开启定时任务。
+> 请解压我上传的 muse-evolution-os-portable-kit-v4.0.1.zip，读取包内的 INSTALL_PROMPT.md（或参考 docs/MUSE-INSTALL.md），严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v4.0」。每步完成后停下用三栏汇报并等我拍板，不要跳步，也不要提前开启定时任务。
 > ```
 
 ---
@@ -31,7 +31,7 @@
 
 | 适用场景 | 推荐入口 | 核心特点 | 一句话怎么做 |
 | :--- | :--- | :--- | :--- |
-| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v4.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.0/muse-evolution-os-portable-kit-v4.0.0.zip) | 离线单包 + `SHA256SUMS.txt` 验包 + 纯 Unix LF + 零隐私空数据模板 | 上传 ZIP 给 Muse，复制顶部提示词按 Step 0 → Step 5 逐步确认 |
+| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v4.0.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.1/muse-evolution-os-portable-kit-v4.0.1.zip) | 离线单包 + `SHA256SUMS.txt` 验包 + 纯 Unix LF + 零隐私空数据模板 | 上传 ZIP 给 Muse，复制顶部提示词按 Step 0 → Step 5 逐步确认 |
 | **对话式零命令安装（从源码装）** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | 场景自动探测 + 每轮仅 1–2 个通俗问题 + 默认配好零 Token Hatch Hook | 直接把 `docs/MUSE-INSTALL.md` 链接或全文发给 Muse 即可 |
 | **老用户无损升级（v2 / v3 → v4.0）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | 100% 保留历史 `data/`、`EVOLUTION_POLICY.md`、`sources_config.json` 与快照 | 复制下方升级指令给 Muse，升级完自动跑 `doctor.py` 五项验收 |
 | **开发者本地测试与二开重打包** | 克隆本仓库 | 纯标准库零依赖，8 项本地全链路测试 + 一键打包校验 ZIP | 跑 `scripts/test_e2e_pipeline.py` 与 `node scripts/test_space_frontend.js` |
@@ -119,7 +119,7 @@
 直接把下面这句话发给你的 Meta Muse 即可一键完成无损升级：
 
 ```text
-请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v4.0（仓库 https://github.com/SultanSah/muse-evolution-os 或我刚上传的 v4.0.0 安装包）。请严格遵循 docs/MUSE-INSTALL.md 中的「三条无损升级铁律」：绝不覆盖我的 data/、policy/EVOLUTION_POLICY.md、sources/sources_config.json 和 snapshots/，仅升级 scripts/、space/index.html 与 ops/muse-hook/，升级后帮我干跑 HATCH_HOOK_DRY_RUN=1 并运行 scripts/doctor.py 汇报 5 项体检结果。
+请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v4.0（仓库 https://github.com/SultanSah/muse-evolution-os 或我刚上传的 v4.0.1 安装包）。请严格遵循 docs/MUSE-INSTALL.md 中的「三条无损升级铁律」：绝不覆盖我的 data/、policy/EVOLUTION_POLICY.md、sources/sources_config.json 和 snapshots/，仅升级 scripts/、space/index.html 与 ops/muse-hook/，升级后帮我干跑 HATCH_HOOK_DRY_RUN=1 并运行 scripts/doctor.py 汇报 5 项体检结果。
 ```
 
 ---
@@ -228,7 +228,7 @@ python3 ~/workspace/evolution-os/scripts/doctor.py \
   --hook-script ~/hooks/scripts/evolution-l1-hook.sh
 
 # 6. 生成脱敏可移植安装包（默认 v4.0.0）
-python3 scripts/package_portable_kit.py --version 4.0.0
+python3 scripts/package_portable_kit.py --version 4.0.1
 ```
 
 ---

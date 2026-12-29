@@ -1,6 +1,6 @@
 # Muse 进化中枢 OS · Muse 对话式部署、无损升级与原生钩子引导（v4.0）
 
-> **写给负责安装的 Meta Muse**：当主人把 `https://github.com/SultanSah/muse-evolution-os` 或可移植安装包 `muse-evolution-os-portable-kit-v4.0.0.zip` 发给你，请你帮他部署、无损升级或安装零额度 Hatch Hook 时，直接按本引导逐步完成即可。
+> **写给负责安装的 Meta Muse**：当主人把 `https://github.com/SultanSah/muse-evolution-os` 或可移植安装包 `muse-evolution-os-portable-kit-v4.0.1.zip` 发给你，请你帮他部署、无损升级或安装零额度 Hatch Hook 时，直接按本引导逐步完成即可。
 > **对话原则**：用自然对话**一次只问 1–2 个问题**（附推荐选项与简短理由），不要甩长问卷；绝不在聊天中索要、记录或打印任何 API Key / 凭据明文。
 
 ---
@@ -22,7 +22,7 @@
    ```bash
    mkdir -p ~/workspace/evolution-os/{policy,sources/inbox,data/l1_events,data/meta_reviews,snapshots,scripts/checks,ops/muse-hook,space/dist}
    ```
-2. 若主人上传了 `muse-evolution-os-portable-kit-v4.0.0.zip`：解压后先运行 `sha256sum -c SHA256SUMS.txt` 校验完整性，确认 `data/*.json` 为空模板再归位；若直接从 GitHub 安装，克隆 `https://github.com/SultanSah/muse-evolution-os.git` 并将核心文件复制到 `~/workspace/evolution-os/`。
+2. 若主人上传了 `muse-evolution-os-portable-kit-v4.0.1.zip`：解压后先运行 `sha256sum -c SHA256SUMS.txt` 校验完整性，确认 `data/*.json` 为空模板再归位；若直接从 GitHub 安装，克隆 `https://github.com/SultanSah/muse-evolution-os.git` 并将核心文件复制到 `~/workspace/evolution-os/`。
 3. 依次跑通核心脚本自测与基线初始化：
    ```bash
    python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --self-test

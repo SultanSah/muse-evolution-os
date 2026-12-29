@@ -19,10 +19,10 @@
 > [!TIP]
 > ### 2-Step Quick Start (Plug-and-Play for Any Meta Muse)
 > 1. **Explore the Live Dual-Theme Space**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)** (toggle **Obsidian Dark / Porcelain Light** top-right, or press `Ctrl+K` / `⌘K` for the global Spotlight palette).
-> 2. **One-ZIP Auto-Install**: Download **[`muse-evolution-os-portable-kit-v4.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.0/muse-evolution-os-portable-kit-v4.0.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
+> 2. **One-ZIP Auto-Install**: Download **[`muse-evolution-os-portable-kit-v4.0.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.1/muse-evolution-os-portable-kit-v4.0.1.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
 >
 > ```text
-> Please unzip the attached muse-evolution-os-portable-kit-v4.0.0.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and install & verify Muse Evolution OS v4.0 step by step from Step 0 through Step 5. Pause after each step with a 3-column status report and wait for my approval—do not skip steps or enable scheduled automations early.
+> Please unzip the attached muse-evolution-os-portable-kit-v4.0.1.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and install & verify Muse Evolution OS v4.0 step by step from Step 0 through Step 5. Pause after each step with a 3-column status report and wait for my approval—do not skip steps or enable scheduled automations early.
 > ```
 
 ---
@@ -31,7 +31,7 @@
 
 | Scenario | Recommended Entry | Highlights | How to Start |
 | :--- | :--- | :--- | :--- |
-| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v4.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.0/muse-evolution-os-portable-kit-v4.0.0.zip) | Single offline ZIP + `SHA256SUMS.txt` + pure Unix LF + clean empty data templates | Upload ZIP to Muse and paste the starter message above |
+| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v4.0.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.1/muse-evolution-os-portable-kit-v4.0.1.zip) | Single offline ZIP + `SHA256SUMS.txt` + pure Unix LF + clean empty data templates | Upload ZIP to Muse and paste the starter message above |
 | **Conversational Zero-CLI Install** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | Scene 0 auto-triage + 1–2 plain questions per turn + native Hatch Hook setup | Share `docs/MUSE-INSTALL.md` link or text with your Muse |
 | **Lossless Upgrade (v2 / v3 → v4.0)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | Strictly preserves `data/`, `EVOLUTION_POLICY.md`, `sources_config.json` & snapshots | Paste the upgrade prompt below and verify 5/5 PASS via `doctor.py` |
 | **Local Dev & Custom Packaging** | Clone this repo | Zero dependencies, 8 automated self-tests/E2E checks + reproducible kit packager | Run `scripts/test_e2e_pipeline.py` & `node scripts/test_space_frontend.js` |
@@ -118,7 +118,7 @@ Already running `v2.x` or `v3.x`? **Never delete `~/workspace/evolution-os/`!** 
 Paste this message to your Meta Muse to upgrade cleanly:
 
 ```text
-Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v4.0 (from https://github.com/SultanSah/muse-evolution-os or the uploaded v4.0.0 kit). Strictly follow the 3 Lossless Upgrade Iron Rules in docs/MUSE-INSTALL.md: never overwrite data/, policy/EVOLUTION_POLICY.md, sources/sources_config.json, or snapshots/. Only update scripts/, space/index.html, and ops/muse-hook/, then dry-run HATCH_HOOK_DRY_RUN=1 and run scripts/doctor.py to report all 5 health checks.
+Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v4.0 (from https://github.com/SultanSah/muse-evolution-os or the uploaded v4.0.1 kit). Strictly follow the 3 Lossless Upgrade Iron Rules in docs/MUSE-INSTALL.md: never overwrite data/, policy/EVOLUTION_POLICY.md, sources/sources_config.json, or snapshots/. Only update scripts/, space/index.html, and ops/muse-hook/, then dry-run HATCH_HOOK_DRY_RUN=1 and run scripts/doctor.py to report all 5 health checks.
 ```
 
 ---
@@ -227,7 +227,7 @@ python3 ~/workspace/evolution-os/scripts/doctor.py \
   --hook-script ~/hooks/scripts/evolution-l1-hook.sh
 
 # 6. Build a clean, SHA-256-verified v4.0.0 portable kit ZIP
-python3 scripts/package_portable_kit.py --version 4.0.0
+python3 scripts/package_portable_kit.py --version 4.0.1
 ```
 
 ---
