@@ -15,7 +15,8 @@ if [[ -n "${HATCH_HOOK_RUNTIME:-}" && -f "${HATCH_HOOK_RUNTIME}" ]]; then
 else
   silent() {
     local reason="$1"
-    local data="${2:-{}}"
+    local data="${2:-}"
+    [[ -n "$data" ]] || data='{}'
     python3 - "$reason" "$data" <<'PY'
 import json, sys
 try:
@@ -28,7 +29,8 @@ PY
   }
   wake() {
     local reason="$1"
-    local payload="${2:-{}}"
+    local payload="${2:-}"
+    [[ -n "$payload" ]] || payload='{}'
     python3 - "$reason" "$payload" <<'PY'
 import json, sys
 try:
@@ -95,10 +97,10 @@ if [[ "${HATCH_HOOK_DRY_RUN:-0}" != "1" ]]; then
   echo 0 > "$FAIL_FILE"
 fi
 
-SUMMARY_JSON="$(printf '%s' "$OUT" | python3 - <<'PY'
-import json, sys
+SUMMARY_JSON="$(HOOK_OUT="$OUT" python3 - <<'PY'
+import json, os, sys
 try:
-    d = json.loads(sys.stdin.read())
+    d = json.loads(os.environ.get("HOOK_OUT", ""))
 except Exception:
     print(json.dumps({"event_id": "UNKNOWN", "p0_count": 0, "l1_count": 0, "changed_keys": [], "fingerprint": "parse_err"}))
     sys.exit(0)
@@ -119,9 +121,9 @@ print(json.dumps({
 PY
 )"
 
-FP="$(printf '%s' "$SUMMARY_JSON" | python3 - <<'PY'
-import json, sys
-print(json.loads(sys.stdin.read()).get("fingerprint", ""))
+FP="$(HOOK_SUMMARY="$SUMMARY_JSON" python3 - <<'PY'
+import json, os
+print(json.loads(os.environ.get("HOOK_SUMMARY", "{}")).get("fingerprint", ""))
 PY
 )"
 NOW_SEC="$(date +%s)"

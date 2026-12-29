@@ -10,7 +10,10 @@ if [[ -n "${HATCH_HOOK_RUNTIME:-}" && -f "${HATCH_HOOK_RUNTIME}" ]]; then
   source "$HATCH_HOOK_RUNTIME"
 else
   silent() {
-    python3 - "$1" "${2:-{}}" <<'PY'
+    local reason="$1"
+    local data="${2:-}"
+    [[ -n "$data" ]] || data='{}'
+    python3 - "$reason" "$data" <<'PY'
 import json, sys
 try: d = json.loads(sys.argv[2])
 except Exception: d = {"raw": sys.argv[2]}
@@ -19,7 +22,10 @@ PY
     exit 0
   }
   wake() {
-    python3 - "$1" "${2:-{}}" <<'PY'
+    local reason="$1"
+    local payload="${2:-}"
+    [[ -n "$payload" ]] || payload='{}'
+    python3 - "$reason" "$payload" <<'PY'
 import json, sys
 try: p = json.loads(sys.argv[2])
 except Exception: p = {"raw": sys.argv[2]}
