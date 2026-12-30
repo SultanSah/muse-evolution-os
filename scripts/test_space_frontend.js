@@ -21,6 +21,7 @@ const docsBuf = fs.readFileSync(docsHtmlPath);
 assert(spaceBuf.equals(docsBuf), "space/index.html and docs/index.html have drifted out of sync!");
 assert(!spaceBuf.includes(Buffer.from("\r\n")), "CRLF line endings found in space/index.html!");
 for (const rel of [
+  "scripts/evo.py",
   "scripts/watch_runtime_diff.py",
   "scripts/checks/guardrails.py",
   "scripts/static_security_scan.py",
@@ -215,19 +216,26 @@ assert(demo.document.getElementById("btnTheme").textContent.includes("曜石暗�
 demo.windowObj.toggleTheme();
 assert.strictEqual(demo.docAttrs["data-theme"], "dark", "Theme did not toggle back to Obsidian Gold dark!");
 
-// Ctrl+K Spotlight Command Palette open/populate/close
+// Ctrl+K Spotlight Command Palette open/populate/close (must surface BOTH quick actions and proposal cards by default!)
 demo.windowObj.openCmdK();
 assert(demo.document.getElementById("cmdkMask").classList.contains("open"), "Ctrl+K modal did not open!");
-assert(demo.document.getElementById("cmdkList").innerHTML.includes("EV-0101"), "Ctrl+K catalog missing EV-0101!");
+const cmdkHtml = demo.document.getElementById("cmdkList").innerHTML;
+assert(cmdkHtml.includes("EV-0101"), "Ctrl+K catalog missing EV-0101!");
+assert(cmdkHtml.includes("evo.py doctor") && cmdkHtml.includes("切换明暗主题"), "Ctrl+K default list missing top Quick Actions!");
 demo.windowObj.closeCmdK();
 assert(!demo.document.getElementById("cmdkMask").classList.contains("open"), "Ctrl+K modal did not close!");
 
-// Conflict-free same-card decision replacement
+// Conflict-free same-card decision replacement + Full-Preview / Manual-Copy Modal
 demo.windowObj.decideCard("EV-0105", "采纳落地");
 demo.windowObj.decideCard("EV-0105", "暂缓");
 const qAfter = demo.document.getElementById("qPreview").textContent;
 assert(qAfter.includes("EV-0105 决策：暂缓") && !qAfter.includes("EV-0105 决策：采纳落地"));
 assert.strictEqual(demo.document.getElementById("qCount").textContent, "1 条");
+demo.windowObj.openCopyModal();
+assert(demo.document.getElementById("copyMask").classList.contains("open"), "Sync copy preview modal did not open!");
+assert(demo.document.getElementById("copyText").value.includes("[Muse 进化中枢 · 批处理同步指令]"), "Copy preview modal missing formatted batch text!");
+demo.windowObj.closeCopyModal();
+assert(!demo.document.getElementById("copyMask").classList.contains("open"), "Sync copy preview modal did not close!");
 
 // Dynamic motion toggle
 demo.windowObj.toggleNeuralMotion();
@@ -277,4 +285,4 @@ const hCards = hydrated.document.getElementById("cardList").innerHTML;
 assert(hCards.includes("EV-9999") && !hCards.includes("javascript:"), "XSS javascript: URI guard failed!");
 assert(hydrated.document.getElementById("fullRunLogs").innerHTML.includes("扫描 1733 份文件"));
 
-console.log("[PASS] v4.0 Neural Space UI: LF + dual-theme + Ctrl+K palette + Before/After cards + empty/live hydration + XSS URI guard!");
+console.log("[PASS] v4.1 Neural Space UI: LF + dual-theme + Ctrl+K quick actions + copy preview modal + Before/After cards + empty/live hydration + XSS URI guard!");

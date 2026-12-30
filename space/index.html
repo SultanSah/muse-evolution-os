@@ -581,10 +581,10 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
           <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><circle cx="20" cy="20" r="15" stroke="#e6c47c" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="7.5" fill="#f4f6f4"/><circle cx="20" cy="20" r="3" fill="#0c2434"/></svg>
         </div>
         <div>
-          <h1>Muse 进化中枢<span class="en">EVOLUTION OS v4.0</span></h1>
+          <h1>Muse 进化中枢<span class="en">EVOLUTION OS v4.1</span></h1>
           <p class="cmd-sub">面向任意 Meta Muse 的自我进化总管层：原生零额度 Hatch Hook 自省、L2–L6 全域信源雷达、跨 Agent 衍生吸收与确定性护栏检查汇成可审阅提案卡，经审批门、快照与沙盒实测落盘回滚。</p>
           <div class="badges" id="headerBadges">
-            <span class="badge">方针 <b id="badgePolicy">v4.0</b> · <span id="badgeEnvLabel">通用演示</span></span>
+            <span class="badge">方针 <b id="badgePolicy">v4.1</b> · <span id="badgeEnvLabel">通用演示</span></span>
             <span class="badge"><span class="dot" id="badgeL1Dot"></span><span id="badgeL1Text">L1 基线正常 · 待研判 0 · NOOP</span></span>
             <span class="badge"><span class="dot"></span><span id="badgeModeText">Mode 1 静态批处理 · 无假直连</span></span>
           </div>
@@ -864,13 +864,32 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
   </div>
 </div>
 
+<!-- 批处理指令全览 & 受限 WebView 手动复制兜底弹窗 -->
+<div class="cmdk-mask" id="copyMask" role="dialog" aria-modal="true" aria-label="批处理同步指令全文">
+  <div class="cmdk-box">
+    <div class="cmdk-head">
+      <span class="mono" style="color:var(--gold-2);font-weight:700">SYNC</span>
+      <span style="flex:1;font-weight:700;font-size:14.5px">批处理同步指令全文（可全选复制粘回 Muse 旁聊）</span>
+      <button class="btn btn-sm" id="copyClose" aria-label="关闭">ESC</button>
+    </div>
+    <div style="padding:14px 16px">
+      <textarea id="copyText" readonly style="min-height:170px;font-family:var(--mono);font-size:12.5px;line-height:1.6"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+        <button class="btn btn-sm" id="copySelectBtn">全选文本</button>
+        <button class="btn btn-brand btn-sm" id="copyModalCopyBtn">再试一键复制</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="syncbar" aria-live="polite">
   <div class="wrap">
     <div class="sync-info">
       <b>待同步指令栏</b>
       <span class="tag t-grey" id="qCount">0 条</span>
-      <span class="q" id="qPreview">暂无待同步操作 — 投喂、巡检或提案卡决策会汇总到这里</span>
+      <span class="q" id="qPreview" style="cursor:pointer" title="有指令时点击可展开全文预览或手动复制">暂无待同步操作 — 投喂、巡检或提案卡决策会汇总到这里</span>
     </div>
+    <button class="btn btn-sm" id="btnPreviewCmd" disabled>查看全文</button>
     <button class="btn btn-sm" id="btnClear" disabled>清空</button>
     <button class="btn btn-brand btn-sm" id="btnCopy" disabled>一键复制指令</button>
   </div>
@@ -1163,7 +1182,7 @@ var L1_TOTAL = IS_LIVE
   ? ((INJECTED.l1 && typeof INJECTED.l1.total_files === "number") ? INJECTED.l1.total_files : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0))
   : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0);
 var L1_PENDING = (IS_LIVE && INJECTED.l1 && typeof INJECTED.l1.pending_count === "number") ? INJECTED.l1.pending_count : 0;
-var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v4.0";
+var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v4.1";
 var SNAP_LABEL = (IS_LIVE && INJECTED.snapshot_label)
   ? ("实机快照 · " + INJECTED.snapshot_label)
   : ("通用在线演示 · " + addDaysIso(nowRef, 0));
@@ -1492,6 +1511,23 @@ function renderQueue(){
   qp.title = queue.length ? queue.join("\n") : "";
   document.getElementById("btnCopy").disabled = !queue.length;
   document.getElementById("btnClear").disabled = !queue.length;
+  var bp = document.getElementById("btnPreviewCmd");
+  if (bp) bp.disabled = !queue.length;
+}
+function buildBatchText(){
+  return "[Muse 进化中枢 · 批处理同步指令]\n" + queue.map(function(q, i){return (i + 1) + ". " + q;}).join("\n");
+}
+function openCopyModal(){
+  if (!queue.length) return;
+  var m = document.getElementById("copyMask"), ta = document.getElementById("copyText");
+  if (!m || !ta) return;
+  ta.value = buildBatchText();
+  m.classList.add("open");
+  setTimeout(function(){if (ta.focus) ta.focus();if (ta.select) ta.select();}, 20);
+}
+function closeCopyModal(){
+  var m = document.getElementById("copyMask");
+  if (m) m.classList.remove("open");
 }
 function enqueue(item, replacePrefix){
   if (replacePrefix) queue = queue.filter(function(q){return q.indexOf(replacePrefix) !== 0;});
@@ -1519,24 +1555,28 @@ document.getElementById("cardList").addEventListener("click", function(e){
 document.getElementById("btnScan").addEventListener("click", function(){
   enqueue("立即巡检：L1 哈希 Diff + guardrails.py + 全域深扫一轮（刷新后同步 Space 页面）");
 });
-document.getElementById("btnFeed").addEventListener("click", function(){
+function submitFeed(){
   var inp = document.getElementById("feed");
   var v = (inp.value || "").trim();
   if (!v){toast("先贴一条 URL、仓库或线索");if (inp.focus) inp.focus();return;}
   enqueue("投喂吸收：" + v.replace(/\s+/g, " "));
   inp.value = "";
+}
+document.getElementById("btnFeed").addEventListener("click", submitFeed);
+document.getElementById("feed").addEventListener("keydown", function(e){
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){e.preventDefault();submitFeed();}
 });
 document.getElementById("btnEndo").addEventListener("click", function(){
   enqueue("内生体检：复盘近 7 天错题模式、高频手工与额度异常，命中门槛转提案卡");
 });
 document.getElementById("btnDoctor").addEventListener("click", function(){
-  enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/doctor.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills");
+  enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/evo.py doctor");
 });
 document.getElementById("btnFleet").addEventListener("click", function(){
   enqueue("分发核查：运行 package_portable_kit.py 生成最新脱敏校验包（默认待批，不自动发送）");
 });
 document.getElementById("btnUpgrade").addEventListener("click", function(){
-  enqueue("无损升级：参照 docs/MUSE-INSTALL.md 第 2 节备份并同步最新版引擎与 Space，严禁覆盖 data/*.json、EVOLUTION_POLICY.md 与 snapshots/");
+  enqueue("无损升级：python3 ~/workspace/evolution-os/scripts/evo.py upgrade --from <新包解压目录>（代码级硬保 data/、方针与快照零改动）");
 });
 document.getElementById("btnClear").addEventListener("click", function(){
   queue = [];chosenDec = {};renderQueue();
@@ -1545,8 +1585,8 @@ document.getElementById("btnClear").addEventListener("click", function(){
   });
   toast("指令栏已清空");
 });
-document.getElementById("btnCopy").addEventListener("click", function(){
-  var text = "[Muse 进化中枢 · 批处理同步指令]\n" + queue.map(function(q, i){return (i + 1) + ". " + q;}).join("\n");
+function copyBatchToClipboard(){
+  var text = buildBatchText();
   var cp = document.getElementById("btnCopy");
   function done(){
     toast("已复制，粘回「Muse 进化中枢」旁聊即可批量执行");
@@ -1557,12 +1597,22 @@ document.getElementById("btnCopy").addEventListener("click", function(){
     var ta = document.createElement("textarea");ta.value = text;document.body.appendChild(ta);ta.select();
     var ok = false;try{ok = document.execCommand("copy");}catch(err){ok = false;}
     document.body.removeChild(ta);
-    if (ok) done(); else toast("复制失败，请长按底部指令栏手动复制");
+    if (ok) done(); else {openCopyModal();toast("浏览器限制自动复制，已为你展开全文并全选");}
   }
   if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done, fallback);
   } else fallback();
+}
+document.getElementById("btnCopy").addEventListener("click", copyBatchToClipboard);
+document.getElementById("btnPreviewCmd").addEventListener("click", openCopyModal);
+document.getElementById("qPreview").addEventListener("click", openCopyModal);
+document.getElementById("copyClose").addEventListener("click", closeCopyModal);
+document.getElementById("copyMask").addEventListener("click", function(e){if (e.target && e.target.id === "copyMask") closeCopyModal();});
+document.getElementById("copySelectBtn").addEventListener("click", function(){
+  var ta = document.getElementById("copyText");
+  if (ta){if (ta.focus) ta.focus();if (ta.select) ta.select();toast("已全选，按 Ctrl+C / ⌘C 复制");}
 });
+document.getElementById("copyModalCopyBtn").addEventListener("click", copyBatchToClipboard);
 renderQueue();
 
 /* ======== 全动态双主题神经指挥图（Canvas + 16 节点） ======== */
@@ -1965,7 +2015,23 @@ var cmdkActive = 0, cmdkItems = [];
 
 function buildCmdkCatalog(){
   var items = [];
-  CARDS.forEach(function(c){
+  // 1. 待审阅提案卡优先置顶
+  CARDS.filter(function(c){return c.status === "待审阅";}).forEach(function(c){
+    items.push({
+      tag:"待审卡",title:c.id + " · " + c.title,sub:c.score + " 分 · " + c.priority + " · " + c.status,
+      run:function(){jump("triage", "card-" + c.id, resetTriage);}
+    });
+  });
+  // 2. 高频快捷动作紧跟其后，打开 ⌘K 无需猜词即可直达
+  items.push(
+    {tag:"快捷动作",title:"切换明暗主题（曜石暗黑 ↔ 翡翠浅色）",sub:"即时重绘 CSS 与神经舞台调色板",run:toggleTheme},
+    {tag:"快捷动作",title:"五项健康体检（evo.py doctor）",sub:"部署验收 / 云电脑重启 1 秒自检",run:function(){enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/evo.py doctor");}},
+    {tag:"快捷动作",title:"生成立即巡检指令",sub:"L1 哈希 Diff + guardrails.py + 全域深扫 + 刷新 Space",run:function(){enqueue("立即巡检：L1 哈希 Diff + guardrails.py + 全域深扫一轮（刷新后运行 evo.py sync 同步 Space 页面）");}},
+    {tag:"快捷动作",title:"打开 L5 随手投喂输入框",sub:"贴入任意 URL / 仓库 / 论文线索（支持 Ctrl+Enter 秒入队）",run:function(){gotoTab("sources", "feed");}},
+    {tag:"快捷动作",title:"切换神经图动效（全动态 ↔ 静态省电）",sub:"暂停或恢复 Canvas 粒子与脉冲流",run:toggleNeuralMotion}
+  );
+  // 3. 其余提案卡、CR 台账、L1–L6 信源与自定义技能
+  CARDS.filter(function(c){return c.status !== "待审阅";}).forEach(function(c){
     items.push({
       tag:"提案卡",title:c.id + " · " + c.title,sub:c.score + " 分 · " + c.priority + " · " + c.status,
       run:function(){jump("triage", "card-" + c.id, resetTriage);}
@@ -1992,13 +2058,6 @@ function buildCmdkCatalog(){
       }
     });
   });
-  items.push(
-    {tag:"快捷动作",title:"切换明暗主题（曜石暗黑 ↔ 翡翠浅色）",sub:"即时重绘 CSS 与神经舞台调色板",run:toggleTheme},
-    {tag:"快捷动作",title:"切换神经图动效（全动态 ↔ 静态省电）",sub:"暂停或恢复 Canvas 粒子与脉冲流",run:toggleNeuralMotion},
-    {tag:"快捷动作",title:"生成立即巡检指令",sub:"L1 哈希 Diff + guardrails.py + 全域深扫",run:function(){enqueue("立即巡检：L1 哈希 Diff + guardrails.py + 全域深扫一轮（刷新后同步 Space 页面）");}},
-    {tag:"快捷动作",title:"生成五项健康体检（doctor.py）指令",sub:"云电脑重启 / 部署后 1 秒验收",run:function(){enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/doctor.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills");}},
-    {tag:"快捷动作",title:"打开 L5 随手投喂输入框",sub:"贴入任意 URL / 仓库 / 论文线索",run:function(){gotoTab("sources", "feed");}}
-  );
   return items;
 }
 var CMDK_ALL = buildCmdkCatalog();
@@ -2039,6 +2098,10 @@ document.addEventListener("keydown", function(e){
     if (cmdkMask.classList.contains("open")) closeCmdK(); else openCmdK();
     return;
   }
+  if (e.key === "Escape"){
+    var cm = document.getElementById("copyMask");
+    if (cm && cm.classList.contains("open")){e.preventDefault();closeCopyModal();return;}
+  }
   if (!cmdkMask.classList.contains("open")) return;
   if (e.key === "Escape"){e.preventDefault();closeCmdK();}
   else if (e.key === "ArrowDown" && cmdkItems.length){e.preventDefault();cmdkActive = (cmdkActive + 1) % cmdkItems.length;renderCmdk(cmdkInput.value);}
@@ -2050,6 +2113,8 @@ window.toggleNeuralMotion = toggleNeuralMotion;
 window.toggleTheme = toggleTheme;
 window.openCmdK = openCmdK;
 window.closeCmdK = closeCmdK;
+window.openCopyModal = openCopyModal;
+window.closeCopyModal = closeCopyModal;
 window.decideCard = decideCard;
 window.gotoTab = gotoTab;
 

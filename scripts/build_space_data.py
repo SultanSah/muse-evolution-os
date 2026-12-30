@@ -179,10 +179,10 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
     }
 
     state_obj: Dict[str, Any] = {
-        "schema_version": "3.1",
+        "schema_version": "4.1",
         "generated_at": now_iso,
         "snapshot_label": now_short,
-        "policy_version": meta_cfg.get("policy_version", "v3.1"),
+        "policy_version": meta_cfg.get("policy_version", "v4.1"),
         "mode": "Mode 1 静态视图（批处理指令复制回旁聊执行，无假按钮）",
         "counts": counts,
         "p0_alerts": p0_alerts,
@@ -322,9 +322,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · Space 数据聚合与构建脚本")
     parser.add_argument("--base-dir", default="~/workspace/evolution-os", help="evolution-os 持久化根目录")
     parser.add_argument("--skills-dir", default="~/workspace/custom-skills", help="自定义技能目录（用于实时扫描技能数）")
-    parser.add_argument("--template", default="", help="Space HTML 模板路径（可选）")
+    parser.add_argument("--template", default="", help="Space HTML 模板路径（默认自动使用 <base-dir>/space/index.html）")
     parser.add_argument("--out-json", default="", help="输出聚合 space_data.json 路径")
-    parser.add_argument("--out-html", default="", help="输出注入真实数据的完整 HTML 路径")
+    parser.add_argument("--out-html", default="", help="输出注入真实数据的完整 HTML 路径（默认 <base-dir>/space/dist/index.html）")
+    parser.add_argument("--no-html", action="store_true", help="仅生成 space_data.json，不注入 HTML")
     parser.add_argument("--self-test", action="store_true", help="运行端到端内置自测")
     args = parser.parse_args()
 
@@ -344,13 +345,14 @@ def main() -> int:
         "counts": state["counts"],
     }
 
-    if args.template and args.out_html:
-        tpl_path = Path(os.path.expanduser(args.template))
-        out_html_path = Path(os.path.expanduser(args.out_html))
-        out_html_path.parent.mkdir(parents=True, exist_ok=True)
-        injected = inject_state_into_html(tpl_path.read_text(encoding="utf-8"), state)
-        out_html_path.write_text(injected, encoding="utf-8")
-        result["out_html"] = str(out_html_path)
+    if not args.no_html:
+        tpl_path = Path(os.path.expanduser(args.template)) if args.template else (base_dir / "space" / "index.html")
+        out_html_path = Path(os.path.expanduser(args.out_html)) if args.out_html else (base_dir / "space" / "dist" / "index.html")
+        if tpl_path.exists():
+            out_html_path.parent.mkdir(parents=True, exist_ok=True)
+            injected = inject_state_into_html(tpl_path.read_text(encoding="utf-8"), state)
+            out_html_path.write_text(injected, encoding="utf-8")
+            result["out_html"] = str(out_html_path)
 
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

@@ -72,6 +72,7 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
         ("docs/deployment-guide.md", "policy/deployment-guide.md"),
         ("prompts/master-prompt.md", "policy/master-prompt.md"),
         ("docs/architecture.md", "policy/architecture.md"),
+        ("scripts/evo.py", "scripts/evo.py"),
         ("scripts/watch_runtime_diff.py", "scripts/watch_runtime_diff.py"),
         ("scripts/static_security_scan.py", "scripts/static_security_scan.py"),
         ("scripts/build_space_data.py", "scripts/build_space_data.py"),
@@ -93,12 +94,15 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
 
 给任何一台 Meta Muse 的「自我进化操作系统」：持续从公开信源与自身运行时变化中发现可吸收的新能力，评分建卡、人工拍板、落地留痕、观测回滚，并附带全动态神经指挥图 Space 界面与确定性护栏检查套件。
 
-## 快速安装（发给你的 Muse）
-1. 将本压缩包连同根目录的 `INSTALL_PROMPT.md` 一起发给目标 Muse。
-2. 让 Muse 严格按 `INSTALL_PROMPT.md` 的 **Step 0 → Step 5** 分步执行，每步停下向你汇报并等待拍板。
+## 快速安装 / 无损升级（1 条命令搞定）
+1. **给 Meta Muse 自动装**：把本 ZIP 发给你的 Muse，让它按 `INSTALL_PROMPT.md`（或 `docs/MUSE-INSTALL.md`）运行：
+   - 全新安装：`python3 scripts/evo.py install`
+   - 老版无损升级：`python3 ~/workspace/evolution-os/scripts/evo.py upgrade --from <本解压目录>`（代码级硬保护 `data/`、方针与快照零改动）
+   - 日常体检 / 刷新 / 投喂：`evo.py doctor` / `evo.py sync` / `evo.py feed "<URL>"`
 
 ## 包内清单
-- `INSTALL_PROMPT.md` — 6 步实操安装与全面核验 Prompt（Step 0 验包 → Step 5 验收）。
+- `INSTALL_PROMPT.md` — 精简 6 步实操安装与验收 Prompt（Step 0 验包 → Step 5 验收）。
+- `scripts/evo.py` — ★ 统一极简总控 CLI（`install` / `upgrade` / `sync` / `doctor` / `feed` / `close-l1`）。
 - `docs/MUSE-INSTALL.md` — 对话式部署、老版本无损升级与云电脑重启恢复完整指南。
 - `SHA256SUMS.txt` — 包内全部文件 SHA-256 校验清单（Unix LF 格式，可直接 `sha256sum -c SHA256SUMS.txt`）。
 - `ops/muse-hook/` — 原生适配 Meta Muse `$HATCH_HOOK_RUNTIME` 的零额度 L1 自省与护栏 Hatch Hook 套件。
@@ -150,8 +154,11 @@ def build_portable_zip(repo_root: Path, out_zip: Path, version: str) -> Dict[str
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for rel in sorted(entries.keys()):
             zi = zipfile.ZipInfo(f"{prefix}/{rel}")
-            zi.date_time = (2026, 12, 27, 0, 0, 0)
+            zi.date_time = (2026, 12, 30, 0, 0, 0)
             zi.compress_type = zipfile.ZIP_DEFLATED
+            # 预置 POSIX 权限位：.sh 脚本自带 0755 可执行位，其余文件 0644
+            perm = 0o100755 if rel.endswith(".sh") else 0o100644
+            zi.external_attr = perm << 16
             zf.writestr(zi, entries[rel])
 
     return {
@@ -216,7 +223,7 @@ def main() -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · 可移植安装包构建脚本")
-    parser.add_argument("--version", default="4.0.1", help="安装包版本号（默认 4.0.1）")
+    parser.add_argument("--version", default="4.1.0", help="安装包版本号（默认 4.1.0）")
     parser.add_argument("--out", default="", help="输出 ZIP 路径")
     parser.add_argument("--self-test", action="store_true", help="运行打包与 SHA-256 完整性端到端自测")
     args = parser.parse_args()

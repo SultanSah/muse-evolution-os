@@ -7,22 +7,22 @@
 **English** | [简体中文](./README.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v4.0%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
+[![Version](https://img.shields.io/badge/version-v4.1%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
 [![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> An open-source, Meta Muse–native **autonomous self-evolution operating system** (**v4.0 Flagship Dual-Theme & Native Hatch Hook Edition**).  
-> Combines a **Dual-Theme Dynamic Neural Command Graph Space (Obsidian Gold × Porcelain Jade) + `⌘K` Spotlight Palette**, **native zero-token Meta Muse Hatch Hooks**, a **5-point `doctor.py` health & restart CLI**, **3 Lossless Upgrade Iron Rules**, a **SHA-256 verified Portable Installer Kit**, and **deterministic security guardrails** — built purely on Python 3.10+ stdlib and zero-build HTML/JS.
+> An open-source, Meta Muse–native **autonomous self-evolution operating system** (**v4.1 One-Command CLI × Dual-Theme Flagship Edition**).  
+> Combines a **unified zero-dependency CLI (`evo.py` for 1-command install, lossless upgrade, sync, doctor, and drop-in feeding)**, a **Dual-Theme Neural Command Graph Space (Obsidian Gold × Porcelain Jade + `⌘K` Spotlight + WebView-safe copy preview)**, **native zero-token Hatch Hooks**, a **SHA-256 verified Portable Kit**, and **deterministic security guardrails** — built purely on Python 3.10+ stdlib and zero-build HTML/JS.
 
 > [!TIP]
-> ### 2-Step Quick Start (Plug-and-Play for Any Meta Muse)
-> 1. **Explore the Live Dual-Theme Space**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)** (toggle **Obsidian Dark / Porcelain Light** top-right, or press `Ctrl+K` / `⌘K` for the global Spotlight palette).
-> 2. **One-ZIP Auto-Install**: Download **[`muse-evolution-os-portable-kit-v4.0.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.1/muse-evolution-os-portable-kit-v4.0.1.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
+> ### 2-Step Quick Start (Plug-and-Play for Any Meta Muse, Zero Manual CLI Needed)
+> 1. **Preview Live Space**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)** (toggle **Obsidian Dark / Porcelain Light** top-right, or press `Ctrl+K` / `⌘K` for instant quick actions & search).
+> 2. **1 ZIP + 1 Message Auto-Install**: Download **[`muse-evolution-os-portable-kit-v4.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.1.0/muse-evolution-os-portable-kit-v4.1.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
 >
 > ```text
-> Please unzip the attached muse-evolution-os-portable-kit-v4.0.1.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and install & verify Muse Evolution OS v4.0 step by step from Step 0 through Step 5. Pause after each step with a 3-column status report and wait for my approval—do not skip steps or enable scheduled automations early.
+> Please unzip the attached muse-evolution-os-portable-kit-v4.1.0.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and use scripts/evo.py install to deploy & verify Muse Evolution OS v4.1 step by step from Step 0 through Step 5. Pause after each step with a 3-column report—do not skip steps or enable scheduled automations early.
 > ```
 
 ---
@@ -31,9 +31,9 @@
 
 | Scenario | Recommended Entry | Highlights | How to Start |
 | :--- | :--- | :--- | :--- |
-| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v4.0.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.0.1/muse-evolution-os-portable-kit-v4.0.1.zip) | Single offline ZIP + `SHA256SUMS.txt` + pure Unix LF + clean empty data templates | Upload ZIP to Muse and paste the starter message above |
+| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v4.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.1.0/muse-evolution-os-portable-kit-v4.1.0.zip) | Single offline ZIP + `SHA256SUMS.txt` + 1-command `evo.py install` + executable `.sh` bits | Upload ZIP to Muse and paste the starter message above |
 | **Conversational Zero-CLI Install** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | Scene 0 auto-triage + 1–2 plain questions per turn + native Hatch Hook setup | Share `docs/MUSE-INSTALL.md` link or text with your Muse |
-| **Lossless Upgrade (v2 / v3 → v4.0)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | Strictly preserves `data/`, `EVOLUTION_POLICY.md`, `sources_config.json` & snapshots | Paste the upgrade prompt below and verify 5/5 PASS via `doctor.py` |
+| **Lossless Upgrade (v2 / v3 / v4.0 → v4.1)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | `evo.py upgrade` enforces 3 Iron Rules in code (`data/`, policy, sources & snapshots untouched) | Paste the upgrade prompt below for auto-snapshot + 5/5 doctor check |
 | **Local Dev & Custom Packaging** | Clone this repo | Zero dependencies, 8 automated self-tests/E2E checks + reproducible kit packager | Run `scripts/test_e2e_pipeline.py` & `node scripts/test_space_frontend.js` |
 
 ---
@@ -71,12 +71,14 @@
 
 ---
 
-## What's New in v4.0 (Meta Muse Native × Flagship Visual Craft)
+## What's New in v4.1 (Effortless Deployment × Daily Ergonomics)
 
-- **1. Handcrafted Dual Themes + `⌘K` Spotlight Palette + Before/After Comparison Cards**
-  - [`space/index.html`](./space/index.html) ships two first-class visual systems (**Obsidian Gold Dark** ↔ **Porcelain Jade Light**) complete with live dual-palette Canvas rendering and `localStorage` persistence.
-  - Press **`Ctrl+K` / `⌘K`** anywhere to jump to Proposal Cards, L1–L6 source modules, CR records, custom skills, or trigger theme switch, motion toggle, `doctor.py` command generation, and L5 drop-in feeding.
-  - Upgraded Proposal Cards feature left-edge status luminance accents and side-by-side **BEFORE / AFTER** comparison blocks alongside 10 battle-tested WebView/UX guarantees (dock-safe spacing, conflict-free decision replacement, honest live empty state, `javascript:` URI XSS guard).
+- **0. Unified One-Command CLI (`scripts/evo.py`)**
+  - Collapses 7 multi-flag scripts into 6 zero-friction subcommands: `install`, `upgrade --from` (enforcing the 3 Lossless Upgrade Iron Rules in code with auto-snapshot backup), `sync`, `doctor`, `feed`, and `close-l1`.
+  - `build_space_data.py` now auto-injects `space/dist/index.html` by default (zero flags required), and the portable kit pre-sets POSIX `0755` execute bits on `.sh` hooks inside the ZIP.
+- **1. Handcrafted Dual Themes + Top-Visible `⌘K` Quick Actions + WebView-Safe Copy Modal**
+  - [`space/index.html`](./space/index.html) ships **Obsidian Gold Dark** ↔ **Porcelain Jade Light** with real-time dual-palette Canvas rendering and `localStorage` persistence.
+  - **`Ctrl+K` / `⌘K`** surfaces pending review cards and the 5 most-used Quick Actions right at the top; the Sync Command Dock adds a **Full-Command Preview Modal** (auto-opening pre-selected if clipboard access is blocked in mobile WebViews), and the L5 feed box submits instantly on `Ctrl+Enter`.
 - **2. Native Zero-Token Meta Muse Hatch Hook Suite (`ops/muse-hook/`)**
   - Directly integrates with Meta Muse's `$HATCH_HOOK_RUNTIME` (`silent` / `wake` / `log`):
     - [`ops/muse-hook/evolution-l1-hook.sh`](./ops/muse-hook/evolution-l1-hook.sh): Runs L1 runtime diff with **0 tokens on NOOP** (`silent`), 300-second wake fingerprint cooldown deduplication, and **5-consecutive-failure self-reporting** so hooks never fail silently.
@@ -118,7 +120,7 @@ Already running `v2.x` or `v3.x`? **Never delete `~/workspace/evolution-os/`!** 
 Paste this message to your Meta Muse to upgrade cleanly:
 
 ```text
-Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v4.0 (from https://github.com/SultanSah/muse-evolution-os or the uploaded v4.0.1 kit). Strictly follow the 3 Lossless Upgrade Iron Rules in docs/MUSE-INSTALL.md: never overwrite data/, policy/EVOLUTION_POLICY.md, sources/sources_config.json, or snapshots/. Only update scripts/, space/index.html, and ops/muse-hook/, then dry-run HATCH_HOOK_DRY_RUN=1 and run scripts/doctor.py to report all 5 health checks.
+Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v4.1 using the uploaded muse-evolution-os-portable-kit-v4.1.0.zip (or https://github.com/SultanSah/muse-evolution-os). Run `python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>` (which automatically backs up to snapshots/ and protects data/, policy/EVOLUTION_POLICY.md, sources/sources_config.json, and snapshots/), then dry-run `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` and report all 5 doctor checks.
 ```
 
 ---
@@ -165,6 +167,7 @@ muse-evolution-os/
 │   └── inbox/.gitkeep                   # L5 Drop-In inbox placeholder
 ├── data/                                # Clean empty JSON templates (cards/intercepts/archive_pool/changes/watermark)
 ├── scripts/
+│   ├── evo.py                           # ★ Unified zero-friction CLI (install / upgrade / sync / doctor / feed / close-l1)
 │   ├── watch_runtime_diff.py            # L1 zero-token runtime diff (incl. self_improvement anti-false-positive)
 │   ├── checks/guardrails.py             # Deterministic runtime guardrails (skills + MCP waiver + JSON integrity)
 │   ├── static_security_scan.py          # Pre-adoption 10-rule static security firewall
@@ -188,46 +191,37 @@ muse-evolution-os/
 
 ## Local Verification & Runtime Commands
 
-### Run All 8 Built-In Tests Locally (Zero Dependencies)
+### Run All 9 Built-In Tests Locally (Zero Dependencies)
 ```bash
 python3 scripts/watch_runtime_diff.py --self-test
 python3 scripts/checks/guardrails.py --self-test
 python3 scripts/static_security_scan.py --self-test
 python3 scripts/build_space_data.py --self-test
 python3 scripts/doctor.py --self-test
+python3 scripts/evo.py --self-test
 python3 scripts/package_portable_kit.py --self-test
 python3 scripts/test_e2e_pipeline.py
 node scripts/test_space_frontend.js
 ```
 
-### Runtime Commands Inside Meta Muse VM
+### One-Line Runtime Commands Inside Meta Muse VM
 ```bash
-# 1. Initialize L1 baseline & dry-run verify NOOP
-python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --init
-python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --dry-run --format markdown
+# 1. Fresh install or lossless upgrade
+python3 <kit_or_repo>/scripts/evo.py install --source <kit_or_repo>
+python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>
 
 # 2. Dry-run native Hatch Hooks (read-only sandbox verification, 0 tokens on NOOP)
-HATCH_HOOK_DRY_RUN=1 bash ~/hooks/scripts/evolution-l1-hook.sh
-HATCH_HOOK_DRY_RUN=1 bash ~/hooks/scripts/evolution-guardrails-hook.sh
+HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh
+HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-guardrails-hook.sh
 
-# 3. Close reviewed L1 pending alerts
-python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --close-pending --decision "Reviewed informational update"
+# 3. Everyday one-liners: sync Space / 5-point doctor / L5 drop-in feed / close L1 queue
+python3 ~/workspace/evolution-os/scripts/evo.py sync
+python3 ~/workspace/evolution-os/scripts/evo.py doctor
+python3 ~/workspace/evolution-os/scripts/evo.py feed "https://github.com/example/skill"
+python3 ~/workspace/evolution-os/scripts/evo.py close-l1 "Reviewed informational update"
 
-# 4. Aggregate live data + skills & inject into the Dual-Theme Space HTML
-python3 ~/workspace/evolution-os/scripts/build_space_data.py \
-  --base-dir ~/workspace/evolution-os \
-  --skills-dir ~/workspace/custom-skills \
-  --template ~/workspace/evolution-os/space/index.html \
-  --out-html ~/workspace/evolution-os/space/dist/index.html
-
-# 5. Run the 5-point health & VM-restart doctor check
-python3 ~/workspace/evolution-os/scripts/doctor.py \
-  --base-dir ~/workspace/evolution-os \
-  --skills-dir ~/workspace/custom-skills \
-  --hook-script ~/hooks/scripts/evolution-l1-hook.sh
-
-# 6. Build a clean, SHA-256-verified v4.0.0 portable kit ZIP
-python3 scripts/package_portable_kit.py --version 4.0.1
+# 4. Build a clean, SHA-256-verified v4.1.0 portable kit ZIP (.sh pre-marked 0755)
+python3 scripts/package_portable_kit.py --version 4.1.0
 ```
 
 ---

@@ -19,8 +19,9 @@ flowchart LR
 
 ## 快速路线选择
 
-- **路线 A（最推荐 · 1 个 ZIP 搞定）**：直接下载 Release 中的 **`muse-evolution-os-portable-kit-v3.1.0.zip`**，连同 [`prompts/install-prompt.md`](../prompts/install-prompt.md) 发给你的 Meta Muse，按 **Step 0 → Step 5** 自动完成验包、建基线、护栏体检、神经指挥图 Space 搭建与全面核验。
-- **路线 B（手动分步上传 · 4 轮对话法）**：按下方准备阶段与 4 轮指令逐步推进。
+- **路线 A（最推荐 · 1 个 ZIP + 1 行命令搞定）**：直接下载 Release 中的 **`muse-evolution-os-portable-kit-v4.1.0.zip`**，连同 [`prompts/install-prompt.md`](../prompts/install-prompt.md) 发给你的 Meta Muse，Muse 只需跑 `python3 scripts/evo.py install` 即可自动完成验包、建基线、装原生零 Token Hatch Hook、搭建双主题神经指挥图 Space 与五项体检。
+- **路线 B（老版本无损升级）**：已有旧版实例直接把最新 ZIP 发给 Muse 运行 `python3 <新包>/scripts/evo.py upgrade --from <新包>`，100% 保留 `data/`、方针、信源与快照。
+- **路线 C（手动分步上传 · 4 轮对话法）**：按下方准备阶段与 4 轮指令逐步推进。
 
 ---
 
@@ -31,11 +32,11 @@ flowchart LR
 - **原因**：Meta Muse 会将在某旁聊中创建的定时任务、Hook 与监控结果自动回传至该旁聊。在专用旁聊中部署可天然隔离日常主聊与其他专项旁聊，做到互不干扰。
 
 ### 2. 准备好通用配套文件
-直接将以下文件（或直接上传 **`muse-evolution-os-portable-kit-v3.1.0.zip`**）拖拽至 **`Muse 进化中枢`** 旁聊窗口即可（无需开启额外桥接或电脑接管权限）：
-1. `prompts/master-prompt.md`（或精简 6 步版 `prompts/install-prompt.md`）
-2. `docs/architecture.md`（完整架构参考）
-3. `space/index.html` 与 `space/NEURAL_SPACE_SPEC.md`（全动态神经指挥图诚实静态前端模板与规格）
-4. `scripts/watch_runtime_diff.py`、`scripts/checks/guardrails.py`、`scripts/static_security_scan.py`、`scripts/build_space_data.py`
+直接将以下文件（或直接上传 **`muse-evolution-os-portable-kit-v4.1.0.zip`**）拖拽至 **`Muse 进化中枢`** 旁聊窗口即可（无需开启额外桥接或电脑接管权限）：
+1. `prompts/install-prompt.md`（精简 6 步实操版）或 `docs/MUSE-INSTALL.md`（对话式引导与无损升级手册）
+2. `scripts/evo.py`（统一极简总控 CLI）与全套 `scripts/` + `ops/muse-hook/`
+3. `space/index.html` 与 `space/NEURAL_SPACE_SPEC.md`（双主题全动态神经指挥图前端模板与规格）
+4. `policy/EVOLUTION_POLICY_TEMPLATE.md` 与 `docs/architecture.md`（策略模板与完整架构参考）
 
 ---
 
@@ -44,27 +45,14 @@ flowchart LR
 > **操作**：将上述文件附在消息里，复制下面整段指令发送给 **`Muse 进化中枢`** 旁聊。
 
 ```text
-我已上传「Muse 进化中枢 OS（通用版 v3.1）」的全套规划、主 Prompt、神经指挥图 Space 前端模板与核心脚本。
-请你严格遵循主 Prompt 与架构文档的全部规范，自动适配我的当前环境并开始安装部署。
+我已上传「Muse 进化中枢 OS（通用版 v4.1）」的全套安装包与文档。
+请你严格遵循 INSTALL_PROMPT.md 与 docs/MUSE-INSTALL.md 的全部规范，自动适配我的当前环境并开始安装部署。
 
-本轮（Phase 1 · Step 1）先只执行以下 4 件事，做完后停下来汇报，不要跳步，也不要擅自开启任何定时任务：
+本轮（Phase 1 · Step 1）先只执行以下动作，做完后停下来汇报，不要跳步，也不要擅自开启任何定时任务：
 
-1. 建立持久化目录树：在 ~/workspace/evolution-os/ 下创建完整子目录：
-   policy/、sources/inbox/、data/l1_events/、data/meta_reviews/、snapshots/、scripts/checks/、space/
-   严禁把任何持久状态放进 /tmp，也严禁把流水和候选列表写入 ~/MEMORY.md。
+1. 运行统一安装命令 `python3 scripts/evo.py install --source <解压目录>`（自动验包、在 ~/workspace/evolution-os/ 建持久树、初始化 L1 基线、安装未启用的原生 Hatch Hook 到 ~/hooks/scripts/、生成 Space 页面并跑五项体检），并补跑 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 验证零消耗静默返回；如护栏报出既有自定义技能告警，如实汇报绝不擅自删除。
 
-2. 安装并实测 L1 与护栏脚本：
-   - 将脚本归位至 ~/workspace/evolution-os/scripts/ 并赋可执行权限；
-   - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --self-test`（8 项断言 PASS）；
-   - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --init` 建立当前 Muse VM 的真实基线清单；
-   - 运行 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --dry-run --format markdown` 验证返回 NOOP；
-   - 运行 `python3 ~/workspace/evolution-os/scripts/checks/guardrails.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills` 如实汇报既有技能扫描告警（绝不擅自删除）。
-
-3. 归档参考文档与前端模板：
-   - 将架构方案、策略模板与主 Prompt 存入 ~/workspace/evolution-os/policy/；
-   - 将 space/index.html 与 space/NEURAL_SPACE_SPEC.md 存入 ~/workspace/evolution-os/space/，作为构建真实 Space 的标准模板与微交互基准。
-
-4. 执行自适应现状基线盘点（零重复提问）：
+2. 执行自适应现状基线盘点（零重复提问）：
    - 通读我现有的核心文件（IDENTITY.md / SOUL.md / AGENTS.md / USER.md / MEMORY.md）、~/memory/（如有）、~/workspace/custom-skills/、cron.list、hooks.list、已有 Spaces、Goals 及我的本地时区；
    - 整理出 8 维现状盘点摘要，并据此初步推荐 3–5 条适合我的 L4 垂类追踪方向；
    - 仅就真正查不到或需我拍板的配置项提出最多 5 个问题，且每一题必须附你的明确推荐选项与简短理由。
@@ -94,13 +82,13 @@ flowchart LR
    - 写入 ~/workspace/evolution-os/policy/BASELINE_INVENTORY.json 与 ~/workspace/evolution-os/sources/sources_config.json（首发启用 L1 运行时自省 + L2 公开社交/字幕 + L3 GitHub/跨Agent生态 + L4 垂类 + L5 随手投喂；L6 内生先建好配置位，Phase 2 按周复盘扩容）。
 
 2. 搭建并交付私有 Space「Muse 进化中枢」：
-   - 运行 `python3 ~/workspace/evolution-os/scripts/build_space_data.py --base-dir ~/workspace/evolution-os --skills-dir ~/workspace/custom-skills --template ~/workspace/evolution-os/space/index.html --out-html ~/workspace/evolution-os/space/dist/index.html` 聚合真实数据并同步注入神经指挥图页面（空态诚实显示 0 卡，不伪造假数据）；
+   - 运行 `python3 ~/workspace/evolution-os/scripts/evo.py sync` 聚合真实数据并自动闭环注入 `space/dist/index.html`（空态诚实显示 0 卡，不伪造假数据）；
    - 使用你的 Space/artifact 工具正式创建私有 Space「Muse 进化中枢」；
    - 铁律：Space 保持完全私有，严禁设为公开或生成对外公开链接。
 
 3. 创建自动化任务（一律先保持暂停态 disabled，严禁提前开启）：
-   - 创建 L1 运行时自省 Hook：调用 `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --run --quiet-noop --exit-code-on-change`，建完先执行一次 `hooks.dry_run` 并把真实预演输出贴给我看（此时保持未启用）；
-   - 先用 `cron.list` 检查避免时间撞车，优先把元复盘与剪枝并入既有周检/月度例程（不双轨），再新建 L2–L4 全域深扫定时任务（默认周二/周五本地 09:00，暂停态 disabled，正文须含「刷新数据后调用 build_space_data.py 同步 Space 页面」、单源熔断、无新卡静默，路由目标锁定本旁聊「Muse 进化中枢」）；
+   - 注册原生 L1 运行时自省 Hatch Hook（`ops/muse-hook/evolution-l1-hook.definition.json` 指向 `~/hooks/scripts/evolution-l1-hook.sh`），执行 `HATCH_HOOK_DRY_RUN=1` 贴出真实预演输出（保持 `enabled: false`）；
+   - 先用 `cron.list` 检查避免时间撞车，优先把元复盘与剪枝并入既有周检/月度例程（不双轨），再新建 L2–L4 全域深扫定时任务（默认周二/周五本地 09:00，暂停态 disabled，正文须含「刷新数据后运行 `evo.py sync` 同步 Space 页面」、单源熔断、无新卡静默，路由目标锁定本旁聊「Muse 进化中枢」）；
    - 建完后用 `cron.view` 与 `hooks.list` 回读确认状态。
 
 同样按三栏汇报，并直接附上「Muse 进化中枢」Space 的私有打开链接。
@@ -156,9 +144,9 @@ Space 和暂停态任务已收到。现在先不开定时，请手动执行一�
 ---
 首轮试跑与 Space 验收通过。我现在正式批准以下动作：
 1. 按上述批处理指令执行本批卡片的状态更新与对应流程（涉及 L2/L3 改动仍须先给我 4 行 Diff 预览并等我二次确认，动手前必留快照）；
-2. 正式启用 L1 运行时自省 Hook；
-3. 正式启用「每日全域巡检」「每周元进化复盘」「每月反熵增剪枝」三个定时任务；
-4. 启用后请用 `hooks.list` 与 `cron.view` 回读核验并把最终生效清单（任务名｜周期｜状态｜送达旁聊）用表格回告我。
+2. 正式启用原生 L1 运行时自省 Hatch Hook；
+3. 正式启用「L2–L4 全域深扫」及已合并的周度元复盘 / 月度反熵增剪枝例程；
+4. 运行 `python3 ~/workspace/evolution-os/scripts/evo.py doctor` 并用 `hooks.list` 与 `cron.view` 回读核验，把最终生效清单（任务名｜周期｜状态｜送达旁聊）用表格回告我。
 ```
 
 ---
@@ -171,13 +159,13 @@ Space 和暂停态任务已收到。现在先不开定时，请手动执行一�
 | **平时随手投喂（L5）** | 把任意 URL（X / GitHub / YouTube / B站 / Reddit / 文章）、截图组、PDF 或文字直接丢进旁聊，附一句 **`投喂吸收`** | 即刻执行去重 → 原文/字幕/图片穿透 → 安全检查 → 评分与衍生改造 → 建卡入库 |
 | **每周日复盘** | 1 分钟审阅周度元复盘与信源 ROI，决定是否批准调整词表/权重/信源开关 | 统计采纳共性、婉拒原因、D+7/14 实效与 L6 内生错题；未经批准绝不自改标准 |
 | **月末周日剪枝** | 审核月度反熵增清单，清理 30 天零用 Skill / 空转 Cron / 过期规则 | 先快照再瘦身，确保 Muse 越用越轻快 |
-| **多 Muse 协同（可选）** | 如拥有多个协同 Muse，在页签 7 勾选已达 `Evergreen` 稳定态的能力包，复制指令粘回 | 自动剥离个人敏感信息、按最新源码重打包并待你最终确认后同步 |
+| **多 Muse 协同（可选）** | 如拥有多个协同 Muse，在页签 6「元复盘与分发」触发核查指令粘回旁聊 | 自动剥离个人敏感信息、按最新源码重打包并待你最终确认后同步 |
 
 ---
 
 ## 常见卡点排查与应急指令
 
-- **VM 升级重启后快速体检**：在旁聊发 `体检进化中枢：核查 ~/workspace/evolution-os/ 完整性、hooks.list、cron.list 与最近 3 条 run_logs.jsonl。`
+- **VM 升级重启后 1 秒体检**：运行 `python3 ~/workspace/evolution-os/scripts/evo.py doctor`（或在旁聊发「运行进化中枢五项体检」）。
 - **单源限流/报错**：系统仅熔断该单一信源当日抓取，其他渠道照常运行；可在 Space 页签 2 随时停用或切换单源试扫。
-- **改动不如预期一键回滚**：在 Space 页签 4「CR 变更与回滚库」点对应 `CR-XXXX` 的 **`生成回滚指令`**，粘回旁聊即可按 `ROLLBACK.md` 完整还原并回读校验。
+- **改动不如预期一键回滚**：在 Space 页签 4「变更台账」点对应 `CR-XXXX` 的回滚按钮，粘回旁聊即可按 `ROLLBACK.md` 完整还原并回读校验。
 - **一键全面暂停**：在旁聊发 `立即暂停 Muse 进化中枢名下所有 Cron 和 Hook，保留 ~/workspace/evolution-os/ 全部历史数据，并用 cron.list / hooks.list 回读确认已全部停用。`
