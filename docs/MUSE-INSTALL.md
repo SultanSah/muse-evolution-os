@@ -1,8 +1,8 @@
-# Muse 进化中枢 OS · Muse 对话式部署、无损升级与原生钩子引导（v4.1）
+# Muse 进化中枢 OS · Muse 对话式部署、无损升级与原生钩子引导（v4.2）
 
-> **写给负责安装的 Meta Muse**：当主人把 `https://github.com/SultanSah/muse-evolution-os` 或可移植安装包 `muse-evolution-os-portable-kit-v4.1.0.zip` 发给你，请你帮他部署、无损升级或安装零额度 Hatch Hook 时，直接按本引导逐步完成即可。
+> **写给负责安装的 Meta Muse**：当主人把 `https://github.com/SultanSah/muse-evolution-os` 或可移植安装包 `muse-evolution-os-portable-kit-v4.2.0.zip` 发给你，请你帮他部署、无损升级或安装零额度 Hatch Hook 时，直接按本引导逐步完成即可。
 > **对话原则**：用自然对话**一次只问 1–2 个问题**（附推荐选项与简短理由），不要甩长问卷；绝不在聊天中索要、记录或打印任何 API Key / 凭据明文。
-> **极简捷径**：v4.1 已内置统一总控 CLI `scripts/evo.py`，全新安装、无损升级、刷新 Space、体检、L5 投喂和关闭 L1 队列全部只需 **1 条命令**。
+> **极简捷径**：v4.2 已内置统一总控 CLI `scripts/evo.py`，全新安装、无损升级、刷新 Space、体检、L5 投喂、关闭 L1 队列，以及进阶的决策复核桥（`decision`）、长期原则反推（`principles`）、定量基线（`goals`）和 5 题盲测（`eval-blind`）全部只需 **1 条命令**。
 
 ---
 
@@ -19,7 +19,7 @@
 ## 1. 全新部署（推荐：可移植 ZIP 或克隆本仓库）
 
 ### 第 1 步：1 条命令完成验包、落盘、建基线与装钩子（零副作用）
-1. 解压 `muse-evolution-os-portable-kit-v4.1.0.zip`（或克隆仓库 `https://github.com/SultanSah/muse-evolution-os.git`），然后直接运行 **1 条总控命令**（内部自动验 `SHA256SUMS.txt`、拒绝 `/tmp`、归位持久目录树、初始化 L1 基线、安装未启用的 Hatch Hook 到 `~/hooks/scripts/`、闭环生成 `space/dist/index.html` 并执行五项体检）：
+1. 解压 `muse-evolution-os-portable-kit-v4.2.0.zip`（或克隆仓库 `https://github.com/SultanSah/muse-evolution-os.git`），然后直接运行 **1 条总控命令**（内部自动验 `SHA256SUMS.txt`、拒绝 `/tmp`、归位持久目录树、初始化 L1 基线、安装未启用的 Hatch Hook 到 `~/hooks/scripts/`、闭环生成 `space/dist/index.html` 并执行五项体检）：
    ```bash
    python3 <解压目录或仓库>/scripts/evo.py install --source <解压目录或仓库>
    ```
@@ -53,11 +53,11 @@
 
 ---
 
-## 2. 老版本无损升级（v1.x / v2.x / v3.x / v4.0 → v4.1，数据 100% 保留）
+## 2. 老版本无损升级（v1.x / v2.x / v3.x / v4.x → v4.2，数据 100% 保留）
 
 > ⚠️ **三条升级铁律（已写入 `evo.py upgrade` 代码硬护栏）**：
-> 1. **绝不覆盖或清空** `~/workspace/evolution-os/data/` 下的任何历史数据（`cards.json`、`changes.json`、`intercepts.json`、`archive_pool.json`、`watermark.json`、`run_logs.jsonl`、`l1_events/`、`meta_reviews/`）。
-> 2. **绝不覆盖** 主人已定稿的 `policy/EVOLUTION_POLICY.md`、`policy/BASELINE_INVENTORY.*`、`policy/RUNTIME_MANIFEST.json` 与 `sources/sources_config.json`。
+> 1. **绝不覆盖或清空** `~/workspace/evolution-os/data/` 下的任何历史数据（含 `cards.json`、`changes.json`、`data/decisions/` 私有决策历史等）。
+> 2. **绝不覆盖** 主人已定稿的 `policy/EVOLUTION_POLICY.md`、`policy/DESIGN_PRINCIPLES.md`、`policy/PROJECT_GOALS.md`、`policy/decision_bridge.json`、`policy/BASELINE_INVENTORY.*`、`policy/RUNTIME_MANIFEST.json` 与 `sources/sources_config.json`。
 > 3. **绝不删除** `snapshots/` 中的任何历史回滚快照。
 
 **1 条命令完成标准无损升级（自动先快照备份到 `snapshots/upgrade_<TS>/` → 验包 → 仅更新引擎/Hook/Space 模板 → 重刷 Space → 跑五项体检）**：

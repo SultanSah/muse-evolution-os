@@ -29,6 +29,10 @@ for (const rel of [
   "scripts/doctor.py",
   "scripts/package_portable_kit.py",
   "scripts/test_e2e_pipeline.py",
+  "decision_bridge/bridge.py",
+  "decision_bridge/strategy.py",
+  "decision_bridge/store.py",
+  "decision_bridge/test_bridge.py",
   "ops/muse-hook/evolution-l1-hook.sh",
   "ops/muse-hook/evolution-guardrails-hook.sh",
 ]) {
@@ -206,6 +210,7 @@ assert.strictEqual(demo.createdNodes.length, 16, `Expected 16 neural nodes in de
 assert.strictEqual(demo.document.getElementById("brandAvatar").src, "./assets/avatar.jpg", "HTTPS demo should load brand avatar");
 assert(demo.document.getElementById("cardList").innerHTML.includes('class="ba-grid"'), "Missing Before/After comparison grid");
 assert(demo.document.getElementById("cardList").innerHTML.includes('class="ring"'), "Missing SVG score ring");
+assert(demo.document.getElementById("cardList").innerHTML.includes('class="decision-review"'), "Missing advisory decisionPanel in demo");
 
 // Dual-theme toggle + persistence
 assert.strictEqual(demo.docAttrs["data-theme"], "dark");
@@ -283,6 +288,26 @@ const hydrated = runInMockDom(
 );
 const hCards = hydrated.document.getElementById("cardList").innerHTML;
 assert(hCards.includes("EV-9999") && !hCards.includes("javascript:"), "XSS javascript: URI guard failed!");
+assert(!hCards.includes('class="decision-review"'), "Card without decision projection must not render decisionPanel!");
 assert(hydrated.document.getElementById("fullRunLogs").innerHTML.includes("扫描 1733 份文件"));
 
-console.log("[PASS] v4.1 Neural Space UI: LF + dual-theme + Ctrl+K quick actions + copy preview modal + Before/After cards + empty/live hydration + XSS URI guard!");
+// 7. Hydrated card WITH counter-evidence decision projection renders sanitized 6-field panel
+const withCounter = runInMockDom(
+  {
+    policy_version: "v4.2-live",
+    snapshot_label: "2026-12-31 00:30",
+    cards: [{
+      id: "EV-0101", short_title: "反证卡", title: "Counter Evidence Card", status: "已落地观察",
+      score: 86, priority: "P1", track: "B", risk: "L2", layer: "L3", cred: "T1",
+      url: "https://example.com", rec: "Review",
+      decision: { rev: 2, action: "暂停", signal: "先查反证", field_support: 0, counter: 1, check_on: "2027-01-15" },
+    }],
+    p0_alerts: [], intercepts: [], archive_pool: [], changes: [], skills: [], run_logs: [],
+    l1: { total_files: 100, pending_count: 0, breakdown: { docs: 100 } },
+  },
+  "https:"
+);
+const wcHtml = withCounter.document.getElementById("cardList").innerHTML;
+assert(wcHtml.includes("决策复核 · 先查反证") && wcHtml.includes("建议 暂停") && wcHtml.includes("反证来源 1"), "Counter-evidence decisionPanel failed to render!");
+
+console.log("[PASS] v4.2 Neural Space UI: LF + dual-theme + decisionPanel + Ctrl+K quick actions + copy preview modal + Before/After + hydration + XSS guard!");

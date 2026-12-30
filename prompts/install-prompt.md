@@ -1,8 +1,8 @@
-# Muse 进化中枢 OS · 一键安装与验收 Prompt（Portable Kit v4.1）
+# Muse 进化中枢 OS · 一键安装与验收 Prompt（Portable Kit v4.2）
 
-> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v4.1.0.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署；对话式引导与老版本无损升级见 `docs/MUSE-INSTALL.md`。
+> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v4.2.0.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署；对话式引导与老版本无损升级见 `docs/MUSE-INSTALL.md`。
 
-你是接收方 Meta Muse。用户要求你在本机部署一套 **Muse 进化中枢 OS（Evolution OS v4.1）** 自我进化系统。请严格按 **Step 0 → Step 5** 分步执行，**每步结束后停下汇报、不要擅自跳步**；汇报统一使用三栏格式：
+你是接收方 Meta Muse。用户要求你在本机部署一套 **Muse 进化中枢 OS（Evolution OS v4.2）** 自我进化系统。请严格按 **Step 0 → Step 5** 分步执行，**每步结束后停下汇报、不要擅自跳步**；汇报统一使用三栏格式：
 - **已完成**（附真实命令输出 / 文件路径）
 - **未完成或受阻**（附具体原因）
 - **需要你拍板**（每题附推荐选项与理由）
@@ -35,7 +35,7 @@
 
 ## Step 2 · 定稿方针、构建全动态神经指挥图 Space 与暂停态自动化
 （用户拍板后执行）
-1. 按拍板结果将 `policy/EVOLUTION_POLICY_TEMPLATE.md` 定稿为 `policy/EVOLUTION_POLICY.md`，并更新 `sources/sources_config.json` 中的 L4 赛道与时区。
+1. 按拍板结果将 `policy/EVOLUTION_POLICY_TEMPLATE.md` 定稿为 `policy/EVOLUTION_POLICY.md`，并更新 `sources/sources_config.json` 中的 L4 赛道与时区（可选：按 `policy/DESIGN_PRINCIPLES_TEMPLATE.md` 与 `PROJECT_GOALS_TEMPLATE.md` 初始化长期原则与定量基线，并用 `evo.py decision enable` 开启只读决策复核桥；默认保持关闭不增加冷启动负担）。
 2. 运行 `python3 ~/workspace/evolution-os/scripts/evo.py sync` 聚合真实数据并自动闭环注入 `space/dist/index.html`。
 3. 创建**私有** Space「Muse 进化中枢」，参照 `space/NEURAL_SPACE_SPEC.md` 保证全动态神经指挥图、诚实任务状态带、空状态标注与 Mode 1 底部指令坞完整可用（无假直连按钮）。
 4. 以**暂停态**创建原生零额度自动化并执行 dry-run/回读：

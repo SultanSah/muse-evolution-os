@@ -1,0 +1,11 @@
+{
+  "variable": "新流程每份复核和返工的分钟数",
+  "unit": "人分钟/份",
+  "direction": "min",
+  "domain": [0, 30],
+  "probes": [10, 15, 20],
+  "options": [
+    {"name": "旧流程", "eligible": true, "fixed": 40, "rate": 0},
+    {"name": "新流程", "eligible": true, "fixed": 25, "rate": 1}
+  ]
+}

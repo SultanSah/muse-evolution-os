@@ -7,22 +7,22 @@
 **English** | [简体中文](./README.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v4.1%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
+[![Version](https://img.shields.io/badge/version-v4.2%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
 [![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> An open-source, Meta Muse–native **autonomous self-evolution operating system** (**v4.1 One-Command CLI × Dual-Theme Flagship Edition**).  
-> Combines a **unified zero-dependency CLI (`evo.py` for 1-command install, lossless upgrade, sync, doctor, and drop-in feeding)**, a **Dual-Theme Neural Command Graph Space (Obsidian Gold × Porcelain Jade + `⌘K` Spotlight + WebView-safe copy preview)**, **native zero-token Hatch Hooks**, a **SHA-256 verified Portable Kit**, and **deterministic security guardrails** — built purely on Python 3.10+ stdlib and zero-build HTML/JS.
+> An open-source, Meta Muse–native **autonomous self-evolution operating system** (**v4.2 Advisory Decision Bridge × 3 Core Governance Skills × Dual-Theme Flagship Edition**).  
+> Combines a **unified zero-dependency CLI (`evo.py`: install, lossless upgrade, decision bridge, principles mining, quantitative goals baseline, 5-case blind eval)**, an **advisory counter-evidence & break-even decision engine (`decision_bridge/`)**, a **Dual-Theme Neural Command Graph Space (`⌘K` Spotlight + WebView copy modal)**, **native zero-token Hatch Hooks**, and a **SHA-256 verified Portable Kit** — pure Python 3.10+ stdlib, zero dependencies.
 
 > [!TIP]
 > ### 2-Step Quick Start (Plug-and-Play for Any Meta Muse, Zero Manual CLI Needed)
 > 1. **Preview Live Space**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)** (toggle **Obsidian Dark / Porcelain Light** top-right, or press `Ctrl+K` / `⌘K` for instant quick actions & search).
-> 2. **1 ZIP + 1 Message Auto-Install**: Download **[`muse-evolution-os-portable-kit-v4.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.1.0/muse-evolution-os-portable-kit-v4.1.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
+> 2. **1 ZIP + 1 Message Auto-Install**: Download **[`muse-evolution-os-portable-kit-v4.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.2.0/muse-evolution-os-portable-kit-v4.2.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
 >
 > ```text
-> Please unzip the attached muse-evolution-os-portable-kit-v4.1.0.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and use scripts/evo.py install to deploy & verify Muse Evolution OS v4.1 step by step from Step 0 through Step 5. Pause after each step with a 3-column report—do not skip steps or enable scheduled automations early.
+> Please unzip the attached muse-evolution-os-portable-kit-v4.2.0.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and use scripts/evo.py install to deploy & verify Muse Evolution OS v4.2 step by step from Step 0 through Step 5. Pause after each step with a 3-column report—do not skip steps or enable scheduled automations early.
 > ```
 
 ---
@@ -31,9 +31,9 @@
 
 | Scenario | Recommended Entry | Highlights | How to Start |
 | :--- | :--- | :--- | :--- |
-| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v4.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.1.0/muse-evolution-os-portable-kit-v4.1.0.zip) | Single offline ZIP + `SHA256SUMS.txt` + 1-command `evo.py install` + executable `.sh` bits | Upload ZIP to Muse and paste the starter message above |
+| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v4.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.2.0/muse-evolution-os-portable-kit-v4.2.0.zip) | Single offline ZIP + `SHA256SUMS.txt` + 1-command `evo.py install` + executable `.sh` bits | Upload ZIP to Muse and paste the starter message above |
 | **Conversational Zero-CLI Install** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | Scene 0 auto-triage + 1–2 plain questions per turn + native Hatch Hook setup | Share `docs/MUSE-INSTALL.md` link or text with your Muse |
-| **Lossless Upgrade (v2 / v3 / v4.0 → v4.1)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | `evo.py upgrade` enforces 3 Iron Rules in code (`data/`, policy, sources & snapshots untouched) | Paste the upgrade prompt below for auto-snapshot + 5/5 doctor check |
+| **Lossless Upgrade (v2 / v3 / v4.x → v4.2)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | `evo.py upgrade` enforces 3 Iron Rules in code (`data/`, policies, principles, goals & snapshots untouched) | Paste the upgrade prompt below for auto-snapshot + 5/5 doctor check |
 | **Local Dev & Custom Packaging** | Clone this repo | Zero dependencies, 8 automated self-tests/E2E checks + reproducible kit packager | Run `scripts/test_e2e_pipeline.py` & `node scripts/test_space_frontend.js` |
 
 ---
@@ -71,8 +71,16 @@
 
 ---
 
-## What's New in v4.1 (Effortless Deployment × Daily Ergonomics)
+## What's New in v4.2 (Advisory Decision Bridge × 3 Governance Skills)
 
+- **★ NEW: Deterministic Advisory Decision & Counter-Evidence Bridge (`decision_bridge/`, default OFF)**
+  - Integrates `strategic-thinking-engine` with a per-space isolated, optimistic-concurrency atomic journal (`data/decisions/<space_id>/`):
+    - Locks immutable original decision baselines, separates `reference` / `trial` / real `field` evidence, **blocks `"维持"` on any single counter-evidence** (`先查反证`), promotes to `可复验经验` only after 2 independent real `field` supports with 0 counters, computes exact rational break-even thresholds (`evo.py decision thresholds`), and deduplicates daily/weekly review agendas (`evo.py decision agenda`).
+    - Strictly `advisory` (zero write/approval/score authority); projects ONLY 6 sanitized fields onto Space cards (`decisionPanel(c)`), never leaking private notes into HTML. Toggle anytime via `evo.py decision enable / disable`.
+- **★ NEW: 3 Foundational Cognitive Governance Skills (`principles` / `goals` / `eval-blind`)**
+  - **Long-Term Trade-Off Principles** ([`policy/DESIGN_PRINCIPLES_TEMPLATE.md`](./policy/DESIGN_PRINCIPLES_TEMPLATE.md) + `evo.py principles`): extracts real historical approval/rejection evidence from `data/cards.json` to ground 5 model-agnostic binary principles.
+  - **North Star & Subsystem Rulers** ([`policy/PROJECT_GOALS_TEMPLATE.md`](./policy/PROJECT_GOALS_TEMPLATE.md) + `evo.py goals`): defines 1 North Star + automated quantitative baseline measurement in 1 command.
+  - **3-Gate Pre-Check & 5-Decision Blind Eval** ([`policy/EMPIRICAL_RESEARCH_PLAYBOOK.md`](./policy/EMPIRICAL_RESEARCH_PLAYBOOK.md) + `evo.py eval-blind`): hides 5 past real user decisions into an anonymous exam for a clean session reading only Principles + Goals — requires **5/5 (`DELEGATION_READY`)** before delegating low-risk L1 choices, feeding misses back into rules.
 - **0. Unified One-Command CLI (`scripts/evo.py`)**
   - Collapses 7 multi-flag scripts into 6 zero-friction subcommands: `install`, `upgrade --from` (enforcing the 3 Lossless Upgrade Iron Rules in code with auto-snapshot backup), `sync`, `doctor`, `feed`, and `close-l1`.
   - `build_space_data.py` now auto-injects `space/dist/index.html` by default (zero flags required), and the portable kit pre-sets POSIX `0755` execute bits on `.sh` hooks inside the ZIP.
@@ -120,7 +128,7 @@ Already running `v2.x` or `v3.x`? **Never delete `~/workspace/evolution-os/`!** 
 Paste this message to your Meta Muse to upgrade cleanly:
 
 ```text
-Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v4.1 using the uploaded muse-evolution-os-portable-kit-v4.1.0.zip (or https://github.com/SultanSah/muse-evolution-os). Run `python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>` (which automatically backs up to snapshots/ and protects data/, policy/EVOLUTION_POLICY.md, sources/sources_config.json, and snapshots/), then dry-run `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` and report all 5 doctor checks.
+Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v4.2 using the uploaded muse-evolution-os-portable-kit-v4.2.0.zip (or https://github.com/SultanSah/muse-evolution-os). Run `python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>` (which automatically backs up to snapshots/ and protects data/, policy/EVOLUTION_POLICY.md, DESIGN_PRINCIPLES.md, PROJECT_GOALS.md, sources_config.json, and snapshots/), then dry-run `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` and report all 5 doctor checks.
 ```
 
 ---
@@ -158,8 +166,15 @@ muse-evolution-os/
 │       ├── evolution-l1-hook.definition.json
 │       ├── evolution-guardrails-hook.sh # Read-only guardrails hook (alerts without deleting user skills)
 │       └── evolution-guardrails-hook.definition.json
+├── decision_bridge/                     # ★ Optional advisory decision review & counter-evidence engine (default OFF)
+│   ├── bridge.py / strategy.py / store.py # Read-only routing, 6-field projection, dedup agenda, atomic per-space store
+│   ├── policy/                          # automation.json (zero-authority advisory lock) & MUSE-RULE.md
+│   └── skills/strategic-thinking-engine/ # 10 decision methods, revision verifier (review.py) & break-even (thresholds.py)
 ├── policy/
 │   ├── EVOLUTION_POLICY_TEMPLATE.md     # Universal policy template (merged orchestrator, schedule, gates)
+│   ├── DESIGN_PRINCIPLES_TEMPLATE.md    # ★ Long-term trade-off principles template (/design-principles)
+│   ├── PROJECT_GOALS_TEMPLATE.md        # ★ North Star & subsystem quantitative rulers (/project-goals)
+│   ├── EMPIRICAL_RESEARCH_PLAYBOOK.md   # ★ 3-Gate Pre-Check & 5-Decision Blind Eval (/empirical-research)
 │   ├── FREE_MODEL_PRIVACY_GUARDRAIL.md  # Privacy routing guardrail against :free training retention
 │   └── MCP_SKILLS_GA_PLAN.md            # Governance plan for MCP server-delivered dynamic skills
 ├── sources/
@@ -191,7 +206,7 @@ muse-evolution-os/
 
 ## Local Verification & Runtime Commands
 
-### Run All 9 Built-In Tests Locally (Zero Dependencies)
+### Run All 10 Built-In Tests Locally (Zero Dependencies)
 ```bash
 python3 scripts/watch_runtime_diff.py --self-test
 python3 scripts/checks/guardrails.py --self-test
@@ -199,6 +214,7 @@ python3 scripts/static_security_scan.py --self-test
 python3 scripts/build_space_data.py --self-test
 python3 scripts/doctor.py --self-test
 python3 scripts/evo.py --self-test
+python3 -B -X utf8 decision_bridge/test_bridge.py -v
 python3 scripts/package_portable_kit.py --self-test
 python3 scripts/test_e2e_pipeline.py
 node scripts/test_space_frontend.js
@@ -220,8 +236,15 @@ python3 ~/workspace/evolution-os/scripts/evo.py doctor
 python3 ~/workspace/evolution-os/scripts/evo.py feed "https://github.com/example/skill"
 python3 ~/workspace/evolution-os/scripts/evo.py close-l1 "Reviewed informational update"
 
-# 4. Build a clean, SHA-256-verified v4.1.0 portable kit ZIP (.sh pre-marked 0755)
-python3 scripts/package_portable_kit.py --version 4.1.0
+# 4. Cognitive & Advisory Decision commands: toggle bridge / check agenda / mine principles / baseline goals / 5-case blind eval
+python3 ~/workspace/evolution-os/scripts/evo.py decision enable
+python3 ~/workspace/evolution-os/scripts/evo.py decision agenda
+python3 ~/workspace/evolution-os/scripts/evo.py principles
+python3 ~/workspace/evolution-os/scripts/evo.py goals
+python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5
+
+# 5. Build a clean, SHA-256-verified v4.2.0 portable kit ZIP (.sh pre-marked 0755)
+python3 scripts/package_portable_kit.py --version 4.2.0
 ```
 
 ---

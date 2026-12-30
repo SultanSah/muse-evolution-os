@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "enabled": false,
+  "mode": "advisory",
+  "skill": "strategic-thinking-engine",
+  "skill_version": "1.1.0",
+  "host_reference": "4.2.0",
+  "trigger": {
+    "always_review": [
+      "explicit_decision",
+      "material_tradeoff",
+      "contradictory_evidence",
+      "difficult_to_reverse",
+      "repeat_failure",
+      "due_review"
+    ],
+    "risk": [
+      "L2",
+      "L3"
+    ],
+    "bypass": [
+      "translation",
+      "formatting",
+      "lookup",
+      "routine_execution"
+    ]
+  },
+  "scheduling": {
+    "driver": "reuse_host",
+    "create_cron": false,
+    "enable_hooks": false,
+    "timezone": "host",
+    "on_card": "review_when_triggered",
+    "on_new_counter": "reopen_review",
+    "daily": "collect_overdue_once",
+    "weekly": "audit_open_and_recent",
+    "follow_days": [
+      7,
+      14,
+      30
+    ],
+    "anchor": "landed_on"
+  },
+  "authority": {
+    "write_card_status": false,
+    "change_score": false,
+    "change_approval": false,
+    "auto_publish": false,
+    "share_journal": false,
+    "auto_install": false
+  },
+  "storage": {
+    "key_fields": [
+      "space_id",
+      "card_id",
+      "change_id",
+      "revision"
+    ],
+    "private": true,
+    "project_evidence_to_html": false
+  }
+}

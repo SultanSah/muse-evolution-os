@@ -67,6 +67,9 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
         ("prompts/install-prompt.md", "INSTALL_PROMPT.md"),
         ("docs/MUSE-INSTALL.md", "docs/MUSE-INSTALL.md"),
         ("policy/EVOLUTION_POLICY_TEMPLATE.md", "policy/EVOLUTION_POLICY_TEMPLATE.md"),
+        ("policy/DESIGN_PRINCIPLES_TEMPLATE.md", "policy/DESIGN_PRINCIPLES_TEMPLATE.md"),
+        ("policy/PROJECT_GOALS_TEMPLATE.md", "policy/PROJECT_GOALS_TEMPLATE.md"),
+        ("policy/EMPIRICAL_RESEARCH_PLAYBOOK.md", "policy/EMPIRICAL_RESEARCH_PLAYBOOK.md"),
         ("policy/FREE_MODEL_PRIVACY_GUARDRAIL.md", "policy/FREE_MODEL_PRIVACY_GUARDRAIL.md"),
         ("policy/MCP_SKILLS_GA_PLAN.md", "policy/MCP_SKILLS_GA_PLAN.md"),
         ("docs/deployment-guide.md", "policy/deployment-guide.md"),
@@ -83,6 +86,21 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
         ("ops/muse-hook/evolution-guardrails-hook.sh", "ops/muse-hook/evolution-guardrails-hook.sh"),
         ("ops/muse-hook/evolution-guardrails-hook.definition.json", "ops/muse-hook/evolution-guardrails-hook.definition.json"),
         ("ops/muse-hook/README.md", "ops/muse-hook/README.md"),
+        ("decision_bridge/__init__.py", "decision_bridge/__init__.py"),
+        ("decision_bridge/bridge.py", "decision_bridge/bridge.py"),
+        ("decision_bridge/strategy.py", "decision_bridge/strategy.py"),
+        ("decision_bridge/store.py", "decision_bridge/store.py"),
+        ("decision_bridge/policy/automation.json", "decision_bridge/policy/automation.json"),
+        ("decision_bridge/policy/MUSE-RULE.md", "decision_bridge/policy/MUSE-RULE.md"),
+        ("decision_bridge/skills/strategic-thinking-engine/SKILL.md", "decision_bridge/skills/strategic-thinking-engine/SKILL.md"),
+        ("decision_bridge/skills/strategic-thinking-engine/examples/pilot.json", "decision_bridge/skills/strategic-thinking-engine/examples/pilot.json"),
+        ("decision_bridge/skills/strategic-thinking-engine/references/event.md", "decision_bridge/skills/strategic-thinking-engine/references/event.md"),
+        ("decision_bridge/skills/strategic-thinking-engine/references/methods.md", "decision_bridge/skills/strategic-thinking-engine/references/methods.md"),
+        ("decision_bridge/skills/strategic-thinking-engine/references/project-rule.md", "decision_bridge/skills/strategic-thinking-engine/references/project-rule.md"),
+        ("decision_bridge/skills/strategic-thinking-engine/references/review.md", "decision_bridge/skills/strategic-thinking-engine/references/review.md"),
+        ("decision_bridge/skills/strategic-thinking-engine/references/thresholds.md", "decision_bridge/skills/strategic-thinking-engine/references/thresholds.md"),
+        ("decision_bridge/skills/strategic-thinking-engine/scripts/review.py", "decision_bridge/skills/strategic-thinking-engine/scripts/review.py"),
+        ("decision_bridge/skills/strategic-thinking-engine/scripts/thresholds.py", "decision_bridge/skills/strategic-thinking-engine/scripts/thresholds.py"),
         ("sources/sources_config.json", "sources/sources_config.json"),
         ("space/NEURAL_SPACE_SPEC.md", "space/NEURAL_SPACE_SPEC.md"),
         ("space/index.html", "space/index.html"),
@@ -106,7 +124,8 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
 - `docs/MUSE-INSTALL.md` — 对话式部署、老版本无损升级与云电脑重启恢复完整指南。
 - `SHA256SUMS.txt` — 包内全部文件 SHA-256 校验清单（Unix LF 格式，可直接 `sha256sum -c SHA256SUMS.txt`）。
 - `ops/muse-hook/` — 原生适配 Meta Muse `$HATCH_HOOK_RUNTIME` 的零额度 L1 自省与护栏 Hatch Hook 套件。
-- `policy/` — 进化方针模板、免费模型隐私护栏、MCP Skills GA 治理预案、完整架构规划与部署手册。
+- `decision_bridge/` — ★ 只读建议型决策复核桥（`strategic-thinking-engine` + 反证熔断 + 临界值计算 + 原子隔离私有存储，默认关闭，`evo.py decision enable` 一键启停）。
+- `policy/` — 进化方针模板、长期原则模板（`/design-principles`）、定量验收尺（`/project-goals`）、实证三关与 5 题盲测（`/empirical-research`）、隐私护栏与治理预案。
 - `scripts/watch_runtime_diff.py` — L1 运行时自省零 Token Diff 探测脚本（含 `self_improvement` 防误报与 `--close-pending` 队列关闭）。
 - `scripts/checks/guardrails.py` — 确定性运行时护栏巡检（技能危险模式 + 提示词注入 + MCP 只读 waiver + `RUNTIME_MANIFEST` + JSON 完整性）。
 - `scripts/static_security_scan.py` — 外部候选仓库/技能采纳前 10 规则静态安全防火墙。
@@ -223,7 +242,7 @@ def main() -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · 可移植安装包构建脚本")
-    parser.add_argument("--version", default="4.1.0", help="安装包版本号（默认 4.1.0）")
+    parser.add_argument("--version", default="4.2.0", help="安装包版本号（默认 4.2.0）")
     parser.add_argument("--out", default="", help="输出 ZIP 路径")
     parser.add_argument("--self-test", action="store_true", help="运行打包与 SHA-256 完整性端到端自测")
     args = parser.parse_args()

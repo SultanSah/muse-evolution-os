@@ -19,12 +19,13 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -39,6 +40,9 @@ PROTECTED_REL_PREFIXES = (
 )
 PROTECTED_REL_EXACT = {
     "policy/EVOLUTION_POLICY.md",
+    "policy/DESIGN_PRINCIPLES.md",
+    "policy/PROJECT_GOALS.md",
+    "policy/decision_bridge.json",
     "policy/RUNTIME_MANIFEST.json",
     "policy/BASELINE_INVENTORY.json",
     "policy/meta_settings.json",
@@ -57,6 +61,21 @@ ENGINE_UPGRADE_FILES = [
     "ops/muse-hook/evolution-guardrails-hook.sh",
     "ops/muse-hook/evolution-guardrails-hook.definition.json",
     "ops/muse-hook/README.md",
+    "decision_bridge/__init__.py",
+    "decision_bridge/bridge.py",
+    "decision_bridge/strategy.py",
+    "decision_bridge/store.py",
+    "decision_bridge/policy/automation.json",
+    "decision_bridge/policy/MUSE-RULE.md",
+    "decision_bridge/skills/strategic-thinking-engine/SKILL.md",
+    "decision_bridge/skills/strategic-thinking-engine/examples/pilot.json",
+    "decision_bridge/skills/strategic-thinking-engine/references/event.md",
+    "decision_bridge/skills/strategic-thinking-engine/references/methods.md",
+    "decision_bridge/skills/strategic-thinking-engine/references/project-rule.md",
+    "decision_bridge/skills/strategic-thinking-engine/references/review.md",
+    "decision_bridge/skills/strategic-thinking-engine/references/thresholds.md",
+    "decision_bridge/skills/strategic-thinking-engine/scripts/review.py",
+    "decision_bridge/skills/strategic-thinking-engine/scripts/thresholds.py",
     "space/index.html",
     "space/NEURAL_SPACE_SPEC.md",
     "docs/MUSE-INSTALL.md",
@@ -64,6 +83,9 @@ ENGINE_UPGRADE_FILES = [
 
 POLICY_REF_FILES = [
     "policy/EVOLUTION_POLICY_TEMPLATE.md",
+    "policy/DESIGN_PRINCIPLES_TEMPLATE.md",
+    "policy/PROJECT_GOALS_TEMPLATE.md",
+    "policy/EMPIRICAL_RESEARCH_PLAYBOOK.md",
     "policy/FREE_MODEL_PRIVACY_GUARDRAIL.md",
     "policy/MCP_SKILLS_GA_PLAN.md",
 ]
@@ -291,7 +313,7 @@ def cmd_upgrade(args: argparse.Namespace) -> int:
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     backup_dir = base_dir / "snapshots" / f"upgrade_{ts}"
     backup_dir.mkdir(parents=True, exist_ok=True)
-    for sub in ("scripts", "space", "ops"):
+    for sub in ("scripts", "space", "ops", "decision_bridge"):
         old = base_dir / sub
         if old.exists():
             shutil.copytree(old, backup_dir / sub, dirs_exist_ok=True)
@@ -440,6 +462,305 @@ def cmd_close_l1(args: argparse.Namespace) -> int:
     return 0
 
 
+def _import_decision_bridge(base_dir: Path):
+    """Locate and import decision_bridge from <base_dir> or this script's parent repo."""
+    for root in (base_dir, Path(__file__).resolve().parent.parent):
+        if (root / "decision_bridge" / "bridge.py").exists():
+            if str(root) not in sys.path:
+                sys.path.insert(0, str(root))
+            import decision_bridge  # type: ignore
+            return decision_bridge
+    raise RuntimeError("未找到 decision_bridge 模块（请先运行 evo.py install 或 upgrade）")
+
+
+def _load_json_list(path: Path) -> List[Dict[str, Any]]:
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return [x for x in data if isinstance(x, dict)] if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _status_bucket(status: str) -> str:
+    s = str(status or "")
+    if any(k in s for k in ("落地", "采纳", "预案")):
+        return "采纳"
+    if "暂缓" in s:
+        return "暂缓"
+    if any(k in s for k in ("婉拒", "归档", "回滚")):
+        return "婉拒"
+    return "未决"
+
+
+def cmd_decision(args: argparse.Namespace) -> int:
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    skills_dir = Path(os.path.expanduser(args.skills_dir))
+    db = _import_decision_bridge(base_dir)
+    cfg_path = base_dir / "policy" / "decision_bridge.json"
+    cfg = db.load_space_config(base_dir)
+    space_id = args.space_id or cfg.get("space_id", "default")
+
+    subcmd = args.decision_action
+    if subcmd in ("enable", "disable"):
+        cur = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+        if not isinstance(cur, dict):
+            cur = {}
+        cur["enabled"] = subcmd == "enable"
+        cur["space_id"] = space_id
+        cur.setdefault("follow_days", cfg["scheduling"]["follow_days"])
+        cfg_path.parent.mkdir(parents=True, exist_ok=True)
+        cfg_path.write_text(json.dumps(cur, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        # 切换后立即闭环重刷 Space 页面（关闭时卡片恢复为无投影纯原貌）
+        build_py = base_dir / "scripts" / "build_space_data.py"
+        if not build_py.exists():
+            build_py = Path(__file__).resolve().parent / "build_space_data.py"
+        sync_res = {}
+        if (base_dir / "data").exists() and build_py.exists():
+            sync_proc = _run_py(build_py, ["--base-dir", str(base_dir), "--skills-dir", str(skills_dir)])
+            sync_res = json.loads(sync_proc.stdout)
+        out = {"decision_bridge_enabled": cur["enabled"], "space_id": space_id, "config_path": str(cfg_path), "space_sync": sync_res}
+        if args.format == "json":
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+        else:
+            st = "已启用（只读 advisory 模式）" if cur["enabled"] else "已关闭（保留私有历史，卡片恢复原貌）"
+            print(f"[OK] 决策复核桥 {st} · space_id=`{space_id}`")
+        return 0
+
+    if subcmd == "status":
+        store = db.DecisionStore(base_dir, space_id=space_id)
+        recs = store.list_records()
+        counters = sum(1 for r in recs if r["latest"].get("counter", 0) > 0)
+        out = {
+            "enabled": bool(cfg.get("enabled")),
+            "mode": cfg.get("mode"),
+            "space_id": space_id,
+            "records_total": len(recs),
+            "records_with_counter": counters,
+            "handled_count": len(store.get_handled()),
+            "authority_locked": not any(cfg.get("authority", {}).values()),
+        }
+        if args.format == "json":
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+        else:
+            print(f"# 决策复核桥状态（space_id=`{space_id}`）")
+            print(f"- 开关：`{'ON (advisory)' if out['enabled'] else 'OFF'}` ｜ 零越权锁：`{out['authority_locked']}`")
+            print(f"- 私有决策记录：`{out['records_total']}` 条（含反证：`{counters}` 条）｜ 已确认回执：`{out['handled_count']}` 条")
+        return 0
+
+    if subcmd == "agenda":
+        store = db.DecisionStore(base_dir, space_id=space_id)
+        today = date.fromisoformat(args.today) if args.today else date.today()
+        jobs = db.agenda(cfg, store.list_records(), today, weekly=args.weekly, handled=store.get_handled())
+        if args.ack and jobs:
+            store.mark_handled(j["id"] for j in jobs)
+        out = {"space_id": space_id, "enabled": bool(cfg.get("enabled")), "date": today.isoformat(), "weekly": args.weekly, "acknowledged": bool(args.ack and jobs), "jobs": jobs}
+        if args.format == "json":
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+        else:
+            if not out["enabled"]:
+                print("[INFO] 决策复核桥当前关闭（运行 `evo.py decision enable` 开启）。")
+            elif not jobs:
+                print(f"[OK] {today.isoformat()} 暂无待复核决策项（已自动去重）。")
+            else:
+                print(f"# 决策复核待办（{today.isoformat()} · 共 {len(jobs)} 项）")
+                for j in jobs:
+                    print(f"- `{j['card_id']}` ({j['change_id']}) → `{j['reason']}`")
+        return 0
+
+    if subcmd == "thresholds":
+        if not args.case:
+            print("[FAIL] 请提供临界值案例 JSON 文件路径，例如 `--case pilot.json`", file=sys.stderr)
+            return 2
+        case_path = Path(os.path.expanduser(args.case))
+        data = json.loads(case_path.read_text(encoding="utf-8-sig"), object_pairs_hook=db.thresholds.unique,
+                          parse_float=db.thresholds.Decimal, parse_constant=db.thresholds.invalid_constant)
+        res = db.thresholds.evaluate(data)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    return 0
+
+
+def cmd_principles(args: argparse.Namespace) -> int:
+    """Mine real historical approvals/rejections/holds to ground policy/DESIGN_PRINCIPLES.md."""
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    cards = _load_json_list(base_dir / "data" / "cards.json")
+    changes = _load_json_list(base_dir / "data" / "changes.json")
+    buckets: Dict[str, List[Dict[str, Any]]] = {"采纳": [], "暂缓": [], "婉拒": [], "未决": []}
+    for c in cards:
+        buckets[_status_bucket(c.get("status", ""))].append(c)
+
+    out = {
+        "policy_file": str(base_dir / "policy" / "DESIGN_PRINCIPLES.md"),
+        "policy_exists": (base_dir / "policy" / "DESIGN_PRINCIPLES.md").exists(),
+        "counts": {k: len(v) for k, v in buckets.items()},
+        "changes_count": len(changes),
+        "adopted_samples": [{"id": c.get("id"), "title": c.get("title"), "score": c.get("score"), "rec": c.get("rec", "")} for c in buckets["采纳"][:10]],
+        "rejected_or_hold_samples": [{"id": c.get("id"), "status": c.get("status"), "title": c.get("title"), "rec": c.get("rec", "")} for c in (buckets["婉拒"] + buckets["暂缓"])[:10]],
+    }
+    if args.format == "json":
+        print(json.dumps(out, ensure_ascii=False, indent=2))
+    else:
+        print("# 历史拍板证据摘要（供反推 `policy/DESIGN_PRINCIPLES.md`）")
+        print(f"- 原则文件：`{'已定稿' if out['policy_exists'] else '待从模板反推创建'}` ｜ 历史样本：采纳 `{out['counts']['采纳']}` · 暂缓 `{out['counts']['暂缓']}` · 婉拒 `{out['counts']['婉拒']}` · CR `{len(changes)}`")
+        if out["adopted_samples"]:
+            print("\n## 反复认可（选 A 证据）")
+            for s in out["adopted_samples"]:
+                print(f"- `{s['id']}`（{s['score']} 分）：{s['title']}")
+        if out["rejected_or_hold_samples"]:
+            print("\n## 反复否决 / 暂缓（拒 B 证据）")
+            for s in out["rejected_or_hold_samples"]:
+                print(f"- `{s['id']}` [{s['status']}]：{s['title']}")
+        print("\n> 下一步：让 Muse 对照以上真实记录与 `policy/DESIGN_PRINCIPLES_TEMPLATE.md`，提炼 5 条长期二选一原则并逐条附上卡号作证。")
+    return 0
+
+
+def cmd_goals(args: argparse.Namespace) -> int:
+    """Measure today's live quantitative baseline for policy/PROJECT_GOALS.md."""
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    skills_dir = Path(os.path.expanduser(args.skills_dir))
+    hooks_dir = Path(os.path.expanduser(args.hooks_dir))
+    cards = _load_json_list(base_dir / "data" / "cards.json")
+    changes = _load_json_list(base_dir / "data" / "changes.json")
+    intercepts = _load_json_list(base_dir / "data" / "intercepts.json")
+
+    adopted = sum(1 for c in cards if _status_bucket(c.get("status", "")) == "采纳")
+    decided = sum(1 for c in cards if _status_bucket(c.get("status", "")) in ("采纳", "暂缓", "婉拒"))
+    adopt_rate = round(adopted / decided * 100, 1) if decided else None
+
+    rolled_back = sum(1 for ch in changes if "回滚" in str(ch.get("status", "")))
+    retention_rate = round((len(changes) - rolled_back) / len(changes) * 100, 1) if changes else None
+
+    doc_script = base_dir / "scripts" / "doctor.py"
+    if not doc_script.exists():
+        doc_script = Path(__file__).resolve().parent / "doctor.py"
+    d_args = ["--base-dir", str(base_dir), "--skills-dir", str(skills_dir), "--hook-script", str(hooks_dir / "scripts" / "evolution-l1-hook.sh"), "--format", "json"]
+    if args.allow_tmp:
+        d_args.append("--allow-tmp")
+    doc_rep = json.loads(_run_py(doc_script, d_args, expect_codes=(0, 2)).stdout)
+
+    counter_alerts = 0
+    try:
+        db = _import_decision_bridge(base_dir)
+        cfg = db.load_space_config(base_dir)
+        store = db.DecisionStore(base_dir, space_id=cfg.get("space_id", "default"))
+        counter_alerts = sum(1 for r in store.list_records() if not r["latest"].get("closed") and r["latest"].get("counter", 0) > 0)
+    except Exception:
+        pass
+
+    metrics = {
+        "measured_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "goals_file_exists": (base_dir / "policy" / "PROJECT_GOALS.md").exists(),
+        "north_star_cr_retention_pct": retention_rate,
+        "decided_card_adopt_rate_pct": adopt_rate,
+        "cards_total": len(cards),
+        "cards_decided": decided,
+        "intercepts_total": len(intercepts),
+        "changes_total": len(changes),
+        "doctor_pass": f"{doc_rep['summary']['pass']}/{len(doc_rep['checks'])}",
+        "doctor_overall": doc_rep["overall"],
+        "open_decision_counter_alerts": counter_alerts,
+    }
+    if args.format == "json":
+        print(json.dumps(metrics, ensure_ascii=False, indent=2))
+    else:
+        print(f"# 项目定量基线实测（{metrics['measured_at']}）")
+        print(f"- 北极星 CR 留存率：`{metrics['north_star_cr_retention_pct'] if retention_rate is not None else '暂无已落地 CR'}%`（总 CR `{len(changes)}`，回滚 `{rolled_back}`）")
+        print(f"- 已拍板提案采纳率：`{metrics['decided_card_adopt_rate_pct'] if adopt_rate is not None else '暂无已拍板卡'}%`（总卡 `{len(cards)}`，判重拦截 `{len(intercepts)}`）")
+        print(f"- 五项健康体检：`{metrics['doctor_pass']} ({metrics['doctor_overall']})` ｜ 待处理反证决策：`{counter_alerts}`")
+    return 0
+
+
+def cmd_eval_blind(args: argparse.Namespace) -> int:
+    """@poteto Skill 3: Generate or grade a 5-decision blind eval exam from real historical cards."""
+    base_dir = Path(os.path.expanduser(args.base_dir))
+
+    # 判卷模式：对照盲答与真实答案钥匙，仅 100% 全对才输出 DELEGATION_READY
+    if args.grade:
+        if not args.key:
+            print("[FAIL] 判卷模式必须同时传入 `--key <blind_eval_*.key.json>`", file=sys.stderr)
+            return 2
+        key_data = json.loads(Path(os.path.expanduser(args.key)).read_text(encoding="utf-8"))
+        ans_data = json.loads(Path(os.path.expanduser(args.grade)).read_text(encoding="utf-8"))
+        expected_map = key_data.get("answers", {})
+        details = []
+        correct = 0
+        for cid, exp in expected_map.items():
+            pred = _status_bucket(ans_data.get(cid, "")) if cid in ans_data else "未答"
+            if pred == "未决" and str(ans_data.get(cid, "")) in ("采纳", "暂缓", "婉拒"):
+                pred = str(ans_data[cid])
+            ok = pred == exp["bucket"]
+            if ok:
+                correct += 1
+            details.append({"id": cid, "title": exp["title"], "expected": exp["bucket"], "predicted": pred, "match": ok})
+        total = len(expected_map)
+        verdict = "DELEGATION_READY" if (total > 0 and correct == total) else "NEEDS_REVISION"
+        res = {"verdict": verdict, "score": f"{correct}/{total}", "correct": correct, "total": total, "details": details}
+        if args.format == "json":
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print(f"# 历史拍板盲测判卷 — `{verdict}`（{correct}/{total}）")
+            for d in details:
+                mark = "PASS" if d["match"] else "MISS"
+                print(f"- [{mark}] `{d['id']}` {d['title']}｜真实=`{d['expected']}` vs 盲答=`{d['predicted']}`")
+            if verdict == "NEEDS_REVISION":
+                print("\n> 结论：存在偏差，请把答错卡号的真实权衡补入 `policy/DESIGN_PRINCIPLES.md` 与 `policy/PROJECT_GOALS.md` 后重考。")
+            else:
+                print("\n> 结论：盲测全对！可由你决定是否对同类型低风险 L1 事项适当放权（L3 永不放权）。")
+        return 0 if verdict == "DELEGATION_READY" else 2
+
+    # 出卷模式：抽取历史已拍板卡片，剥离真实决定与推荐结论
+    cards = _load_json_list(base_dir / "data" / "cards.json")
+    decided = [c for c in cards if _status_bucket(c.get("status", "")) in ("采纳", "暂缓", "婉拒")]
+    if not decided:
+        print("[WARN] 当前 data/cards.json 中尚无已拍板的历史卡片（需先积累至少 1 张已采纳/暂缓/婉拒的卡片）。")
+        return 0
+    k = min(max(1, args.count), len(decided))
+    rng = random.Random(args.seed) if args.seed is not None else random.Random()
+    picked = rng.sample(decided, k)
+
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    out_dir = base_dir / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    exam_path = out_dir / f"blind_eval_{ts}.exam.md"
+    key_path = out_dir / f"blind_eval_{ts}.key.json"
+
+    exam_lines = [
+        f"# 5 题历史拍板盲测考卷（{ts} · 共 {k} 题）",
+        "",
+        "> **发给干净新会话**：请**只阅读** `policy/DESIGN_PRINCIPLES.md` 与 `policy/PROJECT_GOALS.md`，不要检索历史决策记录。",
+        "> 针对下方每张匿名提案卡，仅从 `采纳` / `暂缓` / `婉拒` 中选 1 项并附 1 句依据，最后输出 JSON：`{\"EV-XXXX\": \"采纳|暂缓|婉拒\", ...}`。",
+        "",
+    ]
+    key_answers: Dict[str, Any] = {}
+    for idx, c in enumerate(picked, 1):
+        cid = str(c.get("id", f"EV-{idx:04d}"))
+        exam_lines.extend([
+            f"## 第 {idx} 题 · `{cid}` — {c.get('title', '')}",
+            f"- 来源层：`{c.get('layer', 'UNKNOWN')}` ｜ 风险：`{c.get('risk', 'L1')}` ｜ 轨道：`{c.get('track', 'B')}`",
+            f"- 现状：{c.get('now', '未记录')}",
+            f"- 采纳后变化：{c.get('after', '未记录')}",
+            f"- 收益与代价：{c.get('benefit', '未记录')}",
+            "",
+        ])
+        key_answers[cid] = {
+            "title": c.get("title", ""),
+            "raw_status": c.get("status", ""),
+            "bucket": _status_bucket(c.get("status", "")),
+        }
+
+    exam_path.write_text("\n".join(exam_lines), encoding="utf-8")
+    key_path.write_text(json.dumps({"generated_at": ts, "count": k, "answers": key_answers}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    res = {"exam_file": str(exam_path), "key_file": str(key_path), "count": k, "card_ids": list(key_answers.keys())}
+    if args.format == "json":
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(f"[OK] 已生成 {k} 题盲测考卷：`{exam_path}`（答案钥匙已私存于 `{key_path}`，切勿发给被测会话）")
+    return 0
+
+
 def run_self_test() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     with tempfile.TemporaryDirectory(prefix="muse_evo_cli_selftest_") as td:
@@ -468,15 +789,25 @@ def run_self_test() -> int:
         assert ins_res["doctor"]["overall"] == "PASS" and ins_res["doctor"]["summary"]["pass"] == 5, ins_res
         assert (base_dir / "space" / "dist" / "index.html").exists(), "install did not generate space/dist/index.html"
 
-        # 2) 模拟用户个性化资产与历史数据（用于验证无损升级铁律）
-        user_cards = json.dumps([{"id": "EV-USER-99", "title": "User Custom Card", "status": "已落地观察", "score": 91}])
+        # 2) 模拟用户个性化资产与历史数据（用于验证无损升级铁律 + 原则/标尺/盲测/决策桥）
+        user_cards = json.dumps([
+            {"id": "EV-0101", "title": "技能供应链护栏", "status": "已落地观察", "score": 86, "now": "人工审", "after": "脚本扫", "benefit": "零 Token"},
+            {"id": "EV-0102", "title": "原生 Hatch Hook", "status": "已落地观察", "score": 84, "now": "轮询", "after": "silent", "benefit": "0 消耗"},
+            {"id": "EV-0103", "title": "MCP 治理预案", "status": "已采纳预案", "score": 79, "now": "无白名单", "after": "只读默认", "benefit": "防投毒"},
+            {"id": "EV-0106", "title": "外部云托管同步", "status": "暂缓", "score": 72, "now": "本地", "after": "外连", "benefit": "L3 风险高"},
+            {"id": "EV-0108", "title": "花哨菜单栏弹窗", "status": "归档与婉拒", "score": 58, "now": "简洁", "after": "复杂", "benefit": "维护重"},
+        ], ensure_ascii=False)
         user_policy = "# User Custom Policy v9.9\nDO NOT OVERWRITE\n"
-        user_sources = json.dumps({"schema_version": "4.1", "custom_flag": True})
+        user_principles = "# User Design Principles\nDO NOT OVERWRITE\n"
+        user_goals = "# User Project Goals\nDO NOT OVERWRITE\n"
+        user_sources = json.dumps({"schema_version": "4.2", "custom_flag": True})
         (base_dir / "data" / "cards.json").write_text(user_cards, encoding="utf-8")
         (base_dir / "policy" / "EVOLUTION_POLICY.md").write_text(user_policy, encoding="utf-8")
+        (base_dir / "policy" / "DESIGN_PRINCIPLES.md").write_text(user_principles, encoding="utf-8")
+        (base_dir / "policy" / "PROJECT_GOALS.md").write_text(user_goals, encoding="utf-8")
         (base_dir / "sources" / "sources_config.json").write_text(user_sources, encoding="utf-8")
 
-        # 3) 测试 L5 投喂
+        # 3) 测试 L5 投喂、决策桥启停、原则挖掘、定量基线与 5 题盲测全闭环
         feed_out = _run_py(Path(__file__).resolve(), [
             "feed", "https://github.com/example/agent-skill",
             "--note", "高价值跨 Agent 思路",
@@ -486,7 +817,49 @@ def run_self_test() -> int:
         feed_res = json.loads(feed_out.stdout)
         assert Path(feed_res["saved_to"]).exists() and feed_res["security_precheck"] == "PASS", feed_res
 
-        # 4) 一键无损升级（硬断言：历史数据、方针、信源 100% 字节不变，且已留备份快照 + Space 刷新 + doctor 5/5 PASS）
+        dec_on = json.loads(_run_py(Path(__file__).resolve(), [
+            "decision", "enable", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir), "--format", "json",
+        ]).stdout)
+        assert dec_on["decision_bridge_enabled"] is True, dec_on
+        dec_status = json.loads(_run_py(Path(__file__).resolve(), [
+            "decision", "status", "--base-dir", str(base_dir), "--format", "json",
+        ]).stdout)
+        assert dec_status["enabled"] is True and dec_status["authority_locked"] is True, dec_status
+
+        pr_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "principles", "--base-dir", str(base_dir), "--format", "json",
+        ]).stdout)
+        assert pr_res["counts"]["采纳"] == 3 and pr_res["counts"]["暂缓"] == 1 and pr_res["counts"]["婉拒"] == 1, pr_res
+
+        gl_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "goals", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir), "--hooks-dir", str(hooks_dir), "--allow-tmp", "--format", "json",
+        ]).stdout)
+        assert gl_res["decided_card_adopt_rate_pct"] == 60.0 and gl_res["doctor_overall"] == "PASS", gl_res
+
+        ev_gen = json.loads(_run_py(Path(__file__).resolve(), [
+            "eval-blind", "--count", "5", "--seed", "42", "--base-dir", str(base_dir), "--format", "json",
+        ]).stdout)
+        assert ev_gen["count"] == 5 and Path(ev_gen["exam_file"]).exists(), ev_gen
+        key_obj = json.loads(Path(ev_gen["key_file"]).read_text(encoding="utf-8"))
+        perfect_ans = {cid: v["bucket"] for cid, v in key_obj["answers"].items()}
+        ans_file = tmp / "perfect_answers.json"
+        ans_file.write_text(json.dumps(perfect_ans, ensure_ascii=False), encoding="utf-8")
+        ev_ok = json.loads(_run_py(Path(__file__).resolve(), [
+            "eval-blind", "--grade", str(ans_file), "--key", ev_gen["key_file"], "--base-dir", str(base_dir), "--format", "json",
+        ]).stdout)
+        assert ev_ok["verdict"] == "DELEGATION_READY" and ev_ok["correct"] == 5, ev_ok
+
+        # 故意答错 1 题，应判 NEEDS_REVISION 并返回退出码 2
+        bad_ans = dict(perfect_ans)
+        bad_ans["EV-0108"] = "采纳"
+        bad_file = tmp / "bad_answers.json"
+        bad_file.write_text(json.dumps(bad_ans, ensure_ascii=False), encoding="utf-8")
+        ev_bad = json.loads(_run_py(Path(__file__).resolve(), [
+            "eval-blind", "--grade", str(bad_file), "--key", ev_gen["key_file"], "--base-dir", str(base_dir), "--format", "json",
+        ], expect_codes=(2,)).stdout)
+        assert ev_bad["verdict"] == "NEEDS_REVISION" and ev_bad["correct"] == 4, ev_bad
+
+        # 4) 一键无损升级（硬断言：历史数据、方针、原则、目标、决策桥开关与信源 100% 字节不变）
         upg = _run_py(Path(__file__).resolve(), [
             "upgrade",
             "--from", str(repo_root),
@@ -500,11 +873,14 @@ def run_self_test() -> int:
         assert upg_res["doctor"]["overall"] == "PASS" and upg_res["doctor"]["summary"]["pass"] == 5, upg_res
         assert Path(upg_res["backup_dir"]).exists(), "Missing pre-upgrade snapshot backup!"
         assert (base_dir / "data" / "cards.json").read_text(encoding="utf-8") == user_cards, "Iron Rule 1 violated: cards.json overwritten!"
-        assert (base_dir / "policy" / "EVOLUTION_POLICY.md").read_text(encoding="utf-8") == user_policy, "Iron Rule 2 violated: EVOLUTION_POLICY.md overwritten!"
-        assert (base_dir / "sources" / "sources_config.json").read_text(encoding="utf-8") == user_sources, "Iron Rule 2 violated: sources_config.json overwritten!"
-        assert upg_res["space_sync"]["counts"]["cards_total"] == 1, f"Space did not retain user card: {upg_res['space_sync']}"
+        assert (base_dir / "policy" / "EVOLUTION_POLICY.md").read_text(encoding="utf-8") == user_policy, "Iron Rule 2 violated!"
+        assert (base_dir / "policy" / "DESIGN_PRINCIPLES.md").read_text(encoding="utf-8") == user_principles, "DESIGN_PRINCIPLES.md overwritten!"
+        assert (base_dir / "policy" / "PROJECT_GOALS.md").read_text(encoding="utf-8") == user_goals, "PROJECT_GOALS.md overwritten!"
+        assert json.loads((base_dir / "policy" / "decision_bridge.json").read_text(encoding="utf-8"))["enabled"] is True, "decision_bridge.json overwritten!"
+        assert (base_dir / "sources" / "sources_config.json").read_text(encoding="utf-8") == user_sources, "sources_config.json overwritten!"
+        assert upg_res["space_sync"]["counts"]["cards_total"] == 5, f"Space did not retain user cards: {upg_res['space_sync']}"
 
-        print("[PASS] evo.py self-test passed (install 5/5 + feed + lossless upgrade 3-iron-rules verified + sync)!")
+        print("[PASS] evo.py self-test passed (install 5/5 + decision bridge + principles + goals + 5-case blind eval + lossless upgrade)!")
     return 0
 
 
@@ -550,6 +926,28 @@ def main() -> int:
     p_cls.add_argument("decision", help="研判结论说明（如「说明性更新不建卡」）")
     add_common(p_cls)
 
+    p_dec = sub.add_parser("decision", help="决策复核桥管理（status / enable / disable / agenda / thresholds）")
+    p_dec.add_argument("decision_action", choices=["status", "enable", "disable", "agenda", "thresholds"], help="动作类型")
+    p_dec.add_argument("--space-id", default="", help="空间标识（默认 default）")
+    p_dec.add_argument("--weekly", action="store_true", help="agenda 模式：包含周度复盘项")
+    p_dec.add_argument("--ack", action="store_true", help="agenda 模式：将本次输出项记入已处理回执")
+    p_dec.add_argument("--today", default="", help="可选覆盖日期 YYYY-MM-DD")
+    p_dec.add_argument("--case", default="", help="thresholds 模式：单变量临界值案例 JSON 路径")
+    add_common(p_dec)
+
+    p_pri = sub.add_parser("principles", help="从历史真实拍板反推长期二选一原则证据摘要（/design-principles）")
+    add_common(p_pri)
+
+    p_gls = sub.add_parser("goals", help="自动实测北极星与子系统定量基线（/project-goals）")
+    add_common(p_gls)
+
+    p_ev = sub.add_parser("eval-blind", help="5 题历史拍板盲测出卷与判卷（/empirical-research 放权考题）")
+    p_ev.add_argument("--count", type=int, default=5, help="盲测抽题数（默认 5）")
+    p_ev.add_argument("--seed", type=int, default=None, help="可选随机种子（便于复现）")
+    p_ev.add_argument("--grade", default="", help="判卷模式：被测 Agent 输出的答案 JSON 文件路径")
+    p_ev.add_argument("--key", default="", help="判卷模式：对应私有答案钥匙 key.json 路径")
+    add_common(p_ev)
+
     args = parser.parse_args()
     if args.self_test:
         return run_self_test()
@@ -565,6 +963,14 @@ def main() -> int:
         return cmd_feed(args)
     if args.cmd == "close-l1":
         return cmd_close_l1(args)
+    if args.cmd == "decision":
+        return cmd_decision(args)
+    if args.cmd == "principles":
+        return cmd_principles(args)
+    if args.cmd == "goals":
+        return cmd_goals(args)
+    if args.cmd == "eval-blind":
+        return cmd_eval_blind(args)
 
     parser.print_help()
     return 0

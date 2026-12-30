@@ -178,13 +178,41 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
         "skills": len(live_skills),
     }
 
+    # 可选决策复核桥（严格 advisory 只读；关闭时绝不向卡片附加任何字段，开启时仅投影 6 项脱敏摘要）
+    decision_meta: Dict[str, Any] = {"enabled": False}
+    try:
+        for _root in (base_dir, Path(__file__).resolve().parent.parent):
+            if (_root / "decision_bridge" / "bridge.py").exists():
+                if str(_root) not in sys.path:
+                    sys.path.insert(0, str(_root))
+                import decision_bridge as _db  # type: ignore
+
+                d_cfg = _db.load_space_config(base_dir)
+                if d_cfg.get("enabled") is True:
+                    sp_id = d_cfg.get("space_id", "default")
+                    d_store = _db.DecisionStore(base_dir, space_id=sp_id)
+                    latest_map = d_store.latest_by_card([c["id"] for c in cards])
+                    cards = _db.project(cards, latest_map, enabled=True)
+                    decision_meta = {
+                        "enabled": True,
+                        "space_id": sp_id,
+                        "reviewed_cards": len(latest_map),
+                        "counter_cards": sum(1 for v in latest_map.values() if v.get("counter", 0) > 0),
+                    }
+                else:
+                    cards = _db.project(cards, {}, enabled=False)
+                break
+    except Exception:
+        pass
+
     state_obj: Dict[str, Any] = {
-        "schema_version": "4.1",
+        "schema_version": "4.2",
         "generated_at": now_iso,
         "snapshot_label": now_short,
-        "policy_version": meta_cfg.get("policy_version", "v4.1"),
+        "policy_version": meta_cfg.get("policy_version", "v4.2"),
         "mode": "Mode 1 静态视图（批处理指令复制回旁聊执行，无假按钮）",
         "counts": counts,
+        "decision_bridge": decision_meta,
         "p0_alerts": p0_alerts,
         "cards": cards,
         "intercepts": intercepts,
@@ -308,7 +336,34 @@ def run_self_test() -> int:
         out_html_2 = inject_state_into_html(out_html, state)
         assert out_html_2.count("window.__EVOLUTION_STATE__ = ") == 1, "Idempotent re-injection failed!"
 
-        print("[PASS] build_space_data.py self-test passed (v3 schema + live skill scan + idempotent XSS-safe injection)!")
+        # 验证决策复核桥默认关闭（无 decision 字段）与显式开启（仅投影 6 字段，零私有字段泄漏）
+        assert "decision" not in state["cards"][0], "Decision bridge should default OFF!"
+        repo_parent = Path(__file__).resolve().parent.parent
+        if (repo_parent / "decision_bridge" / "bridge.py").exists():
+            if str(repo_parent) not in sys.path:
+                sys.path.insert(0, str(repo_parent))
+            from datetime import date as _date
+            import decision_bridge as _db  # type: ignore
+
+            (base / "policy" / "decision_bridge.json").write_text(
+                json.dumps({"enabled": True, "space_id": "selftest"}), encoding="utf-8"
+            )
+            st = _db.DecisionStore(base, space_id="selftest")
+            st.append_revision("EV-0101", "cr-1", {
+                "key": "ev-0101", "rev": 0,
+                "plan": {
+                    "question": "是否扩围？", "choice": "小试点", "alternative": "不动",
+                    "assumption": "省时", "measure": "总工时", "stop": "返工超15分", "skill": "strategic-thinking-engine",
+                },
+                "action": "观察", "reason": "待补实效", "next": "复核", "check_on": "2027-01-10",
+                "evidence": [{"origin": "pilot-1", "kind": "trial", "effect": "support", "observation": "PRIVATE_NOTE_NEVER_IN_HTML"}],
+            }, _date(2026, 12, 30))
+            state_on = build_state(base, skills_dir=skills)
+            d_proj = state_on["cards"][0].get("decision")
+            assert d_proj and set(d_proj.keys()) == {"rev", "action", "signal", "field_support", "counter", "check_on"}, d_proj
+            assert "PRIVATE_NOTE_NEVER_IN_HTML" not in safe_inline_json(state_on), "Private observation leaked!"
+
+        print("[PASS] build_space_data.py self-test passed (v4.2 schema + live skill scan + decision projection + XSS-safe injection)!")
     return 0
 
 

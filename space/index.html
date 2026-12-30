@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23081a28'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e6c47c' stroke-width='2' stroke-dasharray='5 4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23f4f6f4'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23081a28'/%3E%3C/svg%3E">
-<title>Muse 进化中枢 · Evolution OS v4.1</title>
+<title>Muse 进化中枢 · Evolution OS v4.2</title>
 <style>
 /* ============ 主题令牌：曜石金轨（Obsidian Gold · Dark） ============ */
 :root,
@@ -581,10 +581,10 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
           <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><circle cx="20" cy="20" r="15" stroke="#e6c47c" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="7.5" fill="#f4f6f4"/><circle cx="20" cy="20" r="3" fill="#0c2434"/></svg>
         </div>
         <div>
-          <h1>Muse 进化中枢<span class="en">EVOLUTION OS v4.1</span></h1>
-          <p class="cmd-sub">面向任意 Meta Muse 的自我进化总管层：原生零额度 Hatch Hook 自省、L2–L6 全域信源雷达、跨 Agent 衍生吸收与确定性护栏检查汇成可审阅提案卡，经审批门、快照与沙盒实测落盘回滚。</p>
+          <h1>Muse 进化中枢<span class="en">EVOLUTION OS v4.2</span></h1>
+          <p class="cmd-sub">面向任意 Meta Muse 的自我进化总管层：原生零额度 Hatch Hook 自省、L2–L6 全域信源雷达、跨 Agent 衍生吸收、决策复核反证引擎与确定性护栏汇成可审阅提案卡，经审批门、快照与沙盒实测落盘回滚。</p>
           <div class="badges" id="headerBadges">
-            <span class="badge">方针 <b id="badgePolicy">v4.1</b> · <span id="badgeEnvLabel">通用演示</span></span>
+            <span class="badge">方针 <b id="badgePolicy">v4.2</b> · <span id="badgeEnvLabel">通用演示</span></span>
             <span class="badge"><span class="dot" id="badgeL1Dot"></span><span id="badgeL1Text">L1 基线正常 · 待研判 0 · NOOP</span></span>
             <span class="badge"><span class="dot"></span><span id="badgeModeText">Mode 1 静态批处理 · 无假直连</span></span>
           </div>
@@ -987,7 +987,8 @@ var DEMO_CARDS = [
     security:"纯本地只读脚本，无网络访问、无密钥外发；静态审计 PASS。",
     verify:"已通过 --self-test 正反例验证并实跑生效。",
     unread:"无",
-    rec:"已采纳落地（CR-0001）：scripts/checks/guardrails.py 已投入常态化巡检。"
+    rec:"已采纳落地（CR-0001）：scripts/checks/guardrails.py 已投入常态化巡检。",
+    decision:{rev:2,action:"维持",signal:"可复验经验",field_support:2,counter:0,check_on:addDaysIso(nowRef,14)}
   },
   {
     id:"EV-0102",short_title:"原生零额度 Hatch Hook",
@@ -1051,7 +1052,8 @@ var DEMO_CARDS = [
     security:"纯工作流范式，无外部代码引入。",
     verify:"待用户拍板后在真实任务中沙盒试跑。",
     unread:"无",
-    rec:"推荐点击「采纳落地」或「深度商谈」，先应用于 L2 级配置改造试点。"
+    rec:"推荐点击「采纳落地」或「深度商谈」，先应用于 L2 级配置改造试点。",
+    decision:{rev:1,action:"观察",signal:"待补实效",field_support:0,counter:0,check_on:addDaysIso(nowRef,7)}
   },
   {
     id:"EV-0106",short_title:"跨工具脱敏能力索引",
@@ -1182,7 +1184,7 @@ var L1_TOTAL = IS_LIVE
   ? ((INJECTED.l1 && typeof INJECTED.l1.total_files === "number") ? INJECTED.l1.total_files : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0))
   : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0);
 var L1_PENDING = (IS_LIVE && INJECTED.l1 && typeof INJECTED.l1.pending_count === "number") ? INJECTED.l1.pending_count : 0;
-var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v4.1";
+var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v4.2";
 var SNAP_LABEL = (IS_LIVE && INJECTED.snapshot_label)
   ? ("实机快照 · " + INJECTED.snapshot_label)
   : ("通用在线演示 · " + addDaysIso(nowRef, 0));
@@ -1380,6 +1382,20 @@ function cardStatusClass(st){
   if (st === "已落地观察") return "st-landed";
   return "";
 }
+function decisionPanel(c){
+  var d = c && c.decision;
+  if (!d || typeof d !== "object") return "";
+  var isCounter = Number(d.counter || 0) > 0 || d.signal === "先查反证";
+  var isVerified = !isCounter && d.signal === "可复验经验";
+  var bd = isCounter ? "var(--bad)" : (isVerified ? "var(--ok)" : "var(--accent)");
+  var bg = isCounter ? "var(--bad-soft)" : (isVerified ? "var(--ok-soft)" : "var(--accent-soft)");
+  var tone = isCounter ? "var(--bad)" : (isVerified ? "var(--ok)" : "var(--accent-ink)");
+  return '<section class="decision-review" aria-label="决策复核" style="margin-top:11px;border-left:3px solid ' + bd + ';padding:9px 13px;background:' + bg + ';border-radius:0 10px 10px 0">' +
+    '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:' + tone + ';font-size:13px">' +
+    '<b>决策复核 · ' + esc(d.signal) + '</b><span class="mono" style="font-size:11.5px;opacity:.85">第 ' + esc(d.rev) + ' 版</span></div>' +
+    '<div style="font-size:13px;margin:4px 0;color:var(--ink)">建议 ' + esc(d.action) + ' · 反证来源 ' + esc(d.counter) + ' · 实际支持来源 ' + esc(d.field_support) + '</div>' +
+    '<small class="mono" style="font-size:11.5px;color:var(--ink2)">下次复核 ' + esc(d.check_on || "已收束") + ' · 仅供判断，原审批与评分不变</small></section>';
+}
 function cardHTML(c){
   var cls = c.priority === "P0" ? "p0" : (c.priority === "P1" ? "p1" : (c.priority === "P3" ? "p3" : "p2"));
   var DEC = {
@@ -1415,7 +1431,7 @@ function cardHTML(c){
     '<span class="tag t-amber">风险 ' + esc(c.risk) + '</span>' +
     '<span class="tag t-grey">' + esc(c.layer) + ' · ' + esc(c.cred) + '</span></div>' +
     '<h3>' + esc(c.title) + '</h3>' +
-    '<p style="color:var(--ink2);font-size:14px;margin:0">' + esc(c.rec) + '</p>' + urlPart +
+    '<p style="color:var(--ink2);font-size:14px;margin:0">' + esc(c.rec) + '</p>' + urlPart + decisionPanel(c) +
     '</div></div>' +
     '<details><summary>现在 vs 采纳后对比 · 评分依据 · 衍生与安全检查</summary>' +
     '<div class="ba-grid">' +
@@ -2026,6 +2042,8 @@ function buildCmdkCatalog(){
   items.push(
     {tag:"快捷动作",title:"切换明暗主题（曜石暗黑 ↔ 翡翠浅色）",sub:"即时重绘 CSS 与神经舞台调色板",run:toggleTheme},
     {tag:"快捷动作",title:"五项健康体检（evo.py doctor）",sub:"部署验收 / 云电脑重启 1 秒自检",run:function(){enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/evo.py doctor");}},
+    {tag:"快捷动作",title:"5 题历史拍板盲测出卷（evo.py eval-blind）",sub:"检验原则与标尺是否精准到可放权",run:function(){enqueue("运行 5 题历史拍板盲测出卷：python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5");}},
+    {tag:"快捷动作",title:"查看决策复核今日待办（evo.py decision agenda）",sub:"核查反证、到期与 D+7/14/30 复核项（自动去重）",run:function(){enqueue("查看决策复核待办：python3 ~/workspace/evolution-os/scripts/evo.py decision agenda");}},
     {tag:"快捷动作",title:"生成立即巡检指令",sub:"L1 哈希 Diff + guardrails.py + 全域深扫 + 刷新 Space",run:function(){enqueue("立即巡检：L1 哈希 Diff + guardrails.py + 全域深扫一轮（刷新后运行 evo.py sync 同步 Space 页面）");}},
     {tag:"快捷动作",title:"打开 L5 随手投喂输入框",sub:"贴入任意 URL / 仓库 / 论文线索（支持 Ctrl+Enter 秒入队）",run:function(){gotoTab("sources", "feed");}},
     {tag:"快捷动作",title:"切换神经图动效（全动态 ↔ 静态省电）",sub:"暂停或恢复 Canvas 粒子与脉冲流",run:toggleNeuralMotion}
