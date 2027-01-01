@@ -337,10 +337,17 @@ const qgFull = demo.windowObj.evalQualityGateUI([true, true, true, true, true]);
 assert.strictEqual(qgFull.overall, "READY_TO_SHIP", `Expected READY_TO_SHIP, got ${JSON.stringify(qgFull)}`);
 assert(demo.document.getElementById("qgScoreTag").textContent.includes("READY_TO_SHIP"), "Quality Gate tag mismatch!");
 
+// v5.3 USER.md Landmine Linter UI verification
+const lmClean = demo.windowObj.lintReplyUI("已完成脚本打包并通过 12/12 单测。");
+assert.strictEqual(lmClean.overall, "CLEAN", `Expected CLEAN, got ${JSON.stringify(lmClean)}`);
+const lmBad = demo.windowObj.lintReplyUI("我可以帮你！作为 AI 我觉得可能不行，这里仅给大纲，请问你想选哪一个？");
+assert.strictEqual(lmBad.overall, "LANDMINE_HIT", `Expected LANDMINE_HIT, got ${JSON.stringify(lmBad)}`);
+assert(lmBad.hits.includes("LM-01") && lmBad.hits.includes("LM-02") && lmBad.hits.includes("LM-03") && lmBad.hits.includes("LM-04"), JSON.stringify(lmBad));
+
 demo.windowObj.selectThinkMethod(2); // 03 二阶思考与切斯特顿栅栏
 assert(demo.document.getElementById("thinkStage").innerHTML.includes("切斯特顿栅栏"), "Thinking Studio failed to render Chesterton's Fence!");
 const bayesRes = demo.windowObj.computeBayesUI();
 assert(bayesRes && Math.abs(bayesRes.posterior - 0.8) < 1e-4, `Unexpected Bayesian UI posterior: ${JSON.stringify(bayesRes)}`);
 assert(demo.document.getElementById("bayesPostVal").textContent === "80.0%", "Bayesian display value mismatch!");
 
-console.log("[PASS] v5.2 Neural Space UI: LF + dual-theme + SOUL/AGENTS Action & 5-Point Quality Gate + 10-method Cognitive Studio + Bayesian Lab + decisionPanel + Ctrl+K + copy modal + hydration + XSS guard!");
+console.log("[PASS] v5.3 Neural Space UI: LF + dual-theme + SOUL/AGENTS/USER 3-Core Charter, Action/Quality Gate & Landmine Linter + 10-method Studio + Bayesian Lab + decisionPanel + Ctrl+K + copy modal + XSS guard!");

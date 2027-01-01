@@ -845,6 +845,17 @@ AGENTS_SECTION_0_SNIPPET = """## 0. 执行铁律：先实测、报错不传染�
 """
 
 
+USER_SECTION_0_SNIPPET = """## 使用雷区（最高优先级）
+
+- **拒绝未试先拒、说教与擅自缩水**：最讨厌还没试就拒绝、端着架子说教、拿空泛借口敷衍，或未经同意把需求缩水成简化示例版。
+- **先实跑、不空手丢选择题**：我给出目标或点名工具时，先实际执行、先给结果；一个工具不行就换路继续，不要预判失败、不要空手把选择题丢回给我（凡提问必附推荐选项与理由）。
+- **只收完整成品与真实证据**：我需要完整成品、可用文件和准确结论，不接受「思路、示例、模板」冒充交付，不接受虚构的「已完成」「已验证」。
+- **卡点三要素直说**：遇到真正卡点，直说「卡在哪里｜试过什么｜下一步建议」；不要长篇解释或反复请示。
+- **最小确认边界**：只有涉及真实付款/下单、不可逆删除、对外公开发布等具体高后果事项才需要先问我，其余可逆工作直接做完。
+- **表达规范**：使用简体中文，回答直接、结论先行、少客套；技术标识符、命令、文件路径与日志保留原文。
+"""
+
+
 def cmd_soul_snippet(args: argparse.Namespace) -> int:
     if args.format == "json":
         print(json.dumps({"title": "0. 最高准则：先帮我办成", "snippet": SOUL_SECTION_0_SNIPPET.strip()}, ensure_ascii=False, indent=2))
@@ -859,6 +870,38 @@ def cmd_agents_snippet(args: argparse.Namespace) -> int:
     else:
         print(AGENTS_SECTION_0_SNIPPET.strip())
     return 0
+
+
+def cmd_user_snippet(args: argparse.Namespace) -> int:
+    if args.format == "json":
+        print(json.dumps({"title": "使用雷区（最高优先级）", "snippet": USER_SECTION_0_SNIPPET.strip()}, ensure_ascii=False, indent=2))
+    else:
+        print(USER_SECTION_0_SNIPPET.strip())
+    return 0
+
+
+def cmd_core_snippets(args: argparse.Namespace) -> int:
+    bundle = {
+        "SOUL.md": SOUL_SECTION_0_SNIPPET.strip(),
+        "AGENTS.md": AGENTS_SECTION_0_SNIPPET.strip(),
+        "USER.md": USER_SECTION_0_SNIPPET.strip(),
+    }
+    if args.format == "json":
+        print(json.dumps(bundle, ensure_ascii=False, indent=2))
+    else:
+        for fname, content in bundle.items():
+            print(f"=== {fname} ===\n{content}\n")
+    return 0
+
+
+def cmd_lint_reply(args: argparse.Namespace) -> int:
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    script = base_dir / "scripts" / "think_engine.py"
+    if not script.exists():
+        script = Path(__file__).resolve().parent / "think_engine.py"
+    proc = _run_py(script, ["lint-reply", args.text_or_file, "--format", args.format], expect_codes=(0, 2))
+    print(proc.stdout.strip())
+    return proc.returncode
 
 
 def cmd_quality_gate(args: argparse.Namespace) -> int:
@@ -1008,6 +1051,18 @@ def run_self_test() -> int:
             "quality-gate", str(qg_file), "--base-dir", str(base_dir), "--format", "json",
         ]).stdout)
         assert qg_res["overall"] == "READY_TO_SHIP" and qg_res["passed"] == 5, qg_res
+        us_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "user-snippet", "--format", "json",
+        ]).stdout)
+        assert "使用雷区" in us_res["snippet"] and "结论先行" in us_res["snippet"], us_res
+        cs_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "core-snippets", "--format", "json",
+        ]).stdout)
+        assert set(cs_res.keys()) == {"SOUL.md", "AGENTS.md", "USER.md"}, cs_res
+        lm_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "lint-reply", "已完成打包并通过 12 项自动化测试。", "--base-dir", str(base_dir), "--format", "json",
+        ]).stdout)
+        assert lm_res["overall"] == "CLEAN", lm_res
 
         # 4) 一键无损升级（硬断言：历史数据、方针、原则、目标、决策桥开关与信源 100% 字节不变）
         upg = _run_py(Path(__file__).resolve(), [
@@ -1118,10 +1173,20 @@ def main() -> int:
     p_as = sub.add_parser("agents-snippet", help="输出可直接粘贴到 ~/AGENTS.md 顶部的「0. 执行铁律：先实测、报错不传染」通用片段")
     add_common(p_as)
 
+    p_us = sub.add_parser("user-snippet", help="输出可直接粘贴到 ~/USER.md 顶部的「使用雷区（最高优先级）」通用片段")
+    add_common(p_us)
+
+    p_cs = sub.add_parser("core-snippets", help="一次性输出 SOUL.md + AGENTS.md + USER.md 三核 0 号通用接入片段")
+    add_common(p_cs)
+
     p_qg = sub.add_parser("quality-gate", help="AGENTS 0.5 交付前 5 项确定性质量闸门校验")
     p_qg.add_argument("target", help="交付自检报告 JSON 文件路径")
     p_qg.add_argument("--no-disk-check", action="store_true", help="跳过交付文件磁盘存在性校验")
     add_common(p_qg)
+
+    p_lm = sub.add_parser("lint-reply", help="USER.md 最高优先级使用雷区扫雷（传入文本或文件路径）")
+    p_lm.add_argument("text_or_file", help="待检测回复文本或文件路径")
+    add_common(p_lm)
 
     args = parser.parse_args()
     if args.self_test:
@@ -1158,8 +1223,14 @@ def main() -> int:
         return cmd_soul_snippet(args)
     if args.cmd == "agents-snippet":
         return cmd_agents_snippet(args)
+    if args.cmd == "user-snippet":
+        return cmd_user_snippet(args)
+    if args.cmd == "core-snippets":
+        return cmd_core_snippets(args)
     if args.cmd == "quality-gate":
         return cmd_quality_gate(args)
+    if args.cmd == "lint-reply":
+        return cmd_lint_reply(args)
 
     parser.print_help()
     return 0

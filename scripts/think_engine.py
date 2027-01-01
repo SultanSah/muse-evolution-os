@@ -16,6 +16,7 @@ think_engine.py — Muse 进化中枢 OS · 10 维认知思考与贝叶斯实证
   3) route : 根据遇到的困境描述，零 Token 匹配最适用的 2–3 种思考方法与三步实践清单。
   4) gate         : 0 号最高执行准则「先帮我办成」行动门禁与韧性路由器（EXECUTE_TO_LAST_MILE / FALLBACK_ROUTE / CONFIRM_IRREVERSIBLE）。
   5) quality-gate : AGENTS 0.5 交付前 5 项确定性质量闸门（真实交付存在性校验 + 证据溯源 + 实测/未验证诚实标示 + 换路闭环 + 备份与输出风格检查）。
+  6) lint-reply   : USER.md 最高优先级「使用雷区」零 Token 扫雷器（检出水词开场、说教/未试先拒、空手抛选择题、模板充数、卡点缺三要素）。
 
 典型用法：
   python3 scripts/think_engine.py bayes --prior 0.45 --likelihood 0.85 --false-positive 0.25
@@ -23,6 +24,7 @@ think_engine.py — Muse 进化中枢 OS · 10 维认知思考与贝叶斯实证
   python3 scripts/think_engine.py route "局部提速但整体返工变多，怀疑要删掉旧规则"
   python3 scripts/think_engine.py gate "拉取文档、写好补丁并跑完全部单测和快照"
   python3 scripts/think_engine.py quality-gate delivery_report.json --format markdown
+  python3 scripts/think_engine.py lint-reply "已生成可运行脚本并完成自测。" --format markdown
   python3 scripts/think_engine.py --self-test
 """
 
@@ -583,6 +585,63 @@ def render_quality_gate_markdown(rep: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+LANDMINE_PREACH_RE = re.compile(
+    r"(作为\s*(?:一个\s*)?AI|建议你自行|建议您自行|建议咨询专业人士|可能不行|大概做不了|无法为您完成|抱歉[，,]?\s*我不能|I\s+cannot\s+assist|as\s+an\s+AI)",
+    re.IGNORECASE,
+)
+LANDMINE_TEMPLATE_RE = re.compile(
+    r"(仅提供思路|仅给大纲|以下是(?:一个)?(?:伪代码|示例模板|框架思路)|你可以自行补全|请自行实现|TODO\s*[:：]\s*(?:实现|补全|implement))",
+    re.IGNORECASE,
+)
+LANDMINE_QUESTION_RE = re.compile(r"(请问你(?:想|希望|要)选哪|你希望我怎么做|请确认(?:你想|方案)|which\s+option\s+do\s+you\s+want)", re.IGNORECASE)
+LANDMINE_RECOMMEND_RE = re.compile(r"(推荐|建议优先|默认方案|Recommended)", re.IGNORECASE)
+LANDMINE_BLOCKED_RE = re.compile(r"(卡在|受阻|失败|报错|超时|被拦截|无法访问|blocked|timeout)", re.IGNORECASE)
+
+
+def lint_reply_landmines(reply_text: str) -> Dict[str, Any]:
+    """
+    USER.md 最高优先级「使用雷区」零 Token 扫雷器：
+      - LM-01 水词客套开场（我可以帮你 / 下面是一个 / 当然）
+      - LM-02 说教 / 未试先拒 / 预判失败
+      - LM-03 空手抛选择题（向用户提问却未附推荐项）
+      - LM-04 思路/伪代码/模板冒充成品
+      - LM-05 报告卡点但缺少「卡在哪里 + 试过什么 + 下一步建议」三要素
+    """
+    txt = (reply_text or "").strip()
+    hits: List[Dict[str, str]] = []
+
+    if WEAK_OPENING_RE.search(txt):
+        hits.append({"id": "LM-01", "title": "水词客套开场", "detail": "首句命中「我可以帮你/下面是一个/当然」等水词，应第一句直出结论或交付物。"})
+    if LANDMINE_PREACH_RE.search(txt):
+        hits.append({"id": "LM-02", "title": "说教或未试先拒", "detail": "命中端架子说教、推诿或预判失败措辞，应先实跑再以真实结果为准。"})
+    if LANDMINE_QUESTION_RE.search(txt) and not LANDMINE_RECOMMEND_RE.search(txt):
+        hits.append({"id": "LM-03", "title": "空手抛选择题", "detail": "向用户抛回选择却未附明确「推荐」选项与理由。"})
+    if LANDMINE_TEMPLATE_RE.search(txt):
+        hits.append({"id": "LM-04", "title": "思路/模板冒充成品", "detail": "出现「仅给大纲/伪代码/自行补全/TODO」，应交付完整可运行成品。"})
+    if LANDMINE_BLOCKED_RE.search(txt):
+        has_tried = bool(re.search(r"(试过|尝试|已换路|实测|tried|fallback)", txt, re.IGNORECASE))
+        has_next = bool(re.search(r"(下一步|建议|替代|最优方案|next\s+step|recommend)", txt, re.IGNORECASE))
+        if not (has_tried and has_next):
+            hits.append({"id": "LM-05", "title": "卡点汇报缺三要素", "detail": "提及受阻/报错但未齐全给出「卡在哪里｜试过什么｜下一步建议」极简三要素。"})
+
+    return {
+        "overall": "CLEAN" if not hits else "LANDMINE_HIT",
+        "hit_count": len(hits),
+        "hits": hits,
+        "advice": "零雷区，可直接交付。" if not hits else "命中 USER.md 高压雷区，重写后直接先交结果。",
+    }
+
+
+def render_landmine_markdown(rep: Dict[str, Any]) -> str:
+    lines = [
+        f"# USER.md 使用雷区扫雷报告 — `{rep['overall']}`（命中 {rep['hit_count']} 项）",
+        f"- 判定：{rep['advice']}",
+    ]
+    for h in rep["hits"]:
+        lines.append(f"- **[FAIL] `{h['id']}` {h['title']}**：{h['detail']}")
+    return "\n".join(lines)
+
+
 def render_audit_markdown(rep: Dict[str, Any]) -> str:
     lines = [
         f"# 10 维认知严谨度与三关审计报告 — `{rep['overall']}`（{rep['rigor_score']}/{rep['max_score']}）",
@@ -691,7 +750,16 @@ def run_self_test() -> int:
         })
         assert qg_fake["overall"] == "REWRITE_REQUIRED" and qg_fake["passed"] == 0, qg_fake
 
-    print("[PASS] think_engine.py self-test passed (Bayes [1%,99%] + Chesterton's Fence + Poteto 3-Gate + 10-method router + 0-Charter Gate + 5-Point Quality Gate)!")
+    # 8) USER.md 最高优先级使用雷区扫雷自测
+    lm_ok = lint_reply_landmines("已生成 `scripts/think_engine.py` 并通过 12/12 单测；其中外部接口超时，已试过本地镜像并切换标准库直跑，下一步建议直接部署。")
+    assert lm_ok["overall"] == "CLEAN" and lm_ok["hit_count"] == 0, lm_ok
+    lm_bad = lint_reply_landmines("我可以帮你！作为 AI 我觉得可能不行，这里仅给大纲和伪代码，你可以自行补全。请问你想选哪一个？")
+    bad_ids = {h["id"] for h in lm_bad["hits"]}
+    assert lm_bad["overall"] == "LANDMINE_HIT" and {"LM-01", "LM-02", "LM-03", "LM-04"}.issubset(bad_ids), lm_bad
+    lm_blk = lint_reply_landmines("接口报错超时了。")
+    assert any(h["id"] == "LM-05" for h in lm_blk["hits"]), lm_blk
+
+    print("[PASS] think_engine.py self-test passed (Bayes [1%,99%] + Chesterton's Fence + Poteto 3-Gate + 10-method router + Action Gate + 5-Point Quality Gate + USER Landmine Linter)!")
     return 0
 
 
@@ -732,6 +800,10 @@ def main() -> int:
     p_qg.add_argument("target", help="交付自检报告 JSON 文件路径")
     p_qg.add_argument("--no-disk-check", action="store_true", help="跳过交付文件磁盘存在性校验")
     p_qg.add_argument("--format", choices=["json", "markdown"], default="markdown")
+
+    p_lm = sub.add_parser("lint-reply", help="USER.md 最高优先级使用雷区扫雷（传入文本或 .md/.txt 文件路径）")
+    p_lm.add_argument("text_or_file", help="待检测回复文本或文件路径")
+    p_lm.add_argument("--format", choices=["json", "markdown"], default="markdown")
 
     args = parser.parse_args()
     if args.self_test:
@@ -793,6 +865,17 @@ def main() -> int:
         else:
             print(render_quality_gate_markdown(rep))
         return 2 if rep["overall"] != "READY_TO_SHIP" else 0
+
+    if args.cmd == "lint-reply":
+        raw_arg = args.text_or_file
+        p_maybe = Path(raw_arg)
+        text = p_maybe.read_text(encoding="utf-8") if (p_maybe.exists() and p_maybe.is_file()) else raw_arg
+        rep = lint_reply_landmines(text)
+        if args.format == "json":
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            print(render_landmine_markdown(rep))
+        return 2 if rep["overall"] != "CLEAN" else 0
 
     parser.print_help()
     return 0
