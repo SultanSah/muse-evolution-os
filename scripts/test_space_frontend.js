@@ -350,4 +350,4 @@ const bayesRes = demo.windowObj.computeBayesUI();
 assert(bayesRes && Math.abs(bayesRes.posterior - 0.8) < 1e-4, `Unexpected Bayesian UI posterior: ${JSON.stringify(bayesRes)}`);
 assert(demo.document.getElementById("bayesPostVal").textContent === "80.0%", "Bayesian display value mismatch!");
 
-console.log("[PASS] v5.3 Neural Space UI: LF + dual-theme + SOUL/AGENTS/USER 3-Core Charter, Action/Quality Gate & Landmine Linter + 10-method Studio + Bayesian Lab + decisionPanel + Ctrl+K + copy modal + XSS guard!");
+console.log("[PASS] v5.4 Neural Space UI: LF + dual-theme + SOUL/AGENTS/USER/MEMORY 4-Core Charter, Action/Quality Gate & Landmine Linter + 10-method Studio + Bayesian Lab + decisionPanel + Ctrl+K + copy modal + XSS guard!");

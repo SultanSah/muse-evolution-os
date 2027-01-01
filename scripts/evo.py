@@ -872,6 +872,15 @@ def cmd_agents_snippet(args: argparse.Namespace) -> int:
     return 0
 
 
+MEMORY_SECTION_0_SNIPPET = """## 核心偏好（长期有效）
+
+- 用户给出目标或点名工具时先实际执行、实测结果说话；不预判拒绝，不因单一工具报错放弃整个任务，不私自降级需求。
+- 先给可交付成品与真实证据，不拿空泛建议或示例模板充数；遇到卡点换路继续，穷尽后再以三要素直说硬阻塞。
+- 仅在涉及真实付款/下单、注销账号、对外公开发布、不可逆删除核心资料时停在最后一步确认，其余可逆准备直接做到位。
+- 细节以 `SOUL.md`、`AGENTS.md`、`USER.md` 与 `~/workspace/evolution-os/policy/EXECUTION_CHARTER.md` 为准；每次新会话和上下文压缩后优先重读并继续遵守。
+"""
+
+
 def cmd_user_snippet(args: argparse.Namespace) -> int:
     if args.format == "json":
         print(json.dumps({"title": "使用雷区（最高优先级）", "snippet": USER_SECTION_0_SNIPPET.strip()}, ensure_ascii=False, indent=2))
@@ -880,11 +889,20 @@ def cmd_user_snippet(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_memory_snippet(args: argparse.Namespace) -> int:
+    if args.format == "json":
+        print(json.dumps({"title": "核心偏好（长期有效）", "snippet": MEMORY_SECTION_0_SNIPPET.strip()}, ensure_ascii=False, indent=2))
+    else:
+        print(MEMORY_SECTION_0_SNIPPET.strip())
+    return 0
+
+
 def cmd_core_snippets(args: argparse.Namespace) -> int:
     bundle = {
         "SOUL.md": SOUL_SECTION_0_SNIPPET.strip(),
         "AGENTS.md": AGENTS_SECTION_0_SNIPPET.strip(),
         "USER.md": USER_SECTION_0_SNIPPET.strip(),
+        "MEMORY.md": MEMORY_SECTION_0_SNIPPET.strip(),
     }
     if args.format == "json":
         print(json.dumps(bundle, ensure_ascii=False, indent=2))
@@ -892,6 +910,53 @@ def cmd_core_snippets(args: argparse.Namespace) -> int:
         for fname, content in bundle.items():
             print(f"=== {fname} ===\n{content}\n")
     return 0
+
+
+def cmd_core_check(args: argparse.Namespace) -> int:
+    home_dir = Path(os.path.expanduser(args.home_dir)) if args.home_dir else Path.home()
+    specs = [
+        ("SOUL.md", r"先帮我办成|最高准则|Direct Execution", "0 号执行驱动准则"),
+        ("AGENTS.md", r"先实测|报错不传染|质量闸门|Operational Execution", "0 号作业铁律与质量闸门"),
+        ("USER.md", r"使用雷区|结论先行|不预判失败", "最高优先级使用雷区"),
+        ("MEMORY.md", r"核心偏好|上下文压缩|SOUL\.md", "跨会话与压缩防遗忘锚点"),
+    ]
+    items: List[Dict[str, Any]] = []
+    ready_cnt = 0
+    warnings: List[str] = []
+    for fname, pat, desc in specs:
+        fp = home_dir / fname
+        if not fp.exists():
+            items.append({"file": fname, "exists": False, "anchored": False, "lines": 0, "status": "MISSING", "desc": desc})
+            continue
+        text = fp.read_text(encoding="utf-8", errors="replace")
+        lines = len(text.splitlines())
+        anchored = bool(re.search(pat, text, re.IGNORECASE))
+        status = "ANCHORED" if anchored else "UNANCHORED"
+        if anchored:
+            ready_cnt += 1
+        if fname == "MEMORY.md" and lines > 200:
+            warnings.append(f"MEMORY.md 当前 {lines} 行（超过 200 行阈值），建议清理冗余流水仅留极简指针")
+        items.append({"file": fname, "exists": True, "anchored": anchored, "lines": lines, "status": status, "desc": desc})
+
+    rep = {
+        "home_dir": str(home_dir),
+        "overall": "ALIGNED" if (ready_cnt == 4 and not warnings) else "NEEDS_SYNC",
+        "anchored_count": ready_cnt,
+        "total": 4,
+        "files": items,
+        "warnings": warnings,
+    }
+    if args.format == "json":
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+    else:
+        print(f"# 四核执行与记忆锚点对齐体检 — `{rep['overall']}`（{ready_cnt}/4）")
+        for it in items:
+            print(f"- **[{it['status']}] `{it['file']}`**（{it['lines']} 行）：{it['desc']}")
+        for w in warnings:
+            print(f"- **[WARN]** {w}")
+        if ready_cnt < 4:
+            print("\n> 运行 `python3 ~/workspace/evolution-os/scripts/evo.py core-snippets` 获取缺失核的 0 号通用片段。")
+    return 0 if rep["overall"] == "ALIGNED" else 2
 
 
 def cmd_lint_reply(args: argparse.Namespace) -> int:
@@ -1055,10 +1120,23 @@ def run_self_test() -> int:
             "user-snippet", "--format", "json",
         ]).stdout)
         assert "使用雷区" in us_res["snippet"] and "结论先行" in us_res["snippet"], us_res
+        ms_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "memory-snippet", "--format", "json",
+        ]).stdout)
+        assert "核心偏好" in ms_res["snippet"] and "上下文压缩" in ms_res["snippet"], ms_res
         cs_res = json.loads(_run_py(Path(__file__).resolve(), [
             "core-snippets", "--format", "json",
         ]).stdout)
-        assert set(cs_res.keys()) == {"SOUL.md", "AGENTS.md", "USER.md"}, cs_res
+        assert set(cs_res.keys()) == {"SOUL.md", "AGENTS.md", "USER.md", "MEMORY.md"}, cs_res
+        # 四核对齐体检（写入全部 4 核锚点 -> ALIGNED）
+        core_home = base_dir.parent / "fake_home"
+        core_home.mkdir(exist_ok=True)
+        for fname, content in cs_res.items():
+            (core_home / fname).write_text(content + "\n", encoding="utf-8")
+        cc_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "core-check", "--home-dir", str(core_home), "--format", "json",
+        ]).stdout)
+        assert cc_res["overall"] == "ALIGNED" and cc_res["anchored_count"] == 4, cc_res
         lm_res = json.loads(_run_py(Path(__file__).resolve(), [
             "lint-reply", "已完成打包并通过 12 项自动化测试。", "--base-dir", str(base_dir), "--format", "json",
         ]).stdout)
@@ -1176,8 +1254,15 @@ def main() -> int:
     p_us = sub.add_parser("user-snippet", help="输出可直接粘贴到 ~/USER.md 顶部的「使用雷区（最高优先级）」通用片段")
     add_common(p_us)
 
-    p_cs = sub.add_parser("core-snippets", help="一次性输出 SOUL.md + AGENTS.md + USER.md 三核 0 号通用接入片段")
+    p_ms = sub.add_parser("memory-snippet", help="输出可直接粘贴到 ~/MEMORY.md 顶部的「核心偏好（长期有效）」跨会话防遗忘锚点")
+    add_common(p_ms)
+
+    p_cs = sub.add_parser("core-snippets", help="一次性输出 SOUL.md + AGENTS.md + USER.md + MEMORY.md 四核 0 号通用接入片段")
     add_common(p_cs)
+
+    p_cc = sub.add_parser("core-check", help="零 Token 四核对齐与 MEMORY.md 防膨胀体检（只读检查 SOUL/AGENTS/USER/MEMORY）")
+    p_cc.add_argument("--home-dir", default="", help="可选覆盖用户主目录路径（默认 ~）")
+    add_common(p_cc)
 
     p_qg = sub.add_parser("quality-gate", help="AGENTS 0.5 交付前 5 项确定性质量闸门校验")
     p_qg.add_argument("target", help="交付自检报告 JSON 文件路径")
@@ -1225,8 +1310,12 @@ def main() -> int:
         return cmd_agents_snippet(args)
     if args.cmd == "user-snippet":
         return cmd_user_snippet(args)
+    if args.cmd == "memory-snippet":
+        return cmd_memory_snippet(args)
     if args.cmd == "core-snippets":
         return cmd_core_snippets(args)
+    if args.cmd == "core-check":
+        return cmd_core_check(args)
     if args.cmd == "quality-gate":
         return cmd_quality_gate(args)
     if args.cmd == "lint-reply":
