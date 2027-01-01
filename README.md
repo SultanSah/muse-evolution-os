@@ -7,22 +7,22 @@
 **简体中文** | [English](./README.en.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v5.1%20Direct%20Cognitive%20OS-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
+[![Version](https://img.shields.io/badge/version-v5.2%20Direct%20Cognitive%20OS-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
 [![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> 一套面向 **Meta Muse** 的**开源通用反思认知与高效执行进化操作系统（v5.1 Direct Execution × Cognitive Harness OS）**。  
-> 融合 **0 号最高执行准则「先帮我办成」（油门：实跑为凭 / 单错立刻换路 / 可逆直达只差最后一步）× 不可篡改生存内核（刹车：SHA-256 封签 + 仅 4 类不可逆红线确认）× 10 维思维训练与实时贝叶斯实验室 × 三大底层 Skill（5 题盲测放权）× 技能供应链防 Rug-Pull 锁 × 只读决策复核反证桥 × 双主题神经指挥图 + `evo.py` 1 行总控 CLI**，纯 Python 标准库，零依赖开箱即用。
+> 一套面向 **Meta Muse** 的**开源通用高效执行与反思认知进化操作系统（v5.2 Direct Execution × Cognitive Harness OS）**。  
+> 融合 **0 号 SOUL/AGENTS 双层执行铁律（点名必真跑 / 报错不传染 4 跳换路梯 / 可逆直达最后一步 / 交付前 5 项确定性质量闸门）× 不可篡改生存内核（SHA-256 封签 + 仅 4 类不可逆红线确认）× 10 维思维训练与实时贝叶斯实验室 × 三大底层 Skill（5 题盲测放权）× 技能防 Rug-Pull 锁 × 只读决策复核桥 × 双主题神经指挥图 + `evo.py` 1 行总控 CLI**，纯 Python 标准库，零依赖开箱即用。
 
 > [!TIP]
 > ### 2 步极速上手（任意 Meta Muse 通用，全程不用手敲命令）
-> 1. **先看效果**：打开线上双主题神经指挥图 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角切换 **曜石暗黑 / 翡翠浅色**，点 Tab 5 体验 **0 号执行准则行动门禁 + 10 维思维训练台 + 实时贝叶斯后验实验室**，按 `⌘K` 全局检索）。
-> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v5.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.1.0/muse-evolution-os-portable-kit-v5.1.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
+> 1. **先看效果**：打开线上双主题神经指挥图 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角切换 **曜石暗黑 / 翡翠浅色**，点 Tab 5 体验 **0 号行动门禁 + 5 项交付质量闸门 + 10 维思维训练台 + 实时贝叶斯实验室**，按 `⌘K` 全局检索）。
+> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v5.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.2.0/muse-evolution-os-portable-kit-v5.2.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
 >
 > ```text
-> 请解压我上传的 muse-evolution-os-portable-kit-v5.1.0.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v5.1」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
+> 请解压我上传的 muse-evolution-os-portable-kit-v5.2.0.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v5.2」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
 > ```
 
 ---
@@ -31,9 +31,9 @@
 
 | 适用场景 | 推荐入口 | 核心特点 | 一句话怎么做 |
 | :--- | :--- | :--- | :--- |
-| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v5.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.1.0/muse-evolution-os-portable-kit-v5.1.0.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化（自动封印生存内核 + 锁定技能锁） | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
+| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v5.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.2.0/muse-evolution-os-portable-kit-v5.2.0.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化（自动封印生存内核 + 锁定技能锁） | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
 | **对话式零命令安装（从源码装）** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | 场景自动探测 + 每轮仅 1–2 个通俗问题 + 默认配好零 Token Hatch Hook | 直接把 `docs/MUSE-INSTALL.md` 链接或全文发给 Muse 即可 |
-| **老用户无损升级（v2 / v3 / v4 / v5.0 → v5.1）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | `evo.py upgrade` 代码级硬保 `data/`、方针、长期原则、目标、内核封签、技能锁与快照 | 复制下方升级指令给 Muse，升级前自动留快照并跑五项体检 |
+| **老用户无损升级（v2 / v3 / v4 / v5.x → v5.2）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | `evo.py upgrade` 代码级硬保 `data/`、方针、长期原则、目标、内核封签、技能锁与快照 | 复制下方升级指令给 Muse，升级前自动留快照并跑五项体检 |
 | **开发者本地测试与二开重打包** | 克隆本仓库 | 纯标准库零依赖，12 项本地全链路测试 + 一键打包校验 ZIP | 跑 `scripts/test_e2e_pipeline.py` 与 `node scripts/test_space_frontend.js` |
 
 ---
@@ -71,9 +71,14 @@
 
 ---
 
-## v5.1 核心跃迁亮点（0 号执行准则油门 × 认知操作系统 × 不可篡改内核）
+## v5.2 核心跃迁亮点（SOUL/AGENTS 双层执行铁律 × 5 项交付质量闸门 × 认知操作系统）
 
-- **★ v5.1 新增：0 号最高执行准则「先帮我办成」（`policy/EXECUTION_CHARTER.md` + `evo.py gate` + `evo.py soul-snippet` + Space 行动门禁）**
+- **★ v5.2 新增：AGENTS 0 号执行铁律「先实测、报错不传染」& 5 项交付前质量闸门（`evo.py quality-gate` / `evo.py agents-snippet` + Space Tab 5）**
+  - 在 `v5.1` 的 SOUL 0 号准则之上补全执行层闭环：
+    - **点名必真跑 + 4 跳换路梯**：主工具受阻 → 切内置替代工具/技能 → 本地脚本/公开数据源 → 仅全部穷尽后 1–2 句写清试过什么、卡在哪与剩余最优方案，彻底根除「单工具报错扩散为任务失败」与「未试先劝退」；
+    - **真实落盘与工程备份**：明确 Meta Muse 云端工作区交付物落盘 `workspace/your_files/`（同步进 Library），批量修改先留备份副本且绝不以怕丢数据借口停步，未运行项一律实标 `未验证`；
+    - **5 项确定性交付前质量闸门（`evo.py quality-gate`）**：自动校验交付文件磁盘真实存在且非空（防虚构「已生成」）、真实证据溯源、实测与未验证诚实标示、换路闭环、变更备份与直出结论风格（拦截水词开场白）；`evo.py agents-snippet` 一键导出可贴入 `~/AGENTS.md` 顶部的通用铁律片段。
+- **★ v5.1 基础：0 号最高执行准则「先帮我办成」（`policy/EXECUTION_CHARTER.md` + `evo.py gate` + `evo.py soul-snippet`）**
   - 彻底解决高护栏 Agent 常见的「分析瘫痪 / 未试先劝退 / 单错即放弃 / 可逆工作碎步请示」四大顽疾，与 `SURVIVAL_KERNEL.md` 组成 **油门 × 刹车** 双擎架构：
     - **实跑为凭**：先实际执行调用、以真实输出为准，没试过前绝不脑补劝退或未经同意悄悄降级需求；
     - **单错立刻换路**：单工具报错/超时/403/额度不足只说明单路受阻，立即切换备用工具或脚本继续，绝不把单点故障扩散为「任务做不了」；
@@ -143,7 +148,7 @@
 直接把下面这句话发给你的 Meta Muse 即可一键完成无损升级：
 
 ```text
-请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v5.1（用我刚上传的 muse-evolution-os-portable-kit-v5.1.0.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、方针、原则、目标、内核封签、技能锁和 snapshots/ 零改动），升级后跑 `evo.py doctor`、`evo.py skills-audit` 和 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 汇报结果。
+请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v5.2（用我刚上传的 muse-evolution-os-portable-kit-v5.2.0.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、方针、原则、目标、内核封签、技能锁和 snapshots/ 零改动），升级后跑 `evo.py doctor`、`evo.py skills-audit` 和 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 汇报结果。
 ```
 
 ---
@@ -257,9 +262,11 @@ python3 ~/workspace/evolution-os/scripts/evo.py doctor
 python3 ~/workspace/evolution-os/scripts/evo.py feed "https://github.com/example/skill"
 python3 ~/workspace/evolution-os/scripts/evo.py skills-audit
 
-# 4. 0 号执行准则与认知进阶：行动门禁 / SOUL 接入片段 / 10 维思维路由 / 贝叶斯更新 / 原则 / 标尺 / 5 题盲测 / 决策复核桥
+# 4. 0 号 SOUL/AGENTS 执行铁律与认知进阶：行动门禁 / 5 项质量闸门 / SOUL&AGENTS 片段 / 10 维思维路由 / 贝叶斯 / 5 题盲测
 python3 ~/workspace/evolution-os/scripts/evo.py gate "查文档、写补丁并跑通全部自测"
+python3 ~/workspace/evolution-os/scripts/evo.py quality-gate delivery_report.json
 python3 ~/workspace/evolution-os/scripts/evo.py soul-snippet
+python3 ~/workspace/evolution-os/scripts/evo.py agents-snippet
 python3 ~/workspace/evolution-os/scripts/evo.py think -- route "想删旧规则但担心副作用"
 python3 ~/workspace/evolution-os/scripts/evo.py think -- bayes --prior 0.45 --likelihood 0.85 --false-positive 0.25
 python3 ~/workspace/evolution-os/scripts/evo.py principles
@@ -267,8 +274,8 @@ python3 ~/workspace/evolution-os/scripts/evo.py goals
 python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5
 python3 ~/workspace/evolution-os/scripts/evo.py decision enable
 
-# 5. 生成脱敏可移植安装包（默认 v5.1.0，.sh 预置 0755 可执行位）
-python3 scripts/package_portable_kit.py --version 5.1.0
+# 5. 生成脱敏可移植安装包（默认 v5.2.0，.sh 预置 0755 可执行位）
+python3 scripts/package_portable_kit.py --version 5.2.0
 ```
 
 ---

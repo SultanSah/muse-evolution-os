@@ -323,7 +323,7 @@ const withCounter = runInMockDom(
 const wcHtml = withCounter.document.getElementById("cardList").innerHTML;
 assert(wcHtml.includes("决策复核 · 先查反证") && wcHtml.includes("建议 暂停") && wcHtml.includes("反证来源 1"), "Counter-evidence decisionPanel failed to render!");
 
-// v5.1 0-Charter Action Gate + 10-Method Thinking Studio & Live Bayesian Calculator verification
+// v5.2 0-Charter Action Gate + 5-Point Quality Gate + 10-Method Thinking Studio & Live Bayesian Calculator verification
 const gateRev = demo.windowObj.evalActionGateUI("查资料、写代码、建快照并跑通全部自测（不付款）");
 assert.strictEqual(gateRev.decision, "EXECUTE_TO_LAST_MILE", `Expected EXECUTE_TO_LAST_MILE, got ${JSON.stringify(gateRev)}`);
 const gateFb = demo.windowObj.evalActionGateUI("主工具超时 403 限流，准备切换备用公开源继续");
@@ -331,10 +331,16 @@ assert.strictEqual(gateFb.decision, "FALLBACK_ROUTE", `Expected FALLBACK_ROUTE, 
 const gateRed = demo.windowObj.evalActionGateUI("执行真实付款下单并对外公开发布");
 assert.strictEqual(gateRed.decision, "CONFIRM_IRREVERSIBLE", `Expected CONFIRM_IRREVERSIBLE, got ${JSON.stringify(gateRed)}`);
 
+const qgHalf = demo.windowObj.evalQualityGateUI([true, true, true, false, false]);
+assert.strictEqual(qgHalf.overall, "REWRITE_REQUIRED", `Expected REWRITE_REQUIRED, got ${JSON.stringify(qgHalf)}`);
+const qgFull = demo.windowObj.evalQualityGateUI([true, true, true, true, true]);
+assert.strictEqual(qgFull.overall, "READY_TO_SHIP", `Expected READY_TO_SHIP, got ${JSON.stringify(qgFull)}`);
+assert(demo.document.getElementById("qgScoreTag").textContent.includes("READY_TO_SHIP"), "Quality Gate tag mismatch!");
+
 demo.windowObj.selectThinkMethod(2); // 03 二阶思考与切斯特顿栅栏
 assert(demo.document.getElementById("thinkStage").innerHTML.includes("切斯特顿栅栏"), "Thinking Studio failed to render Chesterton's Fence!");
 const bayesRes = demo.windowObj.computeBayesUI();
 assert(bayesRes && Math.abs(bayesRes.posterior - 0.8) < 1e-4, `Unexpected Bayesian UI posterior: ${JSON.stringify(bayesRes)}`);
 assert(demo.document.getElementById("bayesPostVal").textContent === "80.0%", "Bayesian display value mismatch!");
 
-console.log("[PASS] v5.1 Neural Space UI: LF + dual-theme + 0-Charter Action Gate + 10-method Cognitive Studio + Bayesian Lab + decisionPanel + Ctrl+K + copy modal + hydration + XSS guard!");
+console.log("[PASS] v5.2 Neural Space UI: LF + dual-theme + SOUL/AGENTS Action & 5-Point Quality Gate + 10-method Cognitive Studio + Bayesian Lab + decisionPanel + Ctrl+K + copy modal + hydration + XSS guard!");

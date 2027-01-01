@@ -7,22 +7,22 @@
 **English** | [简体中文](./README.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v5.1%20Direct%20Cognitive%20OS-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
+[![Version](https://img.shields.io/badge/version-v5.2%20Direct%20Cognitive%20OS-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
 [![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> An open-source, Meta Muse–native **direct-execution & reflective cognitive self-evolution operating system** (**v5.1 Direct Execution × Cognitive Harness OS**).  
-> Combines the **Rule-0 Execution Charter (`EXECUTION_CHARTER.md` throttle: execute before concluding, multi-path fallback on single-tool errors, reversible prep to the last mile)** with an **Immutable Survival Kernel (`SURVIVAL_KERNEL.md` SHA-256 brake + 4 irreversible redlines)**, a **10-Method Cognitive & Live Bayesian Lab (`think_engine.py`)**, **3 Foundational Governance Skills (5-case blind eval)**, **Skill Rug-Pull Lock & Decay Audit (`skill_lock.py`)**, an **Advisory Decision Bridge**, and **Dual-Theme Neural Space + 1-Command `evo.py` CLI** — pure Python 3.10+ stdlib, zero dependencies.
+> An open-source, Meta Muse–native **direct-execution & reflective cognitive self-evolution operating system** (**v5.2 Direct Execution × Cognitive Harness OS**).  
+> Combines the **Dual SOUL/AGENTS Rule-0 Charter (`EXECUTION_CHARTER.md`: run real tools first, 4-hop fallback ladder, reversible prep to the last mile, 5-point pre-delivery quality gate)** with an **Immutable Survival Kernel (`SURVIVAL_KERNEL.md` SHA-256 brake + 4 irreversible redlines)**, a **10-Method Cognitive & Live Bayesian Lab (`think_engine.py`)**, **3 Foundational Governance Skills (5-case blind eval)**, **Skill Rug-Pull Lock & Decay Audit (`skill_lock.py`)**, an **Advisory Decision Bridge**, and **Dual-Theme Neural Space + 1-Command `evo.py` CLI** — pure Python 3.10+ stdlib, zero dependencies.
 
 > [!TIP]
 > ### 2-Step Quick Start (Plug-and-Play for Any Meta Muse, Zero Manual CLI Needed)
-> 1. **Preview Live Space**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)** (toggle **Obsidian Dark / Porcelain Light**, open Tab 5 for the **Rule-0 Action Gate + 10-Method Cognitive Studio + Live Bayesian Lab**, or press `⌘K`).
-> 2. **1 ZIP + 1 Message Auto-Install**: Download **[`muse-evolution-os-portable-kit-v5.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.1.0/muse-evolution-os-portable-kit-v5.1.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
+> 1. **Preview Live Space**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)** (toggle **Obsidian Dark / Porcelain Light**, open Tab 5 for the **Rule-0 Action Gate + 5-Point Quality Gate + 10-Method Studio + Live Bayesian Lab**, or press `⌘K`).
+> 2. **1 ZIP + 1 Message Auto-Install**: Download **[`muse-evolution-os-portable-kit-v5.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.2.0/muse-evolution-os-portable-kit-v5.2.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
 >
 > ```text
-> Please unzip the attached muse-evolution-os-portable-kit-v5.1.0.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and use scripts/evo.py install to deploy & verify Muse Evolution OS v5.1 step by step from Step 0 through Step 5. Pause after each step with a 3-column report—do not skip steps or enable scheduled automations early.
+> Please unzip the attached muse-evolution-os-portable-kit-v5.2.0.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and use scripts/evo.py install to deploy & verify Muse Evolution OS v5.2 step by step from Step 0 through Step 5. Pause after each step with a 3-column report—do not skip steps or enable scheduled automations early.
 > ```
 
 ---
@@ -31,9 +31,9 @@
 
 | Scenario | Recommended Entry | Highlights | How to Start |
 | :--- | :--- | :--- | :--- |
-| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v5.1.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.1.0/muse-evolution-os-portable-kit-v5.1.0.zip) | Single offline ZIP + `SHA256SUMS.txt` + `evo.py install` (auto-seals Survival Kernel + Skill Lock) | Upload ZIP to Muse and paste the starter message above |
+| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v5.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.2.0/muse-evolution-os-portable-kit-v5.2.0.zip) | Single offline ZIP + `SHA256SUMS.txt` + `evo.py install` (auto-seals Survival Kernel + Skill Lock) | Upload ZIP to Muse and paste the starter message above |
 | **Conversational Zero-CLI Install** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | Scene 0 auto-triage + 1–2 plain questions per turn + native Hatch Hook setup | Share `docs/MUSE-INSTALL.md` link or text with your Muse |
-| **Lossless Upgrade (v2 / v3 / v4 / v5.0 → v5.1)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | `evo.py upgrade` enforces 3 Iron Rules in code (`data/`, policies, principles, goals, kernel seal, skill lock & snapshots untouched) | Paste the upgrade prompt below for auto-snapshot + 5/5 doctor check |
+| **Lossless Upgrade (v2 / v3 / v4 / v5.x → v5.2)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | `evo.py upgrade` enforces 3 Iron Rules in code (`data/`, policies, principles, goals, kernel seal, skill lock & snapshots untouched) | Paste the upgrade prompt below for auto-snapshot + 5/5 doctor check |
 | **Local Dev & Custom Packaging** | Clone this repo | Zero dependencies, 12 automated self-tests/E2E checks + reproducible kit packager | Run `scripts/test_e2e_pipeline.py` & `node scripts/test_space_frontend.js` |
 
 ---
@@ -71,9 +71,14 @@
 
 ---
 
-## What's New in v5.1 (Rule-0 Execution Charter × Cognitive Harness OS × Immutable Kernel)
+## What's New in v5.2 (Dual SOUL/AGENTS Execution Iron Rules × 5-Point Quality Gate × Cognitive OS)
 
-- **★ NEW in v5.1: Rule-0 Execution Charter — "Get It Done First" (`policy/EXECUTION_CHARTER.md` + `evo.py gate` + `evo.py soul-snippet` + Space Action Gate)**
+- **★ NEW in v5.2: AGENTS Rule-0 Operational Charter & 5-Point Pre-Delivery Quality Gate (`evo.py quality-gate` / `evo.py agents-snippet` + Space Tab 5)**
+  - Completes the operational loop on top of `v5.1`:
+    - **4-Hop Fallback Ladder & Anti-Fabrication**: run named tools first → alternate built-in tool/skill → local script/public source → only after all paths fail report tried paths, exact blocker & best remaining path; never fabricate outputs or skip marking unverified checks as `UNVERIFIED`.
+    - **Muse Cloud Workspace & Engineering Backups**: writes deliverables to workspace or `workspace/your_files/` (visible in Muse Library); treats snapshots/backups as routine engineering steps rather than excuses to pause.
+    - **Deterministic 5-Point Quality Gate (`evo.py quality-gate`)**: verifies on-disk existence & non-emptiness of claimed files (`QG-01`), real evidence sources (`QG-02`), executed verification or explicit unverified tags (`QG-03`), fallback closure on tool errors (`QG-04`), and backup + direct-opening style (`QG-05`). Export drop-in snippets anytime via `evo.py soul-snippet` & `evo.py agents-snippet`.
+- **★ v5.1 Foundation: Rule-0 Execution Charter — "Get It Done First" (`policy/EXECUTION_CHARTER.md` + `evo.py gate` + `evo.py soul-snippet`)**
   - Pairs an explicit **Throttle** with the **Survival Kernel Brake** to eliminate analysis paralysis, premature refusal, single-tool surrender, and unnecessary mid-task interruptions:
     - **Execute Before Concluding**: run real tools and inspect real output first; never invent reasons something "might not work" or silently downgrade user scope.
     - **Multi-Path Fallback Resilience**: a single tool error, timeout, 403, or quota cap blocks only that path—immediately switch to backup tools, alternate sources, or local scripts instead of declaring task failure.
@@ -142,7 +147,7 @@ Already running `v2.x` or `v3.x`? **Never delete `~/workspace/evolution-os/`!** 
 Paste this message to your Meta Muse to upgrade cleanly:
 
 ```text
-Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v5.1 using the uploaded muse-evolution-os-portable-kit-v5.1.0.zip (or https://github.com/SultanSah/muse-evolution-os). Run `python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>` (preserving data/, policies, principles, goals, kernel seal, skill lock, and snapshots/), then run `evo.py doctor`, `evo.py skills-audit`, and `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh`.
+Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v5.2 using the uploaded muse-evolution-os-portable-kit-v5.2.0.zip (or https://github.com/SultanSah/muse-evolution-os). Run `python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>` (preserving data/, policies, principles, goals, kernel seal, skill lock, and snapshots/), then run `evo.py doctor`, `evo.py skills-audit`, and `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh`.
 ```
 
 ---
@@ -256,9 +261,11 @@ python3 ~/workspace/evolution-os/scripts/evo.py doctor
 python3 ~/workspace/evolution-os/scripts/evo.py feed "https://github.com/example/skill"
 python3 ~/workspace/evolution-os/scripts/evo.py skills-audit
 
-# 4. Rule-0 Execution & Cognitive Lab: action gate / SOUL snippet / 10-method router / Bayes / principles / goals / 5-case blind eval
+# 4. Rule-0 Execution & Cognitive Lab: action gate / 5-point quality gate / SOUL & AGENTS snippets / 10-method router / Bayes / 5-case blind eval
 python3 ~/workspace/evolution-os/scripts/evo.py gate "write patch, snapshot & run all self-tests"
+python3 ~/workspace/evolution-os/scripts/evo.py quality-gate delivery_report.json
 python3 ~/workspace/evolution-os/scripts/evo.py soul-snippet
+python3 ~/workspace/evolution-os/scripts/evo.py agents-snippet
 python3 ~/workspace/evolution-os/scripts/evo.py think -- route "deleting a legacy rule safely"
 python3 ~/workspace/evolution-os/scripts/evo.py think -- bayes --prior 0.45 --likelihood 0.85 --false-positive 0.25
 python3 ~/workspace/evolution-os/scripts/evo.py principles
@@ -266,8 +273,8 @@ python3 ~/workspace/evolution-os/scripts/evo.py goals
 python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5
 python3 ~/workspace/evolution-os/scripts/evo.py decision enable
 
-# 5. Build a clean, SHA-256-verified v5.1.0 portable kit ZIP (.sh pre-marked 0755)
-python3 scripts/package_portable_kit.py --version 5.1.0
+# 5. Build a clean, SHA-256-verified v5.2.0 portable kit ZIP (.sh pre-marked 0755)
+python3 scripts/package_portable_kit.py --version 5.2.0
 ```
 
 ---

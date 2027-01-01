@@ -14,16 +14,15 @@ think_engine.py — Muse 进化中枢 OS · 10 维认知思考与贝叶斯实证
              - 切斯特顿的栅栏（改删旧机制前必证原由，缺失直接 BLOCK！）
              - 逆向思考 Premortem、推理阶梯事实/假设分离、钢人法反偏见、极限思想实验、系统延迟与认知谦逊
   3) route : 根据遇到的困境描述，零 Token 匹配最适用的 2–3 种思考方法与三步实践清单。
-  4) gate  : 0 号最高执行准则「先帮我办成」行动门禁与韧性路由器：
-             将动作确定性分为 EXECUTE_TO_LAST_MILE（可逆准备直达只差最后一步）、
-             FALLBACK_ROUTE（单工具受阻立刻换路绝不扩散失败）、
-             CONFIRM_IRREVERSIBLE（仅 4 类不可逆红线停在最后一步请用户拍板）。
+  4) gate         : 0 号最高执行准则「先帮我办成」行动门禁与韧性路由器（EXECUTE_TO_LAST_MILE / FALLBACK_ROUTE / CONFIRM_IRREVERSIBLE）。
+  5) quality-gate : AGENTS 0.5 交付前 5 项确定性质量闸门（真实交付存在性校验 + 证据溯源 + 实测/未验证诚实标示 + 换路闭环 + 备份与输出风格检查）。
 
 典型用法：
   python3 scripts/think_engine.py bayes --prior 0.45 --likelihood 0.85 --false-positive 0.25
   python3 scripts/think_engine.py audit proposal_case.json --format markdown
   python3 scripts/think_engine.py route "局部提速但整体返工变多，怀疑要删掉旧规则"
   python3 scripts/think_engine.py gate "拉取文档、写好补丁并跑完全部单测和快照"
+  python3 scripts/think_engine.py quality-gate delivery_report.json --format markdown
   python3 scripts/think_engine.py --self-test
 """
 
@@ -471,6 +470,119 @@ def render_gate_markdown(res: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+WEAK_OPENING_RE = re.compile(
+    r"^\s*(我可以帮你|我可以为你|下面是一个|以下是|当然[，,！!。]?|好的[，,！!。]?我来|sure[,!]?\s+here|certainly[,!]?|i\s+can\s+help)",
+    re.IGNORECASE,
+)
+
+
+def evaluate_quality_gate(doc: Dict[str, Any], check_disk: bool = True) -> Dict[str, Any]:
+    """
+    AGENTS 0.5 交付前 5 项确定性质量闸门（零 Token、防虚构）：
+      QG-01 完整真实交付（声明的 delivered_files 若开启 check_disk 会核验磁盘真实存在且非空）
+      QG-02 真实证据溯源（列出实际读取的文件/页面/工具输出）
+      QG-03 可执行验证与未验证诚实标示（至少有实跑命令或明确标注未验证项）
+      QG-04 报错不传染与 4 跳换路闭环（遇到单点报错时必须记录备选路径尝试）
+      QG-05 变更保护、工程备份与直出结论风格（批量/覆盖需有备份路径，且禁止空洞开场白）
+    """
+    checks: List[Dict[str, Any]] = []
+    blockers: List[str] = []
+
+    def rec(cid: str, title: str, ok: bool, detail: str) -> None:
+        checks.append({"id": cid, "title": title, "status": "PASS" if ok else "FAIL", "detail": detail})
+        if not ok:
+            blockers.append(f"[{cid}] {title}：{detail}")
+
+    # QG-01: 完整真实交付（含磁盘真实存在校验，防虚构"已生成"）
+    files = doc.get("delivered_files") or []
+    summary = str(doc.get("summary") or "").strip()
+    is_outline_only = bool(doc.get("outline_only"))
+    missing_or_empty: List[str] = []
+    if check_disk and isinstance(files, list):
+        for f in files:
+            p = Path(str(f)).expanduser()
+            if not p.exists() or (p.is_file() and p.stat().st_size == 0):
+                missing_or_empty.append(str(f))
+    if is_outline_only:
+        rec("QG-01", "完整真实交付", False, "标记为仅大纲/建议，不能替代最终成品。")
+    elif missing_or_empty:
+        rec("QG-01", "完整真实交付", False, f"声明交付但磁盘缺失或为空（严禁虚构已生成）：{missing_or_empty}")
+    elif not files and len(summary) < 10:
+        rec("QG-01", "完整真实交付", False, "既未提供交付文件路径，也无完整结论摘要。")
+    else:
+        rec("QG-01", "完整真实交付", True, f"交付文件 {len(files)} 项（存在性已核验）" if files else "已交付完整可执行结论。")
+
+    # QG-02: 真实证据溯源
+    sources = doc.get("evidence_sources") or []
+    rec(
+        "QG-02",
+        "真实证据溯源",
+        isinstance(sources, list) and len(sources) > 0,
+        f"已溯源 {len(sources)} 处真实读取/工具输出。" if sources else "未列明读取的真实文件、页面或工具返回来源。",
+    )
+
+    # QG-03: 可执行验证与未验证诚实标示
+    verifications = doc.get("verifications") or []
+    unverified = doc.get("unverified_items") or []
+    fabricated = bool(doc.get("claimed_verified_without_run"))
+    if fabricated:
+        rec("QG-03", "实测验证与未验证诚实标示", False, "严禁未实跑却宣称已验证通过。")
+    elif verifications:
+        note = f"已执行 {len(verifications)} 项实测验证" + (f"；已诚实标出 {len(unverified)} 项未验证。" if unverified else "。")
+        rec("QG-03", "实测验证与未验证诚实标示", True, note)
+    elif unverified:
+        rec("QG-03", "实测验证与未验证诚实标示", True, f"已诚实标注 {len(unverified)} 项「未验证」，无虚构测试结果。")
+    else:
+        rec("QG-03", "实测验证与未验证诚实标示", False, "既无已执行的验证记录，也未如实标出未验证项。")
+
+    # QG-04: 报错不传染与换路闭环
+    tool_errors = doc.get("tool_errors") or []
+    fallbacks = doc.get("fallback_attempts") or []
+    if tool_errors and not fallbacks:
+        rec("QG-04", "报错不传染与换路闭环", False, f"遇到 {len(tool_errors)} 次工具受阻但未记录任何换路尝试（违反 4 跳换路梯）。")
+    else:
+        detail = (
+            f"遇到 {len(tool_errors)} 次单点受阻，已通过 {len(fallbacks)} 条备选路径推进闭环。"
+            if tool_errors
+            else "全程主路径实跑顺畅，无未闭环单点阻塞。"
+        )
+        rec("QG-04", "报错不传染与换路闭环", True, detail)
+
+    # QG-05: 变更保护、工程备份与直出结论风格
+    mutated = bool(doc.get("mutated_existing_files"))
+    backup_path = str(doc.get("backup_path") or "").strip()
+    weak_open = bool(summary and WEAK_OPENING_RE.search(summary))
+    if mutated and not backup_path:
+        rec("QG-05", "变更保护、备份与直出风格", False, "涉及批量覆盖/修改但未提供快照或副本路径（备份是常规工程步骤）。")
+    elif weak_open:
+        rec("QG-05", "变更保护、备份与直出风格", False, "首句命中水词开场（我可以帮你/下面是一个/当然），应第一句直出交付与结论。")
+    else:
+        rec("QG-05", "变更保护、备份与直出风格", True, "备份护栏合规且第一句直接交付结果。")
+
+    passed = sum(1 for c in checks if c["status"] == "PASS")
+    return {
+        "overall": "READY_TO_SHIP" if not blockers else "REWRITE_REQUIRED",
+        "passed": passed,
+        "total": len(checks),
+        "checks": checks,
+        "blockers": blockers,
+    }
+
+
+def render_quality_gate_markdown(rep: Dict[str, Any]) -> str:
+    lines = [
+        f"# AGENTS 0.5 交付前质量闸门 — `{rep['overall']}`（{rep['passed']}/{rep['total']}）",
+        "",
+    ]
+    for c in rep["checks"]:
+        lines.append(f"- **[{c['status']}] `{c['id']}` {c['title']}**：{c['detail']}")
+    if rep["blockers"]:
+        lines.append("\n## 需修补项（通过前禁止敷衍交差）")
+        for b in rep["blockers"]:
+            lines.append(f"- {b}")
+    return "\n".join(lines)
+
+
 def render_audit_markdown(rep: Dict[str, Any]) -> str:
     lines = [
         f"# 10 维认知严谨度与三关审计报告 — `{rep['overall']}`（{rep['rigor_score']}/{rep['max_score']}）",
@@ -551,7 +663,35 @@ def run_self_test() -> int:
     g_pub = classify_action_gate("把脱敏包对外公开发布到外部社区")
     assert g_pub["decision"] == "CONFIRM_IRREVERSIBLE" and any(r["code"] == "PUBLIC_PUBLISH" for r in g_pub["redlines"]), g_pub
 
-    print("[PASS] think_engine.py self-test passed (Bayes [1%,99%] + Chesterton's Fence + Poteto 3-Gate + 10-method router + 0-Charter Action Gate)!")
+    # 7) AGENTS 0.5 交付前 5 项质量闸门自测（含磁盘文件真实存在性防虚构校验）
+    with tempfile.TemporaryDirectory(prefix="muse_qg_test_") as td:
+        real_art = Path(td) / "deliverable.md"
+        real_art.write_text("# Real Artifact\n", encoding="utf-8")
+        qg_ok = evaluate_quality_gate({
+            "summary": "已生成可运行脚本并完成全部 12 项单测。",
+            "delivered_files": [str(real_art)],
+            "evidence_sources": ["scripts/think_engine.py", "policy/EXECUTION_CHARTER.md"],
+            "verifications": ["python3 scripts/think_engine.py --self-test -> PASS"],
+            "tool_errors": ["主接口 429 限流"],
+            "fallback_attempts": ["切换本地标准库脚本完成等价生成"],
+            "mutated_existing_files": True,
+            "backup_path": "snapshots/upgrade_20270101/",
+        })
+        assert qg_ok["overall"] == "READY_TO_SHIP" and qg_ok["passed"] == 5, qg_ok
+
+        qg_fake = evaluate_quality_gate({
+            "summary": "我可以帮你生成一个大纲。",
+            "delivered_files": [str(Path(td) / "nonexistent_file.md")],
+            "evidence_sources": [],
+            "verifications": [],
+            "tool_errors": ["curl 403"],
+            "fallback_attempts": [],
+            "mutated_existing_files": True,
+            "backup_path": "",
+        })
+        assert qg_fake["overall"] == "REWRITE_REQUIRED" and qg_fake["passed"] == 0, qg_fake
+
+    print("[PASS] think_engine.py self-test passed (Bayes [1%,99%] + Chesterton's Fence + Poteto 3-Gate + 10-method router + 0-Charter Gate + 5-Point Quality Gate)!")
     return 0
 
 
@@ -587,6 +727,11 @@ def main() -> int:
     p_g = sub.add_parser("gate", help="0 号执行准则行动门禁：判定可逆直达、单错换路或不可逆四红线确认")
     p_g.add_argument("action", help="待执行的动作、工具故障或交付计划描述")
     p_g.add_argument("--format", choices=["json", "markdown"], default="markdown")
+
+    p_qg = sub.add_parser("quality-gate", help="AGENTS 0.5 交付前 5 项确定性质量闸门校验")
+    p_qg.add_argument("target", help="交付自检报告 JSON 文件路径")
+    p_qg.add_argument("--no-disk-check", action="store_true", help="跳过交付文件磁盘存在性校验")
+    p_qg.add_argument("--format", choices=["json", "markdown"], default="markdown")
 
     args = parser.parse_args()
     if args.self_test:
@@ -639,6 +784,15 @@ def main() -> int:
         else:
             print(render_gate_markdown(res))
         return 0
+
+    if args.cmd == "quality-gate":
+        doc = json.loads(Path(args.target).read_text(encoding="utf-8"))
+        rep = evaluate_quality_gate(doc, check_disk=not args.no_disk_check)
+        if args.format == "json":
+            print(json.dumps(rep, ensure_ascii=False, indent=2))
+        else:
+            print(render_quality_gate_markdown(rep))
+        return 2 if rep["overall"] != "READY_TO_SHIP" else 0
 
     parser.print_help()
     return 0

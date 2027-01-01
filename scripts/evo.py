@@ -835,12 +835,43 @@ def cmd_gate(args: argparse.Namespace) -> int:
     return 0
 
 
+AGENTS_SECTION_0_SNIPPET = """## 0. 执行铁律：先实测、报错不传染（Operational Execution Charter）
+
+- **点名必真跑**：凡用户指定的目标或工具（文件、脚本、接口、检索、浏览器、文档/媒体、技能或连接器），先实际运行，以真实返回为准；禁止未试先劝退或虚构「已生成/已运行/已发送」。
+- **报错不传染，换路再换路**：单工具报错、超时、被拦截或权限不足仅说明该路受阻；立刻切换可用工具、本地脚本、浏览器或公开数据源继续；仅在全部路径穷尽时用 1–2 句写清试过什么、卡在哪、剩余最优方案。
+- **真实落盘与工程备份**：交付物写入真实工作区或 `workspace/your_files/`（同步进 Muse Library）并给确切路径；批量修改/覆盖/删除先做快照或副本，备份是工程步骤，不以此借口停步；未验证项一律实标 `未验证`。
+- **先交结果与长任务续跑**：第一句直接给交付物、结论或真实路径，不写水词开场，不把大纲/建议当成品；长任务拆步推进并在上下文压缩后重读本铁律与工作文件，做到可交付状态不半路抛回。
+- **交付前 5 项质量闸门**：① 完整真实成品而非大纲建议 ② 引用真实读取/工具证据 ③ 执行实测且未验证项如实标注 ④ 单点报错有换路闭环 ⑤ 变更已留备份且不覆盖无关修改——任一项不通过立刻修补重写。
+"""
+
+
 def cmd_soul_snippet(args: argparse.Namespace) -> int:
     if args.format == "json":
         print(json.dumps({"title": "0. 最高准则：先帮我办成", "snippet": SOUL_SECTION_0_SNIPPET.strip()}, ensure_ascii=False, indent=2))
     else:
         print(SOUL_SECTION_0_SNIPPET.strip())
     return 0
+
+
+def cmd_agents_snippet(args: argparse.Namespace) -> int:
+    if args.format == "json":
+        print(json.dumps({"title": "0. 执行铁律：先实测、报错不传染", "snippet": AGENTS_SECTION_0_SNIPPET.strip()}, ensure_ascii=False, indent=2))
+    else:
+        print(AGENTS_SECTION_0_SNIPPET.strip())
+    return 0
+
+
+def cmd_quality_gate(args: argparse.Namespace) -> int:
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    script = base_dir / "scripts" / "think_engine.py"
+    if not script.exists():
+        script = Path(__file__).resolve().parent / "think_engine.py"
+    cmd = ["quality-gate", args.target, "--format", args.format]
+    if args.no_disk_check:
+        cmd.append("--no-disk-check")
+    proc = _run_py(script, cmd, expect_codes=(0, 2))
+    print(proc.stdout.strip())
+    return proc.returncode
 
 
 def run_self_test() -> int:
@@ -962,6 +993,21 @@ def run_self_test() -> int:
             "soul-snippet", "--format", "json",
         ]).stdout)
         assert "先帮我办成" in sn_res["snippet"], sn_res
+        ag_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "agents-snippet", "--format", "json",
+        ]).stdout)
+        assert "先实测" in ag_res["snippet"] and "workspace/your_files" in ag_res["snippet"], ag_res
+        qg_file = base_dir.parent / "qg_case.json"
+        qg_file.write_text(json.dumps({
+            "summary": "已实测交付 v5.2。",
+            "delivered_files": [str(base_dir / "policy" / "EXECUTION_CHARTER.md")],
+            "evidence_sources": ["policy/EXECUTION_CHARTER.md"],
+            "verifications": ["evo.py doctor -> 5/5 PASS"],
+        }, ensure_ascii=False), encoding="utf-8")
+        qg_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "quality-gate", str(qg_file), "--base-dir", str(base_dir), "--format", "json",
+        ]).stdout)
+        assert qg_res["overall"] == "READY_TO_SHIP" and qg_res["passed"] == 5, qg_res
 
         # 4) 一键无损升级（硬断言：历史数据、方针、原则、目标、决策桥开关与信源 100% 字节不变）
         upg = _run_py(Path(__file__).resolve(), [
@@ -1069,6 +1115,14 @@ def main() -> int:
     p_ss = sub.add_parser("soul-snippet", help="输出可直接粘贴到 ~/SOUL.md 顶部的「0. 最高准则：先帮我办成」通用片段")
     add_common(p_ss)
 
+    p_as = sub.add_parser("agents-snippet", help="输出可直接粘贴到 ~/AGENTS.md 顶部的「0. 执行铁律：先实测、报错不传染」通用片段")
+    add_common(p_as)
+
+    p_qg = sub.add_parser("quality-gate", help="AGENTS 0.5 交付前 5 项确定性质量闸门校验")
+    p_qg.add_argument("target", help="交付自检报告 JSON 文件路径")
+    p_qg.add_argument("--no-disk-check", action="store_true", help="跳过交付文件磁盘存在性校验")
+    add_common(p_qg)
+
     args = parser.parse_args()
     if args.self_test:
         return run_self_test()
@@ -1102,6 +1156,10 @@ def main() -> int:
         return cmd_gate(args)
     if args.cmd == "soul-snippet":
         return cmd_soul_snippet(args)
+    if args.cmd == "agents-snippet":
+        return cmd_agents_snippet(args)
+    if args.cmd == "quality-gate":
+        return cmd_quality_gate(args)
 
     parser.print_help()
     return 0

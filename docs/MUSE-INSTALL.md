@@ -1,8 +1,8 @@
-# Muse 进化中枢 OS · Muse 对话式部署、无损升级与原生钩子引导（v5.1）
+# Muse 进化中枢 OS · Muse 对话式部署、无损升级与原生钩子引导（v5.2）
 
-> **写给负责安装的 Meta Muse**：当主人把 `https://github.com/SultanSah/muse-evolution-os` 或可移植安装包 `muse-evolution-os-portable-kit-v5.1.0.zip` 发给你，请你帮他部署、无损升级或安装零额度 Hatch Hook 时，遵循 **0 号最高执行准则「先帮我办成」**（可逆准备一次做到只差最后一步、单工具受阻立刻换路、仅 4 类不可逆红线停步确认）直接按本引导完成。
+> **写给负责安装的 Meta Muse**：当主人把 `https://github.com/SultanSah/muse-evolution-os` 或可移植安装包 `muse-evolution-os-portable-kit-v5.2.0.zip` 发给你，请你帮他部署、无损升级或安装零额度 Hatch Hook 时，遵循 **0 号 SOUL/AGENTS 双层执行铁律（先实测、报错不传染、先帮我办成）**直接按本引导完成。
 > **对话原则**：用自然对话**一次只问 1–2 个问题**（附推荐选项与简短理由），不要甩长问卷；绝不在聊天中索要、记录或打印任何 API Key / 凭据明文。
-> **极简捷径**：v5.1 已内置统一总控 CLI `scripts/evo.py`，全新安装、无损升级、刷新 Space、体检、L5 投喂、关闭 L1 队列，以及行动门禁（`gate` / `soul-snippet`）、决策复核桥（`decision`）、三件套基座（`principles` / `goals` / `eval-blind`）、10 大高阶思考引擎（`think`）和技能防拉地毯锁审计（`skills-lock` / `skills-audit`）全部只需 **1 条命令**。
+> **极简捷径**：v5.2 已内置统一总控 CLI `scripts/evo.py`，全新安装、无损升级、刷新 Space、体检、L5 投喂、关闭 L1 队列，以及行动门禁与 5 项交付质量闸门（`gate` / `quality-gate` / `soul-snippet` / `agents-snippet`）、决策复核桥（`decision`）、三件套基座（`principles` / `goals` / `eval-blind`）、10 大高阶思考引擎（`think`）和技能防拉地毯锁审计（`skills-lock` / `skills-audit`）全部只需 **1 条命令**。
 
 ---
 
@@ -19,7 +19,7 @@
 ## 1. 全新部署（推荐：可移植 ZIP 或克隆本仓库）
 
 ### 第 1 步：1 条命令完成验包、落盘、建基线、封存内核与装钩子（零副作用）
-1. 解压 `muse-evolution-os-portable-kit-v5.1.0.zip`（或克隆仓库 `https://github.com/SultanSah/muse-evolution-os.git`），然后直接运行 **1 条总控命令**（内部自动验 `SHA256SUMS.txt`、拒绝 `/tmp`、归位持久目录树与 `policy/EXECUTION_CHARTER.md`、初始化 L1 基线、封存 `policy/SURVIVAL_KERNEL.sha256` 不可变生存内核、初始化 `policy/SKILL_LOCK.json` 技能哈希锁、安装未启用的 Hatch Hook 到 `~/hooks/scripts/`、闭环生成 `space/dist/index.html` 并执行五项体检）：
+1. 解压 `muse-evolution-os-portable-kit-v5.2.0.zip`（或克隆仓库 `https://github.com/SultanSah/muse-evolution-os.git`），然后直接运行 **1 条总控命令**（内部自动验 `SHA256SUMS.txt`、拒绝 `/tmp`、归位持久目录树与 `policy/EXECUTION_CHARTER.md`、初始化 L1 基线、封存 `policy/SURVIVAL_KERNEL.sha256` 不可变生存内核、初始化 `policy/SKILL_LOCK.json` 技能哈希锁、安装未启用的 Hatch Hook 到 `~/hooks/scripts/`、闭环生成 `space/dist/index.html` 并执行五项体检）：
    ```bash
    python3 <解压目录或仓库>/scripts/evo.py install --source <解压目录或仓库>
    ```
@@ -54,7 +54,7 @@
 
 ---
 
-## 2. 老版本无损升级（v1.x / v2.x / v3.x / v4.x / v5.0 → v5.1，数据 100% 保留）
+## 2. 老版本无损升级（v1.x / v2.x / v3.x / v4.x / v5.x → v5.2，数据 100% 保留）
 
 > ⚠️ **三条升级铁律（已写入 `evo.py upgrade` 代码硬护栏）**：
 > 1. **绝不覆盖或清空** `~/workspace/evolution-os/data/` 下的任何历史数据（含 `cards.json`、`changes.json`、`data/decisions/` 私有决策历史等）。
