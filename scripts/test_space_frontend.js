@@ -48,9 +48,10 @@ for (const asset of ["avatar.jpg", "banner.jpg", "hero.jpg", "hero-loop.mp4"]) {
   assert(fs.existsSync(p) && fs.statSync(p).size > 0, `Missing or empty brand asset: docs/assets/${asset}`);
 }
 
-// 2. Extract inline <script> and verify JS syntax via `node --check` + minimal header guard
+// 2. Extract inline <script> and verify JS syntax via `node --check` + minimal single-row header guards
 const html = spaceBuf.toString("utf8");
 assert(!html.includes('class="cmd-sub"'), "Header must remain minimal without .cmd-sub feature blurb!");
+assert(html.includes("display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:9px"), "Header badges must stay in a single horizontal row!");
 const match = html.match(/<script>([\s\S]*?)<\/script>/);
 assert(match, "Missing inline <script> block in space/index.html");
 const js = match[1];

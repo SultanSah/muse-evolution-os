@@ -122,25 +122,28 @@ button{min-height:36px;cursor:pointer}
   opacity:.7;
 }
 .cmd .wrap{position:relative;z-index:1;padding-top:15px;padding-bottom:20px}
-.cmd-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
-@media(min-width:761px){.cmd-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}}
-.brand-row{display:flex;align-items:center;gap:13px}
+.cmd-top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.brand-row{display:flex;align-items:center;gap:12px;min-width:0}
 .brand-avatar{
-  width:50px;height:50px;border-radius:14px;object-fit:cover;flex:none;display:none;
+  width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;display:none;
   border:1.5px solid rgba(212,165,74,.62);
   box-shadow:0 6px 18px rgba(0,0,0,.32),0 0 18px rgba(212,165,74,.2);
   background:linear-gradient(145deg,#0c2434,#163d54);
 }
 .brand-fallback{
-  width:50px;height:50px;border-radius:14px;flex:none;display:grid;place-items:center;
+  width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;
   border:1.5px solid rgba(212,165,74,.62);background:linear-gradient(145deg,#0c2434,#163d54);
   box-shadow:0 6px 18px rgba(0,0,0,.24),0 0 14px rgba(212,165,74,.16);
 }
-.cmd h1{margin:0;font-family:var(--mono);font-size:clamp(23px,4vw,31px);letter-spacing:.04em;line-height:1.18;font-weight:700}
-.cmd h1 .en{font-family:var(--mono);font-size:.38em;font-weight:700;letter-spacing:.26em;color:var(--gold-2);vertical-align:middle;margin-left:10px}
-.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.cmd h1{margin:0;display:flex;flex-wrap:nowrap;align-items:baseline;gap:10px;white-space:nowrap;font-family:var(--mono);font-size:clamp(20px,3vw,29px);letter-spacing:.04em;line-height:1.15;font-weight:700}
+.cmd h1 .en{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.22em;color:var(--gold-2);white-space:nowrap}
+.badges{
+  display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:9px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.badges::-webkit-scrollbar{display:none}
 .badge{
-  display:inline-flex;align-items:center;gap:6px;padding:3.5px 11px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;padding:3.5px 11px;border-radius:999px;flex:none;white-space:nowrap;
   font-family:var(--mono);font-size:11.5px;backdrop-filter:blur(8px);
   background:var(--cmd-badge-bg);border:1px solid var(--cmd-badge-bd);color:var(--cmd-ink);
   transition:border-color .2s,background .2s;
@@ -621,16 +624,9 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
       <div class="brand-row">
         <img class="brand-avatar" id="brandAvatar" alt="Muse Evolution OS">
         <div class="brand-fallback" id="brandFallback" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><circle cx="20" cy="20" r="15" stroke="#e6c47c" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="7.5" fill="#f4f6f4"/><circle cx="20" cy="20" r="3" fill="#0c2434"/></svg>
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none"><circle cx="20" cy="20" r="15" stroke="#e6c47c" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="7.5" fill="#f4f6f4"/><circle cx="20" cy="20" r="3" fill="#0c2434"/></svg>
         </div>
-        <div>
-          <h1>Muse 进化中枢<span class="en">EVOLUTION OS v5.4</span></h1>
-          <div class="badges" id="headerBadges">
-            <span class="badge">方针 <b id="badgePolicy">v5.4</b> · <span id="badgeEnvLabel">通用演示</span></span>
-            <span class="badge"><span class="dot" id="badgeL1Dot"></span><span id="badgeL1Text">L1 基线正常 · 待研判 0 · NOOP</span></span>
-            <span class="badge"><span class="dot"></span><span id="badgeModeText">Mode 1 静态批处理 · 无假直连</span></span>
-          </div>
-        </div>
+        <h1>Muse 进化中枢<span class="en">EVOLUTION OS v5.4</span></h1>
       </div>
       <div class="cmd-actions">
         <button class="btn btn-accent" data-goto="sources" data-focus="feed">+ 随手投喂</button>
@@ -639,6 +635,11 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
         <button class="btn btn-ghost" id="btnTheme" aria-label="切换明暗主题">翡翠浅色</button>
         <button class="btn btn-ghost" id="btnMotion" aria-pressed="true">动态：开</button>
       </div>
+    </div>
+    <div class="badges" id="headerBadges" aria-label="系统核心状态">
+      <span class="badge">方针 <b id="badgePolicy">v5.4</b> · <span id="badgeEnvLabel">通用演示</span></span>
+      <span class="badge"><span class="dot" id="badgeL1Dot"></span><span id="badgeL1Text">L1 基线正常 · 待研判 0 · NOOP</span></span>
+      <span class="badge"><span class="dot"></span><span id="badgeModeText">Mode 1 静态批处理 · 无假直连</span></span>
     </div>
 
     <div class="taskband" aria-label="自动化任务状态（诚实区分待命与执行中）">
