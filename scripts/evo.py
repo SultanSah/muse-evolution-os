@@ -43,6 +43,8 @@ PROTECTED_REL_EXACT = {
     "policy/DESIGN_PRINCIPLES.md",
     "policy/PROJECT_GOALS.md",
     "policy/decision_bridge.json",
+    "policy/SKILL_LOCK.json",
+    "policy/SURVIVAL_KERNEL.sha256",
     "policy/RUNTIME_MANIFEST.json",
     "policy/BASELINE_INVENTORY.json",
     "policy/meta_settings.json",
@@ -55,6 +57,8 @@ ENGINE_UPGRADE_FILES = [
     "scripts/static_security_scan.py",
     "scripts/build_space_data.py",
     "scripts/doctor.py",
+    "scripts/think_engine.py",
+    "scripts/skill_lock.py",
     "scripts/checks/guardrails.py",
     "ops/muse-hook/evolution-l1-hook.sh",
     "ops/muse-hook/evolution-l1-hook.definition.json",
@@ -86,6 +90,7 @@ POLICY_REF_FILES = [
     "policy/DESIGN_PRINCIPLES_TEMPLATE.md",
     "policy/PROJECT_GOALS_TEMPLATE.md",
     "policy/EMPIRICAL_RESEARCH_PLAYBOOK.md",
+    "policy/SURVIVAL_KERNEL.md",
     "policy/FREE_MODEL_PRIVACY_GUARDRAIL.md",
     "policy/MCP_SKILLS_GA_PLAN.md",
 ]
@@ -249,6 +254,16 @@ def cmd_install(args: argparse.Namespace) -> int:
         init_proc = _run_py(base_dir / "scripts" / "watch_runtime_diff.py", w_args)
         l1_status = json.loads(init_proc.stdout).get("status", "INITIALIZED")
 
+    # 封印不可篡改生存内核（仅首次未封印时写封签）并初始化技能哈希锁
+    kernel_md = base_dir / "policy" / "SURVIVAL_KERNEL.md"
+    kernel_seal = base_dir / "policy" / "SURVIVAL_KERNEL.sha256"
+    if kernel_md.exists() and not kernel_seal.exists():
+        kernel_seal.write_text(_sha256(kernel_md) + "  policy/SURVIVAL_KERNEL.md\n", encoding="utf-8")
+
+    skill_lock_json = base_dir / "policy" / "SKILL_LOCK.json"
+    if not skill_lock_json.exists() and (base_dir / "scripts" / "skill_lock.py").exists():
+        _run_py(base_dir / "scripts" / "skill_lock.py", ["lock", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir)])
+
     # 安装原生 Hatch Hook 到 ~/hooks/scripts/（仅复制脚本，不自动启用定义）
     installed_hooks = _install_hooks_to_home(base_dir, hooks_dir)
 
@@ -322,6 +337,9 @@ def cmd_upgrade(args: argparse.Namespace) -> int:
     updated: List[str] = []
     for rel in ENGINE_UPGRADE_FILES + POLICY_REF_FILES:
         if rel in PROTECTED_REL_EXACT or any(rel.startswith(pref) for pref in PROTECTED_REL_PREFIXES):
+            continue
+        # 若生存内核已封印，不擅自覆盖 SURVIVAL_KERNEL.md，避免无损升级触发防篡改误报
+        if rel == "policy/SURVIVAL_KERNEL.md" and (base_dir / "policy" / "SURVIVAL_KERNEL.sha256").exists():
             continue
         src = source_root / rel
         if src.exists():
@@ -761,6 +779,41 @@ def cmd_eval_blind(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_think(args: argparse.Namespace) -> int:
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    script = base_dir / "scripts" / "think_engine.py"
+    if not script.exists():
+        script = Path(__file__).resolve().parent / "think_engine.py"
+    fwd = list(args.think_args)
+    if fwd and fwd[0] == "--":
+        fwd = fwd[1:]
+    proc = _run_py(script, fwd, expect_codes=(0, 2))
+    print(proc.stdout.strip())
+    return proc.returncode
+
+
+def cmd_skills_lock(args: argparse.Namespace) -> int:
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    skills_dir = Path(os.path.expanduser(args.skills_dir))
+    script = base_dir / "scripts" / "skill_lock.py"
+    if not script.exists():
+        script = Path(__file__).resolve().parent / "skill_lock.py"
+    proc = _run_py(script, ["lock", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir)])
+    print(proc.stdout.strip())
+    return 0
+
+
+def cmd_skills_audit(args: argparse.Namespace) -> int:
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    skills_dir = Path(os.path.expanduser(args.skills_dir))
+    script = base_dir / "scripts" / "skill_lock.py"
+    if not script.exists():
+        script = Path(__file__).resolve().parent / "skill_lock.py"
+    proc = _run_py(script, ["audit", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir), "--format", args.format], expect_codes=(0, 2))
+    print(proc.stdout.strip())
+    return proc.returncode
+
+
 def run_self_test() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     with tempfile.TemporaryDirectory(prefix="muse_evo_cli_selftest_") as td:
@@ -859,6 +912,17 @@ def run_self_test() -> int:
         ], expect_codes=(2,)).stdout)
         assert ev_bad["verdict"] == "NEEDS_REVISION" and ev_bad["correct"] == 4, ev_bad
 
+        # 验证 v5.0 生存内核封签、防 Rug-Pull 技能审计与 10 维思维引擎透传
+        assert (base_dir / "policy" / "SURVIVAL_KERNEL.sha256").exists(), "Missing survival kernel seal!"
+        sa_ok = json.loads(_run_py(Path(__file__).resolve(), [
+            "skills-audit", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir), "--format", "json",
+        ]).stdout)
+        assert sa_ok["verdict"] == "PASS" and sa_ok["skills_count"] == 1, sa_ok
+        th_b = json.loads(_run_py(Path(__file__).resolve(), [
+            "think", "--base-dir", str(base_dir), "--", "bayes", "--prior", "0.5", "--likelihood", "0.8", "--false-positive", "0.2",
+        ]).stdout)
+        assert abs(th_b["posterior"] - 0.8) < 1e-4, th_b
+
         # 4) 一键无损升级（硬断言：历史数据、方针、原则、目标、决策桥开关与信源 100% 字节不变）
         upg = _run_py(Path(__file__).resolve(), [
             "upgrade",
@@ -948,6 +1012,16 @@ def main() -> int:
     p_ev.add_argument("--key", default="", help="判卷模式：对应私有答案钥匙 key.json 路径")
     add_common(p_ev)
 
+    p_th = sub.add_parser("think", help="10 维认知思考与贝叶斯实证引擎（bayes / audit / route / list）")
+    p_th.add_argument("--base-dir", default="~/workspace/evolution-os")
+    p_th.add_argument("think_args", nargs=argparse.REMAINDER, help="透传给 think_engine.py 的子命令与参数")
+
+    p_sl = sub.add_parser("skills-lock", help="锁定当前已审批自定义技能的 SHA-256 防篡改锁（防 Rug-Pull）")
+    add_common(p_sl)
+
+    p_sa = sub.add_parser("skills-audit", help="核验技能哈希防篡改锁、上下文 Token 占用与 30 天衰变候选")
+    add_common(p_sa)
+
     args = parser.parse_args()
     if args.self_test:
         return run_self_test()
@@ -971,6 +1045,12 @@ def main() -> int:
         return cmd_goals(args)
     if args.cmd == "eval-blind":
         return cmd_eval_blind(args)
+    if args.cmd == "think":
+        return cmd_think(args)
+    if args.cmd == "skills-lock":
+        return cmd_skills_lock(args)
+    if args.cmd == "skills-audit":
+        return cmd_skills_audit(args)
 
     parser.print_help()
     return 0

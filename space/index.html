@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23081a28'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e6c47c' stroke-width='2' stroke-dasharray='5 4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23f4f6f4'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23081a28'/%3E%3C/svg%3E">
-<title>Muse 进化中枢 · Evolution OS v4.2</title>
+<title>Muse 进化中枢 · Evolution OS v5.0</title>
 <style>
 /* ============ 主题令牌：曜石金轨（Obsidian Gold · Dark） ============ */
 :root,
@@ -541,6 +541,26 @@ label.fl{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
 .cmdk-item .ci-sub{font-size:11.5px;color:var(--ink3);font-family:var(--mono);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cmdk-foot{display:flex;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--ink3)}
 
+/* ============ v5.0 思维训练战术台 & 实时贝叶斯实验室 ============ */
+.think-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+@media(max-width:900px){.think-chips{grid-template-columns:repeat(2,1fr)}}
+.tchip{
+  text-align:left;border:1px solid var(--border2);background:var(--subtle);border-radius:10px;
+  padding:8px 10px;font-size:12.5px;color:var(--ink2);transition:all .18s var(--ease);
+}
+.tchip b{display:block;font-family:var(--mono);font-size:10.5px;color:var(--gold-2);letter-spacing:.06em;margin-bottom:2px}
+.tchip:hover,.tchip.on{border-color:var(--gold-2);background:var(--brand-soft);color:var(--ink);box-shadow:0 0 0 1px rgba(212,165,74,.28)}
+.think-stage{margin-top:12px;border:1px solid var(--border);border-left:3px solid var(--gold-2);border-radius:0 12px 12px 0;background:var(--subtle);padding:13px 15px}
+.bayes-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:center;margin-top:10px}
+@media(max-width:760px){.bayes-wrap{grid-template-columns:1fr}}
+.bayes-ctrl{display:grid;gap:10px}
+.bayes-row{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:13px}
+.bayes-row input[type="range"]{width:100%;accent-color:var(--gold-2);cursor:pointer}
+.bayes-box{border:1px solid var(--border2);border-radius:12px;background:var(--subtle);padding:13px 15px}
+.bayes-big{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--ok);line-height:1.15}
+.bayes-bar{height:8px;border-radius:999px;background:var(--muted-bg);overflow:hidden;margin:6px 0}
+.bayes-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-2),var(--ok));transition:width .25s var(--ease)}
+
 /* 悬浮指令坞 + Toast */
 .syncbar{
   position:fixed;left:50%;transform:translateX(-50%);z-index:30;
@@ -581,10 +601,10 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
           <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><circle cx="20" cy="20" r="15" stroke="#e6c47c" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="7.5" fill="#f4f6f4"/><circle cx="20" cy="20" r="3" fill="#0c2434"/></svg>
         </div>
         <div>
-          <h1>Muse 进化中枢<span class="en">EVOLUTION OS v4.2</span></h1>
-          <p class="cmd-sub">面向任意 Meta Muse 的自我进化总管层：原生零额度 Hatch Hook 自省、L2–L6 全域信源雷达、跨 Agent 衍生吸收、决策复核反证引擎与确定性护栏汇成可审阅提案卡，经审批门、快照与沙盒实测落盘回滚。</p>
+          <h1>Muse 进化中枢<span class="en">EVOLUTION OS v5.0</span></h1>
+          <p class="cmd-sub">面向任意 Meta Muse 的自我反思型认知进化操作系统：不可篡改生存内核、10 维思维与贝叶斯实证引擎、三大底层 Skill、技能防 Rug-Pull 锁、只读决策复核桥与零额度 Hatch Hook 闭环协同。</p>
           <div class="badges" id="headerBadges">
-            <span class="badge">方针 <b id="badgePolicy">v4.2</b> · <span id="badgeEnvLabel">通用演示</span></span>
+            <span class="badge">方针 <b id="badgePolicy">v5.0</b> · <span id="badgeEnvLabel">通用演示</span></span>
             <span class="badge"><span class="dot" id="badgeL1Dot"></span><span id="badgeL1Text">L1 基线正常 · 待研判 0 · NOOP</span></span>
             <span class="badge"><span class="dot"></span><span id="badgeModeText">Mode 1 静态批处理 · 无假直连</span></span>
           </div>
@@ -643,7 +663,7 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
     <button class="tab" role="tab" aria-selected="false" data-tab="sources">信源与投喂</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="policy">方针与基线</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="ledger">变更台账<span class="c" id="tabLedgerCount">1</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="endogenous">内生实验室</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="endogenous">思维与内生实验室</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="meta">元复盘与分发</button>
   </div>
 </nav>
@@ -787,26 +807,74 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
   </div>
 </section>
 
-<!-- 5. 内生实验室 -->
+<!-- 5. 思维与内生实验室（v5.0 认知操作系统工作台） -->
 <section class="panel" id="panel-endogenous" role="tabpanel">
-  <h2 class="sec">内生进化实验室（L6）</h2>
-  <p class="sec-sub">向内体检：聚合高频纠偏错题、重复手工动作、慢任务与空转例程、模型额度异常。真实发现命中门槛后转为提案卡，走同一套评分与审批门。</p>
-  <div class="grid g2">
+  <h2 class="sec">思维与内生进化实验室（Cognitive Lab · L6）</h2>
+  <p class="sec-sub">将「三大底层指令（定原则 / 定标准 / 做实证）+ 10 种思维方法 + 贝叶斯后验校准 + 技能防篡改锁」做成日常随手可用的零 Token 认知工具台。</p>
+
+  <!-- 三大底层指令就绪看板 -->
+  <div class="grid g3" id="govReadinessGrid">
+    <div class="card">
+      <h3>/design-principles <span class="tag t-ok" id="govPriTag">定原则</span></h3>
+      <p>从真实历史拍板反推 5 条跨模型二选一硬原则，每条绑定真实卡号作证，绝不对空白文档编大词。</p>
+      <button class="btn btn-sm" id="btnGenPrinciples" style="margin-top:6px">反推历史原则（evo.py principles）</button>
+    </div>
+    <div class="card">
+      <h3>/project-goals <span class="tag t-brand" id="govGoalTag">定标准</span></h3>
+      <p>1 个总项目北极星数字 + 子系统定量尺 + 自动测量基线命令，达标前不交差。</p>
+      <button class="btn btn-sm" id="btnGenGoals" style="margin-top:6px">实测今日基线（evo.py goals）</button>
+    </div>
+    <div class="card">
+      <h3>/empirical-research <span class="tag t-amber" id="govEmpTag">做实证 · 5 题盲测</span></h3>
+      <p>新点子先过三关（合原则→拉指标→最小实测 + 严格四选一裁决）；藏起 5 题历史拍板盲测全对才讨论低风险放权。</p>
+      <button class="btn btn-brand btn-sm" id="btnGenBlind" style="margin-top:6px">生成 5 题盲测卷（evo.py eval-blind）</button>
+    </div>
+  </div>
+
+  <!-- 10 维思维训练战术台 -->
+  <div class="card" style="margin-top:14px">
+    <h3>《思考的技术》10 维认知训练战术台 <span class="tag t-ok">切斯特顿栅栏 + 推理阶梯 + 钢人法</span></h3>
+    <p class="note">点选任意思考方法查看底层公理与 3 步实操清单，一键把结构化审视指令送入底部同步坞。</p>
+    <div class="think-chips" id="thinkChips" role="tablist" aria-label="10 种思考方法"></div>
+    <div class="think-stage" id="thinkStage"></div>
+  </div>
+
+  <!-- 实时贝叶斯信念更新实验室 -->
+  <div class="card" style="margin-top:14px">
+    <h3>实时贝叶斯后验实验室 <span class="tag t-amber">强制 [1%, 99%] 认知谦逊边界</span></h3>
+    <p class="note">把判断视为概率而非非黑即白的教条：滑动先验与证据强度，实时计算后验 P(A|B) 与似然比 LR，永不跳变至 0% 或 100%。</p>
+    <div class="bayes-wrap">
+      <div class="bayes-ctrl">
+        <label class="bayes-row"><span>先验概率 P(A)</span><input id="bayesPrior" type="range" min="1" max="99" value="45"><b class="mono" id="bayesPriorVal">45%</b></label>
+        <label class="bayes-row"><span>真似然 P(B|A)</span><input id="bayesLh" type="range" min="5" max="99" value="85"><b class="mono" id="bayesLhVal">85%</b></label>
+        <label class="bayes-row"><span>伪阳率 P(B|~A)</span><input id="bayesFp" type="range" min="1" max="95" value="25"><b class="mono" id="bayesFpVal">25%</b></label>
+      </div>
+      <div class="bayes-box">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span class="note">更新后验 P(A|B)</span>
+          <span class="tag t-ok" id="bayesDir">强化支持</span>
+        </div>
+        <div class="bayes-big" id="bayesPostVal">73.6%</div>
+        <div class="bayes-bar"><i id="bayesBar" style="width:73.6%"></i></div>
+        <div class="mono" style="font-size:11.5px;color:var(--ink2)" id="bayesMeta">似然比 LR = 3.40 · 变化 +28.6%</div>
+        <button class="btn btn-sm" id="btnBayesQueue" style="margin-top:9px">将本次贝叶斯校准写入指令栏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 原有 L6 内生体检与不可篡改安全护栏 -->
+  <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>错题与返工模式 <span class="tag t-amber">体检维度 1</span></h3>
-      <ul class="tight"><li>交付完整性漏项（文档、脚本、Space 呈现面未同步闭环）</li><li>核验仅查表层导致后续轮次反复暴露布局/逻辑漏洞</li><li>散文规则在长上下文任务中发生注意力漂移</li></ul></div>
-    <div class="card"><h3>高频手工重复 <span class="tag t-amber">体检维度 2</span></h3>
-      <ul class="tight"><li>同一类环境初始化、数据刷新或同步操作一周重复 ≥3 次</li><li>跨工具/多 Muse 间反复人工搬运脱敏配置与技能包</li></ul></div>
-    <div class="card"><h3>额度与稳定性瓶颈 <span class="tag t-amber">体检维度 3</span></h3>
-      <ul class="tight"><li>低价值定时巡检反复唤醒主模型造成 Token 浪费</li><li>免费模型通道隐私条款变化或静默降级未及时暴露</li></ul></div>
-    <div class="card"><h3>在岗确定性护栏 <span class="tag t-ok">自动巡检</span></h3>
-      <ul class="tight"><li class="mono">ops/muse-hook/evolution-l1-hook.sh（零 Token Hatch Hook）</li><li class="mono">scripts/checks/guardrails.py（技能+注入+MCP+JSON 护栏）</li><li class="mono">scripts/doctor.py（五项全景健康与重启自检）</li></ul></div>
+      <ul class="tight"><li>交付完整性漏项（文档、脚本、Space 呈现面未同步闭环）</li><li>局部提速但整体返工上升（必须用整单同口径检验）</li><li>改删旧机制未过切斯特顿栅栏导致隐藏回归</li></ul></div>
+    <div class="card"><h3>不可篡改生存内核 & 技能防 Rug-Pull 锁 <span class="tag t-ok" id="govSecTag">v5.0 护栏</span></h3>
+      <ul class="tight"><li class="mono">policy/SURVIVAL_KERNEL.md + .sha256（防自改生存底线）</li><li class="mono">scripts/skill_lock.py（防安装后静默篡改 + 30 天衰变审计）</li><li class="mono">scripts/think_engine.py（10 维严谨度 + 贝叶斯更新）</li></ul></div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3>转提案卡门槛</h3>
-    <p>同一错题一周内反复纠正、同一手工动作一周重复 ≥3 次、或巡检发现空转/额度异常 — 命中任一即生成内生优化提案卡，走同一套审批与快照落地流程。</p>
+    <h3>快捷认知与体检指令</h3>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
       <button class="btn btn-brand btn-sm" id="btnEndo">生成内生体检指令</button>
-      <button class="btn btn-sm" id="btnDoctor">生成五项健康体检（doctor.py）指令</button>
+      <button class="btn btn-sm" id="btnDoctor">五项健康体检（evo.py doctor）</button>
+      <button class="btn btn-sm" id="btnSkillsAudit">技能防篡改与衰变审计（evo.py skills-audit）</button>
     </div>
   </div>
 </section>
@@ -1184,7 +1252,7 @@ var L1_TOTAL = IS_LIVE
   ? ((INJECTED.l1 && typeof INJECTED.l1.total_files === "number") ? INJECTED.l1.total_files : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0))
   : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0);
 var L1_PENDING = (IS_LIVE && INJECTED.l1 && typeof INJECTED.l1.pending_count === "number") ? INJECTED.l1.pending_count : 0;
-var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v4.2";
+var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v5.0";
 var SNAP_LABEL = (IS_LIVE && INJECTED.snapshot_label)
   ? ("实机快照 · " + INJECTED.snapshot_label)
   : ("通用在线演示 · " + addDaysIso(nowRef, 0));
@@ -1588,6 +1656,110 @@ document.getElementById("btnEndo").addEventListener("click", function(){
 document.getElementById("btnDoctor").addEventListener("click", function(){
   enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/evo.py doctor");
 });
+var btnSA = document.getElementById("btnSkillsAudit");
+if (btnSA) btnSA.addEventListener("click", function(){
+  enqueue("运行技能防 Rug-Pull 篡改锁与 30 天衰变审计：python3 ~/workspace/evolution-os/scripts/evo.py skills-audit");
+});
+var btnGP = document.getElementById("btnGenPrinciples");
+if (btnGP) btnGP.addEventListener("click", function(){
+  enqueue("反推长期二选一原则：运行 python3 ~/workspace/evolution-os/scripts/evo.py principles，从历史真实拍板中提炼 5 条带卡号证据的原则写入 policy/DESIGN_PRINCIPLES.md");
+});
+var btnGG = document.getElementById("btnGenGoals");
+if (btnGG) btnGG.addEventListener("click", function(){
+  enqueue("实测项目定量基线：运行 python3 ~/workspace/evolution-os/scripts/evo.py goals，对照更新 policy/PROJECT_GOALS.md");
+});
+var btnGB = document.getElementById("btnGenBlind");
+if (btnGB) btnGB.addEventListener("click", function(){
+  enqueue("运行 5 题历史拍板盲测出卷：python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5（5/5 全对才讨论低风险 L1 放权）");
+});
+
+/* ======== v5.0 10 维思维训练战术台 & 实时贝叶斯计算器 ======== */
+var THINK_METHODS = [
+  {id:1,name:"第一原理思考",tag:"拆到物理/逻辑公理",desc:"摆脱惯例类推，把复杂问题拆到不可再分的底层基本事实，再从零重组最优方案。",steps:["明确现状前提：白话写出默认习惯与隐含约束。","拆到最小公理：追问物理与逻辑上必须成立的事实。","从零重新组合：绕开表面模仿提出根本解法。"]},
+  {id:2,name:"逆向思考（失败预演）",tag:"雅科比：从失败倒推",desc:"假设方案 3 个月后已灾难性失败，倒推全部致败链路并把它们前置成硬防御屏障。",steps:["定义灾难场景：具象化写清最不想发生的失败结果。","梳理致败链路：列出疏忽、测试缺失或假设崩塌点。","前置防御屏障：转为确定性脚本护栏与止损条件。"]},
+  {id:3,name:"二阶思考与切斯特顿栅栏",tag:"改删旧规则硬门禁",desc:"追问「接下来还会发生什么」；在证明旧机制为何存在前，绝不轻易删除或替换。",steps:["推演一/二/三阶效应：评估 1 月至 1 年后的反馈反作用。","设想系统适应：上下游规则与流程会如何反弹？","过切斯特顿栅栏：动手改删前必写清原设立理由。"]},
+  {id:4,name:"奥卡姆与汉隆剃刀",tag:"砍冗余假设/防猜疑",desc:"同等解释力选假设最少的方案；归因恶意前先排查无知、配置遗漏或沟通摩擦。",steps:["列出全部前提：剔除尚未证实的多余复杂度。","优先简洁方案：最小维护面解相同问题。","先查失误非恶意：避免情绪化过度设计。"]},
+  {id:5,name:"贝叶斯更新",tag:"概率校准/禁跳0或100%",desc:"不把判断当死教条，用新证据似然比持续微调先验概率，永远保留 [1%, 99%] 谦逊空间。",steps:["先写先验 P(A)：看新数据前锁定当前信心值。","评估似然比 LR：若假设是错的，见到此证据概率多大？","平滑更新后验：绝不因单条消息跳到 0% 或 100%。"]},
+  {id:6,name:"审视认知偏差（钢人法）",tag:"系统2对抗直觉陷阱",desc:"识破确认偏差、可得性启发、沉没成本、达克效应与框架效应，用钢人法替反方辩护。",steps:["主动找反例：先问「若这想法错了会出现什么证据？」","钢人法反证：站在相反立场用同等力度提出最强反论。","剥离沉没成本：只算未来净收益，已花精力不计票。"]},
+  {id:7,name:"阿吉里斯推理阶梯",tag:"6层倒查防贸然跳步",desc:"在行动前沿 6 层阶梯倒查：从信念与结论退回可观察事实，暴露被跳过的隐含假设。",steps:["停止选择性筛选：找回被忽略的原始事实。","显性化隐含假设：把背景定式逐条摊开检验。","逆向回溯结论：检查从事实到结论哪一级断档。"]},
+  {id:8,name:"思想实验（极限压测）",tag:"推向 0 或 ∞ 找矛盾",desc:"用反事实与极限推演（输入为 0、100 倍暴涨、断网、并发）无成本暴露逻辑边界。",steps:["固定边界条件：明确不变的约束与初始态。","变量推向极限：测试 0、极值与瞬变场景表现。","定位隐藏矛盾：发现荒谬归结立刻加熔断或修前提。"]},
+  {id:9,name:"系统思考（反馈与延迟）",tag:"识破局部优化陷阱",desc:"绘制强化回路 (+)、平衡回路 (-) 与时间延迟 Δt，防止局部省时却引发整体返工。",steps:["描绘要素联结：超越单向因果，标出循环结构。","标出时间延迟 Δt：给策略留足 D+7/14/30 观测窗。","守护整体指标：局部提速若拖慢全局即为反证。"]},
+  {id:10,name:"认知谦逊（地图≠现实）",tag:"持续校准永不言终",desc:"所有原则、模型与指标都只是现实的简化地图；承认 UNKNOWN，靠真实反馈持续打磨。",steps:["明示未知边界：坦诚标出未覆盖场景与 UNKNOWN。","以实测校准地图：用真实 field 反馈与 5 题盲测纠偏。","拒绝宣称完成：保持开放修订与反熵增剪枝。"]}
+];
+var activeThinkIdx = 0;
+function selectThinkMethod(idx){
+  activeThinkIdx = Math.max(0, Math.min(THINK_METHODS.length - 1, Number(idx) || 0));
+  var m = THINK_METHODS[activeThinkIdx];
+  var chipsBox = document.getElementById("thinkChips");
+  if (chipsBox){
+    chipsBox.innerHTML = THINK_METHODS.map(function(it, i){
+      return '<button class="tchip' + (i === activeThinkIdx ? ' on' : '') + '" role="tab" aria-selected="' + (i === activeThinkIdx) + '" data-think-idx="' + i + '">' +
+        '<b>' + pad(it.id) + '</b>' + esc(it.name) + '</button>';
+    }).join("");
+  }
+  var st = document.getElementById("thinkStage");
+  if (st){
+    st.innerHTML = '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">' +
+      '<div><strong style="font-size:15px">' + pad(m.id) + '. ' + esc(m.name) + '</strong> <span class="tag t-amber">' + esc(m.tag) + '</span></div>' +
+      '<button class="btn btn-brand btn-sm" id="btnThinkQueue">将该思维方法加入审视指令</button></div>' +
+      '<p style="margin:8px 0 8px;color:var(--ink2);font-size:13.5px">' + esc(m.desc) + '</p>' +
+      '<ol style="margin:0;padding-left:20px;font-size:13px;color:var(--ink)">' +
+      m.steps.map(function(s){return '<li style="margin:3px 0">' + esc(s) + '</li>';}).join("") + '</ol>';
+    var bq = document.getElementById("btnThinkQueue");
+    if (bq) bq.addEventListener("click", function(){
+      enqueue("思维审视【" + pad(m.id) + "·" + m.name + "】：请按「" + m.steps.join(" → ") + "」审视当前最高优待审提案卡，并用 scripts/think_engine.py 输出严谨度审计结论（ADOPT/ADAPT/REJECT/ASK）");
+    });
+  }
+}
+var tcBox = document.getElementById("thinkChips");
+if (tcBox) tcBox.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("[data-think-idx]") : null;
+  if (b) selectThinkMethod(Number(b.dataset.thinkIdx));
+});
+selectThinkMethod(0);
+
+function computeBayesUI(){
+  var pEl = document.getElementById("bayesPrior"), lEl = document.getElementById("bayesLh"), fEl = document.getElementById("bayesFp");
+  if (!pEl || !lEl || !fEl) return null;
+  var p = Math.max(0.01, Math.min(0.99, Number(pEl.value) / 100));
+  var lh = Math.max(0.01, Math.min(1, Number(lEl.value) / 100));
+  var fp = Math.max(0.01, Math.min(1, Number(fEl.value) / 100));
+  var denom = lh * p + fp * (1 - p);
+  var post = Math.max(0.01, Math.min(0.99, (lh * p) / denom));
+  var lr = lh / fp;
+  var delta = (post - p) * 100;
+  document.getElementById("bayesPriorVal").textContent = Math.round(p * 100) + "%";
+  document.getElementById("bayesLhVal").textContent = Math.round(lh * 100) + "%";
+  document.getElementById("bayesFpVal").textContent = Math.round(fp * 100) + "%";
+  document.getElementById("bayesPostVal").textContent = (post * 100).toFixed(1) + "%";
+  var bar = document.getElementById("bayesBar");
+  if (bar) bar.style.width = (post * 100).toFixed(1) + "%";
+  var dir = delta > 1 ? "强化支持" : (delta < -1 ? "反证削弱" : "基本持平");
+  var dirEl = document.getElementById("bayesDir");
+  if (dirEl){
+    dirEl.textContent = dir;
+    dirEl.className = "tag " + (delta > 1 ? "t-ok" : (delta < -1 ? "t-bad" : "t-grey"));
+  }
+  document.getElementById("bayesMeta").textContent = "似然比 LR = " + lr.toFixed(2) + " · 变化 " + (delta >= 0 ? "+" : "") + delta.toFixed(1) + "%";
+  return {prior:p, likelihood:lh, falsePositive:fp, posterior:post, lr:lr, delta:delta, dir:dir};
+}
+["bayesPrior","bayesLh","bayesFp"].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) el.addEventListener("input", computeBayesUI);
+});
+computeBayesUI();
+var btnBQ = document.getElementById("btnBayesQueue");
+if (btnBQ) btnBQ.addEventListener("click", function(){
+  var r = computeBayesUI();
+  if (!r) return;
+  enqueue("贝叶斯信念更新：先验 " + Math.round(r.prior * 100) + "% → 后验 " + (r.posterior * 100).toFixed(1) + "%（LR=" + r.lr.toFixed(2) + "，" + r.dir + "），请据此复核当前提案卡假设并记录下一步最小验证");
+});
+if (IS_LIVE && INJECTED && INJECTED.governance){
+  var g = INJECTED.governance;
+  var gp = document.getElementById("govPriTag");if (gp) gp.textContent = g.principles_ready ? "已定稿" : "待反推";
+  var gg = document.getElementById("govGoalTag");if (gg) gg.textContent = g.goals_ready ? "已定标尺" : "待建基线";
+  var gs = document.getElementById("govSecTag");if (gs) gs.textContent = (g.kernel_sealed ? "内核已封印" : "内核待封印") + " · " + (g.skill_lock_ready ? "技能已上锁" : "技能待上锁");
+}
 document.getElementById("btnFleet").addEventListener("click", function(){
   enqueue("分发核查：运行 package_portable_kit.py 生成最新脱敏校验包（默认待批，不自动发送）");
 });
@@ -2044,6 +2216,8 @@ function buildCmdkCatalog(){
     {tag:"快捷动作",title:"五项健康体检（evo.py doctor）",sub:"部署验收 / 云电脑重启 1 秒自检",run:function(){enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/evo.py doctor");}},
     {tag:"快捷动作",title:"5 题历史拍板盲测出卷（evo.py eval-blind）",sub:"检验原则与标尺是否精准到可放权",run:function(){enqueue("运行 5 题历史拍板盲测出卷：python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5");}},
     {tag:"快捷动作",title:"查看决策复核今日待办（evo.py decision agenda）",sub:"核查反证、到期与 D+7/14/30 复核项（自动去重）",run:function(){enqueue("查看决策复核待办：python3 ~/workspace/evolution-os/scripts/evo.py decision agenda");}},
+    {tag:"快捷动作",title:"技能防 Rug-Pull 锁与衰变审计（evo.py skills-audit）",sub:"核验 SKILL_LOCK.json 哈希与 30 天闲置剪枝候选",run:function(){enqueue("运行技能防篡改与衰变审计：python3 ~/workspace/evolution-os/scripts/evo.py skills-audit");}},
+    {tag:"快捷动作",title:"打开 10 维思维训练台与贝叶斯实验室",sub:"切换至 Tab 5 体验 10 种思考方法与实时贝叶斯后验计算",run:function(){gotoTab("endogenous");}},
     {tag:"快捷动作",title:"生成立即巡检指令",sub:"L1 哈希 Diff + guardrails.py + 全域深扫 + 刷新 Space",run:function(){enqueue("立即巡检：L1 哈希 Diff + guardrails.py + 全域深扫一轮（刷新后运行 evo.py sync 同步 Space 页面）");}},
     {tag:"快捷动作",title:"打开 L5 随手投喂输入框",sub:"贴入任意 URL / 仓库 / 论文线索（支持 Ctrl+Enter 秒入队）",run:function(){gotoTab("sources", "feed");}},
     {tag:"快捷动作",title:"切换神经图动效（全动态 ↔ 静态省电）",sub:"暂停或恢复 Canvas 粒子与脉冲流",run:toggleNeuralMotion}
@@ -2074,6 +2248,12 @@ function buildCmdkCatalog(){
         var ss = document.getElementById("skillSearch");if (ss){ss.value = sk;renderSkills(sk);}
         jump("policy", "skillCard");
       }
+    });
+  });
+  THINK_METHODS.forEach(function(m, idx){
+    items.push({
+      tag:"思维方法",title:pad(m.id) + " · " + m.name,sub:m.tag + " — " + m.desc,
+      run:function(){selectThinkMethod(idx);gotoTab("endogenous");}
     });
   });
   return items;
@@ -2133,6 +2313,8 @@ window.openCmdK = openCmdK;
 window.closeCmdK = closeCmdK;
 window.openCopyModal = openCopyModal;
 window.closeCopyModal = closeCopyModal;
+window.selectThinkMethod = selectThinkMethod;
+window.computeBayesUI = computeBayesUI;
 window.decideCard = decideCard;
 window.gotoTab = gotoTab;
 

@@ -70,12 +70,15 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
         ("policy/DESIGN_PRINCIPLES_TEMPLATE.md", "policy/DESIGN_PRINCIPLES_TEMPLATE.md"),
         ("policy/PROJECT_GOALS_TEMPLATE.md", "policy/PROJECT_GOALS_TEMPLATE.md"),
         ("policy/EMPIRICAL_RESEARCH_PLAYBOOK.md", "policy/EMPIRICAL_RESEARCH_PLAYBOOK.md"),
+        ("policy/SURVIVAL_KERNEL.md", "policy/SURVIVAL_KERNEL.md"),
         ("policy/FREE_MODEL_PRIVACY_GUARDRAIL.md", "policy/FREE_MODEL_PRIVACY_GUARDRAIL.md"),
         ("policy/MCP_SKILLS_GA_PLAN.md", "policy/MCP_SKILLS_GA_PLAN.md"),
         ("docs/deployment-guide.md", "policy/deployment-guide.md"),
         ("prompts/master-prompt.md", "policy/master-prompt.md"),
         ("docs/architecture.md", "policy/architecture.md"),
         ("scripts/evo.py", "scripts/evo.py"),
+        ("scripts/think_engine.py", "scripts/think_engine.py"),
+        ("scripts/skill_lock.py", "scripts/skill_lock.py"),
         ("scripts/watch_runtime_diff.py", "scripts/watch_runtime_diff.py"),
         ("scripts/static_security_scan.py", "scripts/static_security_scan.py"),
         ("scripts/build_space_data.py", "scripts/build_space_data.py"),
@@ -124,6 +127,9 @@ def collect_kit_entries(repo_root: Path, version: str) -> Dict[str, bytes]:
 - `docs/MUSE-INSTALL.md` — 对话式部署、老版本无损升级与云电脑重启恢复完整指南。
 - `SHA256SUMS.txt` — 包内全部文件 SHA-256 校验清单（Unix LF 格式，可直接 `sha256sum -c SHA256SUMS.txt`）。
 - `ops/muse-hook/` — 原生适配 Meta Muse `$HATCH_HOOK_RUNTIME` 的零额度 L1 自省与护栏 Hatch Hook 套件。
+- `scripts/think_engine.py` — ★ 10 维认知思考与精确贝叶斯更新引擎（含切斯特顿栅栏阻断、三大底层指令门禁与方法路由器）。
+- `scripts/skill_lock.py` — ★ 技能供应链防 Rug-Pull 哈希锁、上下文体积与 30 天衰变审计。
+- `policy/SURVIVAL_KERNEL.md` — ★ 不可篡改 7 条生存内核（自动 SHA-256 封印，防进化循环自改底线）。
 - `decision_bridge/` — ★ 只读建议型决策复核桥（`strategic-thinking-engine` + 反证熔断 + 临界值计算 + 原子隔离私有存储，默认关闭，`evo.py decision enable` 一键启停）。
 - `policy/` — 进化方针模板、长期原则模板（`/design-principles`）、定量验收尺（`/project-goals`）、实证三关与 5 题盲测（`/empirical-research`）、隐私护栏与治理预案。
 - `scripts/watch_runtime_diff.py` — L1 运行时自省零 Token Diff 探测脚本（含 `self_improvement` 防误报与 `--close-pending` 队列关闭）。
@@ -242,7 +248,7 @@ def main() -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · 可移植安装包构建脚本")
-    parser.add_argument("--version", default="4.2.0", help="安装包版本号（默认 4.2.0）")
+    parser.add_argument("--version", default="5.0.0", help="安装包版本号（默认 5.0.0）")
     parser.add_argument("--out", default="", help="输出 ZIP 路径")
     parser.add_argument("--self-test", action="store_true", help="运行打包与 SHA-256 完整性端到端自测")
     args = parser.parse_args()

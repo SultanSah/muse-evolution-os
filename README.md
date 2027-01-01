@@ -7,22 +7,22 @@
 **简体中文** | [English](./README.en.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v4.2%20Universal-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
+[![Version](https://img.shields.io/badge/version-v5.0%20Cognitive%20OS-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
 [![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> 一套面向 **Meta Muse** 的**开源通用自主进化操作系统（v4.2 决策复核反证引擎 × 三大基础 Skill × 双主题旗舰版）**。  
-> 融合 **1 行总控 CLI `evo.py`（新装 / 无损升级 / 决策复核 / 原则反推 / 定量标尺 / 5 题盲测放权）× 确定性只读决策复核桥（单条反证熔断 + 临界值计算 + 6 字段脱敏投影）× 双主题神经指挥图（曜石金轨 × 翡翠瓷韵 + `⌘K`）× Meta Muse 原生零 Token Hatch Hook × 零隐私可移植安装包（SHA-256 验包）**，纯 Python 标准库，零依赖开箱即用。
+> 一套面向 **Meta Muse** 的**开源通用自我反思型认知进化操作系统（v5.0 Cognitive & Self-Evolving Harness OS）**。  
+> 融合 **不可篡改生存内核（SHA-256 封签防自改）× 10 维思维训练与实时贝叶斯实验室（切斯特顿栅栏硬拦截 + 推理阶梯 + 钢人法）× 三大底层 Skill（定原则 / 定标准 / 做实证 + 5 题盲测放权）× 技能供应链防 Rug-Pull 哈希锁与衰变审计 × 只读决策复核反证桥 × 双主题神经指挥图 + `evo.py` 1 行总控 CLI**，纯 Python 标准库，零依赖开箱即用。
 
 > [!TIP]
 > ### 2 步极速上手（任意 Meta Muse 通用，全程不用手敲命令）
-> 1. **先看效果**：打开线上双主题神经指挥图 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角一键切换 **曜石暗黑 / 翡翠浅色**，按 `Ctrl+K` / `⌘K` 直达全部提案与快捷动作）。
-> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v4.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.2.0/muse-evolution-os-portable-kit-v4.2.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
+> 1. **先看效果**：打开线上双主题神经指挥图 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角切换 **曜石暗黑 / 翡翠浅色**，点 Tab 5 体验 **10 维思维训练台 & 实时贝叶斯后验实验室**，按 `⌘K` 全局检索）。
+> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v5.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.0.0/muse-evolution-os-portable-kit-v5.0.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
 >
 > ```text
-> 请解压我上传的 muse-evolution-os-portable-kit-v4.2.0.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v4.2」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
+> 请解压我上传的 muse-evolution-os-portable-kit-v5.0.0.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v5.0」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
 > ```
 
 ---
@@ -31,9 +31,9 @@
 
 | 适用场景 | 推荐入口 | 核心特点 | 一句话怎么做 |
 | :--- | :--- | :--- | :--- |
-| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v4.2.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v4.2.0/muse-evolution-os-portable-kit-v4.2.0.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化 + 预置 `.sh` 可执行权限 | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
+| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v5.0.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.0.0/muse-evolution-os-portable-kit-v5.0.0.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化（自动封印生存内核 + 锁定技能锁） | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
 | **对话式零命令安装（从源码装）** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | 场景自动探测 + 每轮仅 1–2 个通俗问题 + 默认配好零 Token Hatch Hook | 直接把 `docs/MUSE-INSTALL.md` 链接或全文发给 Muse 即可 |
-| **老用户无损升级（v2 / v3 / v4.x → v4.2）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | `evo.py upgrade` 代码级硬保 `data/`、方针、长期原则、目标与快照零改动 | 复制下方升级指令给 Muse，升级前自动留快照并跑五项体检 |
+| **老用户无损升级（v2 / v3 / v4.x → v5.0）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | `evo.py upgrade` 代码级硬保 `data/`、方针、长期原则、目标、内核封签、技能锁与快照 | 复制下方升级指令给 Muse，升级前自动留快照并跑五项体检 |
 | **开发者本地测试与二开重打包** | 克隆本仓库 | 纯标准库零依赖，8 项本地全链路测试 + 一键打包校验 ZIP | 跑 `scripts/test_e2e_pipeline.py` 与 `node scripts/test_space_frontend.js` |
 
 ---
@@ -71,9 +71,17 @@
 
 ---
 
-## v4.2 核心升级亮点（决策复核反证引擎 × 三大基础 Skill × 极简日用）
+## v5.0 核心跃迁亮点（认知操作系统 × 不可篡改内核 × 供应链防篡改）
 
-- **★ 新增：确定性决策复核与反证引擎（`decision_bridge/`，默认关闭，1 行开启）**
+- **★ v5.0 突破 1：10 维思维训练引擎 & 实时贝叶斯实验室（`scripts/think_engine.py` + Space Tab 5）**
+  - 把《思考的技术》全 10 种思维方法（第一原理 / 逆向失败预演 / 二阶思考与切斯特顿栅栏 / 奥卡姆与汉隆剃刀 / 贝叶斯更新 / 认知偏差与钢人法 / 阿吉里斯推理阶梯 / 极限思想实验 / 系统反馈与延迟 / 认知谦逊）做成**零 Token 可执行代码**与 **Space 交互式战术台**：
+    - `evo.py think bayes` & Space 实时滑动实验室：精确计算贝叶斯后验 `P(A|B)` 与似然比 `LR`，强制 **`[1%, 99%]` 认知谦逊边界**（绝不允许跳到 0% 或 100% 教条判断）；
+    - `evo.py think audit`：对高风险提案跑 100 分严谨度门禁——**改删旧规则未过「切斯特顿的栅栏」硬阻断（`BLOCK`）**，未明确给出 `ADOPT / ADAPT / REJECT / ASK` 四选一裁决硬阻断；
+    - `evo.py think route "<困境>"`：零 Token 匹配最适用的 2–3 种思考方法与三步实操清单。
+- **★ v5.0 突破 2：不可篡改生存内核（`policy/SURVIVAL_KERNEL.md`）+ 技能供应链防 Rug-Pull 锁（`scripts/skill_lock.py`）**
+  - 落实 2026–2027 门控自我进化架构隔离原则：7 条不可降级生存公理在 `evo.py install` 时自动生成 SHA-256 封签，`guardrails.py` 每次巡检核验封签，进化循环若尝试越权改松底线立即触发 `[GR-KERNEL]` 告警；
+  - 新增 `evo.py skills-lock` / `evo.py skills-audit`：防范技能安装后静默篡改（Rug-Pull），同时计量全部技能上下文 Token 占用并标记超过 30 天未触碰的月度抗熵增剪枝候选。
+- **★ 确定性决策复核与反证引擎（`decision_bridge/`，默认关闭，1 行开启）**
   - 融合 `strategic-thinking-engine` 决策复核状态机与原子并发私有台账（`data/decisions/<space_id>/`，跨空间严格隔离，同版本并发写乐观锁防覆盖）：
     - 锁定不可改写的原始决策基线（首选 / 备选 / 关键假设 / 指标 / 停止条件），区分资料（`reference`）、演练（`trial`）与真实反馈（`field`）；
     - **单条真实反证熔断「维持」**并立即亮起 `先查反证`，**2 组独立真实 `field` 支持且 0 反证**方可晋升 `可复验经验`；内置精确有理数单变量临界值核算（`evo.py decision thresholds`）与日/周自动去重待办（`evo.py decision agenda`）；
@@ -129,7 +137,7 @@
 直接把下面这句话发给你的 Meta Muse 即可一键完成无损升级：
 
 ```text
-请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v4.2（用我刚上传的 muse-evolution-os-portable-kit-v4.2.0.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、policy/EVOLUTION_POLICY.md、DESIGN_PRINCIPLES.md、PROJECT_GOALS.md、sources_config.json 和 snapshots/ 零改动），升级后干跑 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 并汇报五项体检结果。
+请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v5.0（用我刚上传的 muse-evolution-os-portable-kit-v5.0.0.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、方针、原则、目标、内核封签、技能锁和 snapshots/ 零改动），升级后跑 `evo.py doctor`、`evo.py skills-audit` 和 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 汇报结果。
 ```
 
 ---
@@ -176,6 +184,7 @@ muse-evolution-os/
 │   ├── DESIGN_PRINCIPLES_TEMPLATE.md    # ★ 长期二选一原则模板（/design-principles，由历史拍板反推）
 │   ├── PROJECT_GOALS_TEMPLATE.md        # ★ 北极星与子系统定量验收尺模板（/project-goals）
 │   ├── EMPIRICAL_RESEARCH_PLAYBOOK.md   # ★ 实证过三关与 5 题盲测放权规范（/empirical-research）
+│   ├── SURVIVAL_KERNEL.md               # ★ 不可篡改 7 条生存内核（SHA-256 封签防进化循环自改）
 │   ├── FREE_MODEL_PRIVACY_GUARDRAIL.md  # 免费模型通道隐私护栏（敏感任务禁走 :free）
 │   └── MCP_SKILLS_GA_PLAN.md            # MCP Skills 动态分发前置治理预案
 ├── sources/
@@ -183,7 +192,9 @@ muse-evolution-os/
 │   └── inbox/.gitkeep                   # L5 随手投喂目录占位
 ├── data/                                # 干净空数据模板（cards/intercepts/archive_pool/changes/watermark）
 ├── scripts/
-│   ├── evo.py                           # ★ 统一极简总控 CLI（install / upgrade / sync / doctor / feed / close-l1）
+│   ├── evo.py                           # ★ 统一极简总控 CLI（install / upgrade / sync / doctor / think / skills-audit / eval-blind）
+│   ├── think_engine.py                  # ★ 10 维认知严谨度审计、切斯特顿栅栏门禁、贝叶斯更新与方法路由器
+│   ├── skill_lock.py                    # ★ 技能供应链防 Rug-Pull 哈希锁、上下文体积与 30 天衰变审计
 │   ├── watch_runtime_diff.py            # L1 零 Token 运行时自省 Diff（含 self_improvement 防误报）
 │   ├── checks/guardrails.py             # 确定性护栏巡检（技能扫描 + MCP waiver + JSON 完整性）
 │   ├── static_security_scan.py          # 采纳前 10 规则静态安全防火墙
@@ -207,13 +218,15 @@ muse-evolution-os/
 
 ## 本地全套自动化验收与常用运行命令
 
-### 一键运行全部 10 项自动化测试（纯标准库，零依赖）
+### 一键运行全部 12 项自动化测试（纯标准库，零依赖）
 ```bash
 python3 scripts/watch_runtime_diff.py --self-test
 python3 scripts/checks/guardrails.py --self-test
 python3 scripts/static_security_scan.py --self-test
 python3 scripts/build_space_data.py --self-test
 python3 scripts/doctor.py --self-test
+python3 scripts/think_engine.py --self-test
+python3 scripts/skill_lock.py --self-test
 python3 scripts/evo.py --self-test
 python3 -B -X utf8 decision_bridge/test_bridge.py -v
 python3 scripts/package_portable_kit.py --self-test
@@ -231,21 +244,22 @@ python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>
 HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh
 HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-guardrails-hook.sh
 
-# 3. 日常高频：一键刷新 Space / 五项体检 / L5 投喂 / 关闭 L1 队列
+# 3. 日常高频：刷新 Space / 五项体检 / L5 投喂 / 技能防篡改与衰变审计
 python3 ~/workspace/evolution-os/scripts/evo.py sync
 python3 ~/workspace/evolution-os/scripts/evo.py doctor
 python3 ~/workspace/evolution-os/scripts/evo.py feed "https://github.com/example/skill"
-python3 ~/workspace/evolution-os/scripts/evo.py close-l1 "说明性更新不建卡"
+python3 ~/workspace/evolution-os/scripts/evo.py skills-audit
 
-# 4. 进阶认知与决策复核：启停复核桥 / 看反证待办 / 反推原则 / 测基线 / 5 题盲测放权
-python3 ~/workspace/evolution-os/scripts/evo.py decision enable
-python3 ~/workspace/evolution-os/scripts/evo.py decision agenda
+# 4. 认知与决策进阶：10 维思维路由 / 贝叶斯更新 / 原则 / 标尺 / 5 题盲测 / 决策复核桥
+python3 ~/workspace/evolution-os/scripts/evo.py think -- route "想删旧规则但担心副作用"
+python3 ~/workspace/evolution-os/scripts/evo.py think -- bayes --prior 0.45 --likelihood 0.85 --false-positive 0.25
 python3 ~/workspace/evolution-os/scripts/evo.py principles
 python3 ~/workspace/evolution-os/scripts/evo.py goals
 python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5
+python3 ~/workspace/evolution-os/scripts/evo.py decision enable
 
-# 5. 生成脱敏可移植安装包（默认 v4.2.0，.sh 预置 0755 可执行位）
-python3 scripts/package_portable_kit.py --version 4.2.0
+# 5. 生成脱敏可移植安装包（默认 v5.0.0，.sh 预置 0755 可执行位）
+python3 scripts/package_portable_kit.py --version 5.0.0
 ```
 
 ---

@@ -22,6 +22,8 @@ assert(spaceBuf.equals(docsBuf), "space/index.html and docs/index.html have drif
 assert(!spaceBuf.includes(Buffer.from("\r\n")), "CRLF line endings found in space/index.html!");
 for (const rel of [
   "scripts/evo.py",
+  "scripts/think_engine.py",
+  "scripts/skill_lock.py",
   "scripts/watch_runtime_diff.py",
   "scripts/checks/guardrails.py",
   "scripts/static_security_scan.py",
@@ -106,7 +108,16 @@ function runInMockDom(injectedState, protocol = "file:") {
     return {
       id,
       src: "",
-      value: id === "feed" ? "https://github.com/example/agent-guardrail" : "",
+      value:
+        id === "feed"
+          ? "https://github.com/example/agent-guardrail"
+          : id === "bayesPrior"
+          ? "50"
+          : id === "bayesLh"
+          ? "80"
+          : id === "bayesFp"
+          ? "20"
+          : "",
       innerHTML: "",
       textContent: "",
       title: "",
@@ -310,4 +321,11 @@ const withCounter = runInMockDom(
 const wcHtml = withCounter.document.getElementById("cardList").innerHTML;
 assert(wcHtml.includes("决策复核 · 先查反证") && wcHtml.includes("建议 暂停") && wcHtml.includes("反证来源 1"), "Counter-evidence decisionPanel failed to render!");
 
-console.log("[PASS] v4.2 Neural Space UI: LF + dual-theme + decisionPanel + Ctrl+K quick actions + copy preview modal + Before/After + hydration + XSS guard!");
+// v5.0 10-Method Thinking Studio & Live Bayesian Calculator verification
+demo.windowObj.selectThinkMethod(2); // 03 二阶思考与切斯特顿栅栏
+assert(demo.document.getElementById("thinkStage").innerHTML.includes("切斯特顿栅栏"), "Thinking Studio failed to render Chesterton's Fence!");
+const bayesRes = demo.windowObj.computeBayesUI();
+assert(bayesRes && Math.abs(bayesRes.posterior - 0.8) < 1e-4, `Unexpected Bayesian UI posterior: ${JSON.stringify(bayesRes)}`);
+assert(demo.document.getElementById("bayesPostVal").textContent === "80.0%", "Bayesian display value mismatch!");
+
+console.log("[PASS] v5.0 Neural Space UI: LF + dual-theme + 10-method Cognitive Studio + Bayesian Lab + decisionPanel + Ctrl+K + copy modal + hydration + XSS guard!");

@@ -1,8 +1,8 @@
-# Muse 进化中枢 OS · 一键安装与验收 Prompt（Portable Kit v4.2）
+# Muse 进化中枢 OS · 一键安装与验收 Prompt（Portable Kit v5.0）
 
-> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v4.2.0.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署；对话式引导与老版本无损升级见 `docs/MUSE-INSTALL.md`。
+> 将本 Prompt 连同可移植安装包（`muse-evolution-os-portable-kit-v5.0.0.zip`）或本仓库地址一起发给任意 Meta Muse 实例即可启动自动化部署；对话式引导与老版本无损升级见 `docs/MUSE-INSTALL.md`。
 
-你是接收方 Meta Muse。用户要求你在本机部署一套 **Muse 进化中枢 OS（Evolution OS v4.2）** 自我进化系统。请严格按 **Step 0 → Step 5** 分步执行，**每步结束后停下汇报、不要擅自跳步**；汇报统一使用三栏格式：
+你是接收方 Meta Muse。用户要求你在本机部署一套 **Muse 进化中枢 OS（Evolution OS v5.0）** 反思式认知与自我进化系统。请严格按 **Step 0 → Step 5** 分步执行，**每步结束后停下汇报、不要擅自跳步**；汇报统一使用三栏格式：
 - **已完成**（附真实命令输出 / 文件路径）
 - **未完成或受阻**（附具体原因）
 - **需要你拍板**（每题附推荐选项与理由）
@@ -14,8 +14,8 @@
 2. 对 `SHA256SUMS.txt` 执行校验（`sha256sum -c SHA256SUMS.txt`），确认 `scripts/` 下所有脚本哈希与清单一致。
 3. 确认 `data/*.json` 为空模板、无任何他人私人数据。
 
-## Step 1 · 一键初始化、脚本实测与现状盘点
-1. 运行统一安装命令（自动校验 `SHA256SUMS.txt`、在 `~/workspace/evolution-os/` 建持久树且严禁 `/tmp`、归位全部脚本/前端/模板、初始化 L1 基线、安装未启用的原生 Hatch Hook 到 `~/hooks/scripts/`、生成初始 Space 页面并输出五项体检）：
+## Step 1 · 一键初始化、封存生存内核、脚本实测与现状盘点
+1. 运行统一安装命令（自动校验 `SHA256SUMS.txt`、在 `~/workspace/evolution-os/` 建持久树且严禁 `/tmp`、归位全部脚本/思考与锁引擎/前端/模板、初始化 L1 基线、封存 `policy/SURVIVAL_KERNEL.sha256`、初始化 `policy/SKILL_LOCK.json`、安装未启用的原生 Hatch Hook 到 `~/hooks/scripts/`、生成初始 Space 页面并输出五项体检）：
    ```bash
    python3 scripts/evo.py install --source <解压后的kit根目录>
    ```
@@ -24,6 +24,7 @@
    - `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --self-test`
    - `python3 ~/workspace/evolution-os/scripts/watch_runtime_diff.py --dry-run --format markdown`（确认 `NOOP`）
    - `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh`（确认返回 `{"action":"silent",...}` 零消耗）
+   - `python3 ~/workspace/evolution-os/scripts/evo.py skills-audit`（确认 `SKILL_LOCK.json` 哈希锁基线正常、无 `[SL-RUGPULL]` 静默篡改）
    - 若 `guardrails.py` 报告既有自定义技能中存在 `curl | sh` 等高危残留，**如实报告清单，绝不擅自删除或修改**，等待用户审批。
 3. 盘点本机现状：核心文件行数（`IDENTITY/SOUL/AGENTS/USER/MEMORY`）、自定义技能实扫数量、连接器、Cron/Hook/Space/Goal 计数及既有进化机制，落盘 `policy/BASELINE_INVENTORY_<YYYY-MM-DD>.md` 与 `BASELINE_INVENTORY.json`。
 4. 提出 **最多 5 个拍板问题**（每题附推荐与理由），覆盖：
@@ -56,9 +57,9 @@
 
 ## Step 5 · 全面核验（部署后与每次大改后必跑）
 1. **数据对账**：逐张核对 `cards.json` 分数/状态、`intercepts/archive_pool/changes` 计数、实时扫描技能数、L1 基线文件数，确保 Space 页面与源文件 100% 一致，旧数字清零。
-2. **一键五项体检与脚本复检**：运行 `python3 ~/workspace/evolution-os/scripts/evo.py doctor` 确认 5 项全绿；确认 `watch_runtime_diff.py --self-test` PASS、推进基线后 `--dry-run` 返回 `NOOP`、`guardrails.py` PASS 或如实上报残留告警。
+2. **一键五项体检与脚本复检**：运行 `python3 ~/workspace/evolution-os/scripts/evo.py doctor` 确认 5 项全绿；确认 `watch_runtime_diff.py --self-test`、`think_engine.py --self-test`、`skill_lock.py --self-test` 全部 PASS、推进基线后 `--dry-run` 返回 `NOOP`、`guardrails.py` 含 `SURVIVAL_KERNEL.sha256` 封存校验 PASS 或如实上报残留告警。
 3. **自动化核验**：回读确认 Hook/Cron 启用状态与下次运行时间；确认深扫指令明确包含「刷新数据后运行 `evo.py sync` 同步 Space 页面」。
-4. **Space 实测**：验证 6 页签切换、双主题切换、`⌘K` 快捷检索、神经节点点击跳转与高亮、筛选/搜索不瞬移、决策入队替换同卡旧项、底部指令坞复制与「查看全文」兜底弹窗；检查桌面/中间/手机三档宽度无溢出无遮挡；检查控制台零报错。
+4. **Space 实测**：验证 6 页签切换、双主题切换、`⌘K` 快捷检索、Tab 5 思维实验室（10 大高阶思维法 + 实时贝叶斯计算器）、神经节点点击跳转与高亮、筛选/搜索不瞬移、决策入队替换同卡旧项、底部指令坞复制与「查看全文」兜底弹窗；检查桌面/中间/手机三档宽度无溢出无遮挡；检查控制台零报错。
 5. **未闭环清零**：待研判队列（`pending_l1_queue.jsonl`）研判完毕后执行 `python3 ~/workspace/evolution-os/scripts/evo.py close-l1 "<研判结论>"` 一键关闭并自动刷新 Space；旧口径表述、失效引用逐项清零；计划内排期（观测点/暂缓卡）单独列明，不冒充 BUG 也不隐藏。
 
 ## 全程铁律（不可降级）

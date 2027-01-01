@@ -33,6 +33,10 @@ jobs:
         run: python3 scripts/build_space_data.py --self-test
       - name: Run five-point health doctor self-test
         run: python3 scripts/doctor.py --self-test
+      - name: Run 10-method cognitive & Bayesian think_engine self-test
+        run: python3 scripts/think_engine.py --self-test
+      - name: Run skill supply-chain Rug-Pull lock & decay self-test
+        run: python3 scripts/skill_lock.py --self-test
       - name: Run unified evo.py CLI self-test (install + decision bridge + principles + goals + blind eval + upgrade)
         run: python3 scripts/evo.py --self-test
       - name: Run Decision Bridge isolation, concurrency & agenda tests
