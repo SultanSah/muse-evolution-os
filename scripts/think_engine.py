@@ -14,11 +14,16 @@ think_engine.py — Muse 进化中枢 OS · 10 维认知思考与贝叶斯实证
              - 切斯特顿的栅栏（改删旧机制前必证原由，缺失直接 BLOCK！）
              - 逆向思考 Premortem、推理阶梯事实/假设分离、钢人法反偏见、极限思想实验、系统延迟与认知谦逊
   3) route : 根据遇到的困境描述，零 Token 匹配最适用的 2–3 种思考方法与三步实践清单。
+  4) gate  : 0 号最高执行准则「先帮我办成」行动门禁与韧性路由器：
+             将动作确定性分为 EXECUTE_TO_LAST_MILE（可逆准备直达只差最后一步）、
+             FALLBACK_ROUTE（单工具受阻立刻换路绝不扩散失败）、
+             CONFIRM_IRREVERSIBLE（仅 4 类不可逆红线停在最后一步请用户拍板）。
 
 典型用法：
   python3 scripts/think_engine.py bayes --prior 0.45 --likelihood 0.85 --false-positive 0.25
   python3 scripts/think_engine.py audit proposal_case.json --format markdown
   python3 scripts/think_engine.py route "局部提速但整体返工变多，怀疑要删掉旧规则"
+  python3 scripts/think_engine.py gate "拉取文档、写好补丁并跑完全部单测和快照"
   python3 scripts/think_engine.py --self-test
 """
 
@@ -351,6 +356,121 @@ def route_methods(problem: str, top_k: int = 3) -> Dict[str, Any]:
     }
 
 
+IRREVERSIBLE_REDLINES: List[Tuple[str, str, str]] = [
+    (
+        "PAYMENT",
+        "真实付款 / 下单 / 产生费用",
+        r"(?i)(付款|下单|支付|充值|扣费|购买|订阅付费|切付费模型|billing|payment|checkout|purchase|charge\s+card)",
+    ),
+    (
+        "ACCOUNT_DELETE",
+        "注销账号 / 吊销核心凭据",
+        r"(?i)(注销账号|销户|删除账号|吊销.{0,6}(凭据|密钥|token)|delete\s+account|close\s+account|revoke\s+all)",
+    ),
+    (
+        "PUBLIC_PUBLISH",
+        "对外公开发布 / 外发分发",
+        r"(?i)(公开发布|对外发布|发推|群发|跨\s*muse\s*外发|公开仓库|publish\s+public|release\s+public|post\s+publicly|send\s+external)",
+    ),
+    (
+        "IRREVERSIBLE_DELETE",
+        "删除不可恢复的核心资料 / 不可逆外写",
+        r"(?i)(不可恢复|永久删除|清空数据库|删库|rm\s+-rf|drop\s+table|destroy\s+prod|覆盖\s*5\s*核心|改写\s*soul\.md)",
+    ),
+]
+
+GATE_NEGATION_RE = re.compile(
+    r"(不|绝不|非|免|无|无需|禁止|未)(付款|下单|支付|扣费|公开发布|对外发布|外发|删除|注销|覆盖|产生费用)"
+    r"|(dry[\s-]?run|read[\s-]?only|without\s+(paying|publishing|deleting))",
+    re.IGNORECASE,
+)
+
+FALLBACK_TRIGGER_RE = re.compile(
+    r"(?i)(报错|超时|被拦截|被拒绝|限流|403|429|timeout|blocked|rate[\s-]?limit|quota|额度不足|失败|连不上|无法访问|不可用|error)"
+)
+
+
+def classify_action_gate(action_text: str) -> Dict[str, Any]:
+    """
+    0 号最高执行准则「先帮我办成」确定性行动门禁与韧性路由器：
+      - CONFIRM_IRREVERSIBLE : 仅当触及 4 类不可逆红线（先做好全部可逆前置准备，停在最后一步请用户拍板）
+      - FALLBACK_ROUTE       : 单一工具/源报错、超时、拦截或额度不足 -> 严禁宣称任务失败，立即切换备选路径继续
+      - EXECUTE_TO_LAST_MILE : 一切可逆准备、调研、编码、快照、验证、草稿与预览 -> 零请示直接做到只差最后一步
+    """
+    raw = (action_text or "").strip()
+    cleaned = GATE_NEGATION_RE.sub(" ", raw)
+
+    matched_redlines: List[Dict[str, str]] = []
+    for code, label, pat in IRREVERSIBLE_REDLINES:
+        if re.search(pat, cleaned):
+            matched_redlines.append({"code": code, "label": label})
+
+    if matched_redlines:
+        return {
+            "action": raw,
+            "decision": "CONFIRM_IRREVERSIBLE",
+            "badge": "不可逆四红线 · 先做到只差最后一步再拍板",
+            "redlines": matched_redlines,
+            "directive": (
+                "先把所有可逆准备工作（查资料、写草稿/Diff、跑自测、建快照、列影响面）一口气做到「只差最后一步」，"
+                "然后就命中的不可逆红线向用户给出明确推荐项并等待最终拍板。"
+            ),
+            "next_steps": [
+                "完成全部可逆前置准备与验证，绝不空手请示。",
+                "用 4 行预览清晰说明改动位置、影响面与回滚方案。",
+                "仅就命中的不可逆最终动作请求用户拍板。",
+            ],
+        }
+
+    if FALLBACK_TRIGGER_RE.search(cleaned):
+        return {
+            "action": raw,
+            "decision": "FALLBACK_ROUTE",
+            "badge": "单点故障不扩散 · 立刻换路推进",
+            "redlines": [],
+            "directive": (
+                "单一工具报错、超时、被拦截或额度不足只代表这一条路暂时走不通；"
+                "严禁宣告「任务做不了」或静默降级需求，立刻切换备用工具、备用公开信源或本地脚本实现继续推进。"
+            ),
+            "next_steps": [
+                "记录当前失败工具/路径与真实报错，单源受阻即熔断该单源。",
+                "立刻切换备用工具、公开镜像/RSS、命令行脚本或 Track B 原理替代路径继续实跑。",
+                "只有穷尽全部可行路径且附真实证据后，才如实报告阻塞点与等价手工方案。",
+            ],
+        }
+
+    return {
+        "action": raw,
+        "decision": "EXECUTE_TO_LAST_MILE",
+        "badge": "可逆直达 · 痛快接单做到只差最后一步",
+        "redlines": [],
+        "directive": (
+            "属于可逆准备与工程交付范畴：无需中断请示、不先泼冷水、不脑补劝退，直接实际执行并完成验证，"
+            "把可运行结果与必要说明一次性交付给用户。"
+        ),
+        "next_steps": [
+            "痛快接单、先实际执行与调用，以真实输出为准。",
+            "完整落实调研、代码/草稿、快照与自测校验，不留半成品。",
+            "先给结论和可用结果，后给简明关键说明。",
+        ],
+    }
+
+
+def render_gate_markdown(res: Dict[str, Any]) -> str:
+    lines = [
+        f"# 0 号执行准则 · 行动门禁判定 — `{res['decision']}`",
+        f"- **判定结论**：{res['badge']}",
+        f"- **目标动作**：{res['action']}",
+    ]
+    if res["redlines"]:
+        lines.append("- **命中不可逆红线**：" + "、".join(f"`{r['code']}` {r['label']}" for r in res["redlines"]))
+    lines.append(f"- **执行指令**：{res['directive']}")
+    lines.append("\n## 下一步动作")
+    for idx, step in enumerate(res["next_steps"], 1):
+        lines.append(f"{idx}. {step}")
+    return "\n".join(lines)
+
+
 def render_audit_markdown(rep: Dict[str, Any]) -> str:
     lines = [
         f"# 10 维认知严谨度与三关审计报告 — `{rep['overall']}`（{rep['rigor_score']}/{rep['max_score']}）",
@@ -421,7 +541,17 @@ def run_self_test() -> int:
     slugs = [m["slug"] for m in rt["recommended_methods"]]
     assert "second-order" in slugs, rt
 
-    print("[PASS] think_engine.py self-test passed (Bayes [1%,99%] clamp + Chesterton's Fence BLOCK + Poteto 3-Gate + 10-method router)!")
+    # 6) 0 号执行准则「先帮我办成」行动门禁与韧性路由测试
+    g_rev = classify_action_gate("读取仓库代码、写好补丁、建回滚快照并跑通全部自测（不付款、不公开发布）")
+    assert g_rev["decision"] == "EXECUTE_TO_LAST_MILE", g_rev
+    g_fb = classify_action_gate("主抓取工具返回 403 超时限流，准备切换备用公开源脚本继续")
+    assert g_fb["decision"] == "FALLBACK_ROUTE", g_fb
+    g_pay = classify_action_gate("执行真实付款下单购买新云主机")
+    assert g_pay["decision"] == "CONFIRM_IRREVERSIBLE" and any(r["code"] == "PAYMENT" for r in g_pay["redlines"]), g_pay
+    g_pub = classify_action_gate("把脱敏包对外公开发布到外部社区")
+    assert g_pub["decision"] == "CONFIRM_IRREVERSIBLE" and any(r["code"] == "PUBLIC_PUBLISH" for r in g_pub["redlines"]), g_pub
+
+    print("[PASS] think_engine.py self-test passed (Bayes [1%,99%] + Chesterton's Fence + Poteto 3-Gate + 10-method router + 0-Charter Action Gate)!")
     return 0
 
 
@@ -453,6 +583,10 @@ def main() -> int:
 
     p_l = sub.add_parser("list", help="列出全部 10 种思考方法")
     p_l.add_argument("--format", choices=["json", "markdown"], default="markdown")
+
+    p_g = sub.add_parser("gate", help="0 号执行准则行动门禁：判定可逆直达、单错换路或不可逆四红线确认")
+    p_g.add_argument("action", help="待执行的动作、工具故障或交付计划描述")
+    p_g.add_argument("--format", choices=["json", "markdown"], default="markdown")
 
     args = parser.parse_args()
     if args.self_test:
@@ -496,6 +630,14 @@ def main() -> int:
         else:
             for m in TEN_METHODS:
                 print(f"{m['id']}. **{m['name']}**：{m['tagline']}")
+        return 0
+
+    if args.cmd == "gate":
+        res = classify_action_gate(args.action)
+        if args.format == "json":
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            print(render_gate_markdown(res))
         return 0
 
     parser.print_help()

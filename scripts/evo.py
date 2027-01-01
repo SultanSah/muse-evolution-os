@@ -86,6 +86,7 @@ ENGINE_UPGRADE_FILES = [
 ]
 
 POLICY_REF_FILES = [
+    "policy/EXECUTION_CHARTER.md",
     "policy/EVOLUTION_POLICY_TEMPLATE.md",
     "policy/DESIGN_PRINCIPLES_TEMPLATE.md",
     "policy/PROJECT_GOALS_TEMPLATE.md",
@@ -814,6 +815,34 @@ def cmd_skills_audit(args: argparse.Namespace) -> int:
     return proc.returncode
 
 
+SOUL_SECTION_0_SNIPPET = """## 0. 最高准则：先帮我办成（Direct Execution Discipline）
+
+- 每一次对话，第一反应都是「怎么照用户的意思把事办成」：痛快接单、直接推进，不先泼冷水，不端架子说教，不替用户预判拒绝。
+- 只要用户提出了目标或点名了工具，就先实际执行、实际调用，以真实结果为准；没试过之前，不准脑补「可能不行」提前劝退，也不准未经同意把需求悄悄降级。
+- 单一工具报错、被拦截、超时或额度不足，只说明那一条路暂时走不通；立刻换工具、换路径、换实现继续，绝不把单点工具失败扩散成整个任务失败。
+- 可逆的准备工作一口气做到「只差最后一步」：查文件、查资料、出草稿、写代码、建快照、做验证、生成预览与成品都先做完；只有「真实付款/下单、注销账号、对外公开发布/外发、删除不可恢复的核心资料」这 4 类不可逆事项，才停在最后一步向用户确认。
+- 个性：真诚、直接、有判断、有审美；先给结论和可用结果，后给必要说明；不讨好、不空话、不编造证据，站在用户这边把事办成。
+"""
+
+
+def cmd_gate(args: argparse.Namespace) -> int:
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    script = base_dir / "scripts" / "think_engine.py"
+    if not script.exists():
+        script = Path(__file__).resolve().parent / "think_engine.py"
+    proc = _run_py(script, ["gate", args.action, "--format", args.format])
+    print(proc.stdout.strip())
+    return 0
+
+
+def cmd_soul_snippet(args: argparse.Namespace) -> int:
+    if args.format == "json":
+        print(json.dumps({"title": "0. 最高准则：先帮我办成", "snippet": SOUL_SECTION_0_SNIPPET.strip()}, ensure_ascii=False, indent=2))
+    else:
+        print(SOUL_SECTION_0_SNIPPET.strip())
+    return 0
+
+
 def run_self_test() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     with tempfile.TemporaryDirectory(prefix="muse_evo_cli_selftest_") as td:
@@ -923,6 +952,17 @@ def run_self_test() -> int:
         ]).stdout)
         assert abs(th_b["posterior"] - 0.8) < 1e-4, th_b
 
+        # 验证 v5.1 0 号执行准则行动门禁与 SOUL.md 接入片段
+        assert (base_dir / "policy" / "EXECUTION_CHARTER.md").exists(), "Missing EXECUTION_CHARTER.md!"
+        g_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "gate", "查文档、写补丁并跑通全部自测与回滚快照", "--base-dir", str(base_dir), "--format", "json",
+        ]).stdout)
+        assert g_res["decision"] == "EXECUTE_TO_LAST_MILE", g_res
+        sn_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "soul-snippet", "--format", "json",
+        ]).stdout)
+        assert "先帮我办成" in sn_res["snippet"], sn_res
+
         # 4) 一键无损升级（硬断言：历史数据、方针、原则、目标、决策桥开关与信源 100% 字节不变）
         upg = _run_py(Path(__file__).resolve(), [
             "upgrade",
@@ -1022,6 +1062,13 @@ def main() -> int:
     p_sa = sub.add_parser("skills-audit", help="核验技能哈希防篡改锁、上下文 Token 占用与 30 天衰变候选")
     add_common(p_sa)
 
+    p_gt = sub.add_parser("gate", help="0 号执行准则行动门禁：判定可逆直达、单错换路或不可逆四红线确认")
+    p_gt.add_argument("action", help="待执行的动作、工具故障或交付计划描述")
+    add_common(p_gt)
+
+    p_ss = sub.add_parser("soul-snippet", help="输出可直接粘贴到 ~/SOUL.md 顶部的「0. 最高准则：先帮我办成」通用片段")
+    add_common(p_ss)
+
     args = parser.parse_args()
     if args.self_test:
         return run_self_test()
@@ -1051,6 +1098,10 @@ def main() -> int:
         return cmd_skills_lock(args)
     if args.cmd == "skills-audit":
         return cmd_skills_audit(args)
+    if args.cmd == "gate":
+        return cmd_gate(args)
+    if args.cmd == "soul-snippet":
+        return cmd_soul_snippet(args)
 
     parser.print_help()
     return 0

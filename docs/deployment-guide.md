@@ -19,7 +19,7 @@ flowchart LR
 
 ## 快速路线选择
 
-- **路线 A（最推荐 · 1 个 ZIP + 1 行命令搞定）**：直接下载 Release 中的 **`muse-evolution-os-portable-kit-v5.0.0.zip`**，连同 [`prompts/install-prompt.md`](../prompts/install-prompt.md) 发给你的 Meta Muse，Muse 只需跑 `python3 scripts/evo.py install` 即可自动完成验包、建基线、装原生零 Token Hatch Hook、搭建双主题神经指挥图 Space 与五项体检。
+- **路线 A（最推荐 · 1 个 ZIP + 1 行命令搞定）**：直接下载 Release 中的 **`muse-evolution-os-portable-kit-v5.1.0.zip`**，连同 [`prompts/install-prompt.md`](../prompts/install-prompt.md) 发给你的 Meta Muse，Muse 只需跑 `python3 scripts/evo.py install` 即可自动完成验包、建基线、装原生零 Token Hatch Hook、搭建双主题神经指挥图 Space 与五项体检。
 - **路线 B（老版本无损升级）**：已有旧版实例直接把最新 ZIP 发给 Muse 运行 `python3 <新包>/scripts/evo.py upgrade --from <新包>`，100% 保留 `data/`、方针、信源与快照。
 - **路线 C（手动分步上传 · 4 轮对话法）**：按下方准备阶段与 4 轮指令逐步推进。
 
@@ -32,7 +32,7 @@ flowchart LR
 - **原因**：Meta Muse 会将在某旁聊中创建的定时任务、Hook 与监控结果自动回传至该旁聊。在专用旁聊中部署可天然隔离日常主聊与其他专项旁聊，做到互不干扰。
 
 ### 2. 准备好通用配套文件
-直接将以下文件（或直接上传 **`muse-evolution-os-portable-kit-v5.0.0.zip`**）拖拽至 **`Muse 进化中枢`** 旁聊窗口即可（无需开启额外桥接或电脑接管权限）：
+直接将以下文件（或直接上传 **`muse-evolution-os-portable-kit-v5.1.0.zip`**）拖拽至 **`Muse 进化中枢`** 旁聊窗口即可（无需开启额外桥接或电脑接管权限）：
 1. `prompts/install-prompt.md`（精简 6 步实操版）或 `docs/MUSE-INSTALL.md`（对话式引导与无损升级手册）
 2. `scripts/evo.py`（统一极简总控 CLI）与全套 `scripts/` + `ops/muse-hook/`
 3. `space/index.html` 与 `space/NEURAL_SPACE_SPEC.md`（双主题全动态神经指挥图前端模板与规格）
@@ -45,7 +45,7 @@ flowchart LR
 > **操作**：将上述文件附在消息里，复制下面整段指令发送给 **`Muse 进化中枢`** 旁聊。
 
 ```text
-我已上传「Muse 进化中枢 OS（通用版 v5.0）」的全套安装包与文档。
+我已上传「Muse 进化中枢 OS（通用版 v5.1）」的全套安装包与文档。
 请你严格遵循 INSTALL_PROMPT.md 与 docs/MUSE-INSTALL.md 的全部规范，自动适配我的当前环境并开始安装部署。
 
 本轮（Phase 1 · Step 1）先只执行以下动作，做完后停下来汇报，不要跳步，也不要擅自开启任何定时任务：

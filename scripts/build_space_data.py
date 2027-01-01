@@ -206,6 +206,7 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
         pass
 
     governance_readiness = {
+        "charter_ready": (base_dir / "policy" / "EXECUTION_CHARTER.md").exists(),
         "principles_ready": (base_dir / "policy" / "DESIGN_PRINCIPLES.md").exists(),
         "goals_ready": (base_dir / "policy" / "PROJECT_GOALS.md").exists(),
         "kernel_sealed": (base_dir / "policy" / "SURVIVAL_KERNEL.sha256").exists(),
@@ -213,10 +214,10 @@ def build_state(base_dir: Path, skills_dir: Path | None = None) -> Dict[str, Any
     }
 
     state_obj: Dict[str, Any] = {
-        "schema_version": "5.0",
+        "schema_version": "5.1",
         "generated_at": now_iso,
         "snapshot_label": now_short,
-        "policy_version": meta_cfg.get("policy_version", "v5.0"),
+        "policy_version": meta_cfg.get("policy_version", "v5.1"),
         "mode": "Mode 1 静态视图（批处理指令复制回旁聊执行，无假按钮）",
         "counts": counts,
         "decision_bridge": decision_meta,
@@ -371,8 +372,8 @@ def run_self_test() -> int:
             assert d_proj and set(d_proj.keys()) == {"rev", "action", "signal", "field_support", "counter", "check_on"}, d_proj
             assert "PRIVATE_NOTE_NEVER_IN_HTML" not in safe_inline_json(state_on), "Private observation leaked!"
 
-        assert state.get("schema_version") == "5.0" and "governance" in state, state
-        print("[PASS] build_space_data.py self-test passed (v5.0 schema + governance readiness + live skill scan + decision projection + XSS-safe injection)!")
+        assert state.get("schema_version") == "5.1" and "charter_ready" in state.get("governance", {}), state
+        print("[PASS] build_space_data.py self-test passed (v5.1 schema + execution charter + governance readiness + live skill scan + decision projection + XSS-safe injection)!")
     return 0
 
 
