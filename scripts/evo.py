@@ -349,6 +349,15 @@ def cmd_upgrade(args: argparse.Namespace) -> int:
                 _copy_normalized(src, dst)
             updated.append(rel)
 
+    # 2.5 若由旧版（v1–v4）无损升级上来且尚无生存内核封签或技能锁，自动补齐首次封签与基线锁（已有则绝不覆盖）
+    kernel_md = base_dir / "policy" / "SURVIVAL_KERNEL.md"
+    kernel_seal = base_dir / "policy" / "SURVIVAL_KERNEL.sha256"
+    if kernel_md.exists() and not kernel_seal.exists():
+        kernel_seal.write_text(f"{_sha256(kernel_md)}  SURVIVAL_KERNEL.md\n", encoding="utf-8")
+    skill_lock_file = base_dir / "policy" / "SKILL_LOCK.json"
+    if not skill_lock_file.exists() and (base_dir / "scripts" / "skill_lock.py").exists():
+        _run_py(base_dir / "scripts" / "skill_lock.py", ["lock", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir)])
+
     # 3. 同步更新 ~/hooks/scripts/ 中的原生 Hatch Hook（不改启用状态）
     installed_hooks = _install_hooks_to_home(base_dir, hooks_dir)
 
@@ -1142,7 +1151,9 @@ def run_self_test() -> int:
         ]).stdout)
         assert lm_res["overall"] == "CLEAN", lm_res
 
-        # 4) 一键无损升级（硬断言：历史数据、方针、原则、目标、决策桥开关与信源 100% 字节不变）
+        # 4) 一键无损升级（硬断言：历史数据、方针、原则、目标、决策桥开关与信源 100% 字节不变；且旧版缺少封签/技能锁时自动补齐）
+        (base_dir / "policy" / "SURVIVAL_KERNEL.sha256").unlink()
+        (base_dir / "policy" / "SKILL_LOCK.json").unlink()
         upg = _run_py(Path(__file__).resolve(), [
             "upgrade",
             "--from", str(repo_root),
@@ -1153,6 +1164,8 @@ def run_self_test() -> int:
             "--format", "json",
         ])
         upg_res = json.loads(upg.stdout)
+        assert (base_dir / "policy" / "SURVIVAL_KERNEL.sha256").exists(), "Upgrade failed to auto-seal missing SURVIVAL_KERNEL.sha256!"
+        assert (base_dir / "policy" / "SKILL_LOCK.json").exists(), "Upgrade failed to auto-init missing SKILL_LOCK.json!"
         assert upg_res["doctor"]["overall"] == "PASS" and upg_res["doctor"]["summary"]["pass"] == 5, upg_res
         assert Path(upg_res["backup_dir"]).exists(), "Missing pre-upgrade snapshot backup!"
         assert (base_dir / "data" / "cards.json").read_text(encoding="utf-8") == user_cards, "Iron Rule 1 violated: cards.json overwritten!"

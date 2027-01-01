@@ -19,10 +19,10 @@
 > [!TIP]
 > ### 2-Step Quick Start (Plug-and-Play for Any Meta Muse, Zero Manual CLI Needed)
 > 1. **Preview Live Space**: Open **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)** (toggle **Obsidian Dark / Porcelain Light**, open Tab 5 for the **4-Core Action Gate + 5-Point Quality Gate + USER Landmines + MEMORY Anchor + 10-Method Studio & Live Bayesian Lab**, or press `⌘K`).
-> 2. **1 ZIP + 1 Message Auto-Install**: Download **[`muse-evolution-os-portable-kit-v5.4.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.0/muse-evolution-os-portable-kit-v5.4.0.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
+> 2. **1 ZIP + 1 Message Auto-Install**: Download **[`muse-evolution-os-portable-kit-v5.4.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.1/muse-evolution-os-portable-kit-v5.4.1.zip)** ([Release notes & SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)), create a dedicated side chat named **`Muse Evolution OS`** in Meta Muse, upload the ZIP, and send:
 >
 > ```text
-> Please unzip the attached muse-evolution-os-portable-kit-v5.4.0.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and use scripts/evo.py install to deploy & verify Muse Evolution OS v5.4 step by step from Step 0 through Step 5. Pause after each step with a 3-column report—do not skip steps or enable scheduled automations early.
+> Please unzip the attached muse-evolution-os-portable-kit-v5.4.1.zip, read INSTALL_PROMPT.md (and docs/MUSE-INSTALL.md), and use scripts/evo.py install to deploy & verify Muse Evolution OS v5.4 step by step from Step 0 through Step 5. Pause after each step with a 3-column report—do not skip steps or enable scheduled automations early.
 > ```
 
 ---
@@ -31,7 +31,7 @@
 
 | Scenario | Recommended Entry | Highlights | How to Start |
 | :--- | :--- | :--- | :--- |
-| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v5.4.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.0/muse-evolution-os-portable-kit-v5.4.0.zip) | Single offline ZIP + `SHA256SUMS.txt` + `evo.py install` (auto-seals Survival Kernel + Skill Lock) | Upload ZIP to Muse and paste the starter message above |
+| **Fresh Install (Easiest)** | [`muse-evolution-os-portable-kit-v5.4.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.1/muse-evolution-os-portable-kit-v5.4.1.zip) | Single offline ZIP + `SHA256SUMS.txt` + `evo.py install` (auto-seals Survival Kernel + Skill Lock) | Upload ZIP to Muse and paste the starter message above |
 | **Conversational Zero-CLI Install** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | Scene 0 auto-triage + 1–2 plain questions per turn + native Hatch Hook setup | Share `docs/MUSE-INSTALL.md` link or text with your Muse |
 | **Lossless Upgrade (v2 / v3 / v4 / v5.x → v5.4)** | [Lossless Upgrade Iron Rules](#lossless-upgrade-for-existing-users-3-iron-rules) | `evo.py upgrade` enforces 3 Iron Rules in code (`data/`, policies, principles, goals, kernel seal, skill lock & snapshots untouched) | Paste the upgrade prompt below for auto-snapshot + 5/5 doctor check |
 | **Local Dev & Custom Packaging** | Clone this repo | Zero dependencies, 12 automated self-tests/E2E checks + reproducible kit packager | Run `scripts/test_e2e_pipeline.py` & `node scripts/test_space_frontend.js` |
@@ -155,7 +155,7 @@ Already running `v2.x` or `v3.x`? **Never delete `~/workspace/evolution-os/`!** 
 Paste this message to your Meta Muse to upgrade cleanly:
 
 ```text
-Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v5.4 using the uploaded muse-evolution-os-portable-kit-v5.4.0.zip (or https://github.com/SultanSah/muse-evolution-os). Run `python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>` (preserving data/, policies, principles, goals, kernel seal, skill lock, and snapshots/), then run `evo.py doctor`, `evo.py core-check`, `evo.py skills-audit`, and `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh`.
+Please perform a lossless upgrade of my existing ~/workspace/evolution-os to Muse Evolution OS v5.4 using the uploaded muse-evolution-os-portable-kit-v5.4.1.zip (or https://github.com/SultanSah/muse-evolution-os). Run `python3 <new_kit>/scripts/evo.py upgrade --from <new_kit>` (preserving data/, policies, principles, goals, kernel seal, skill lock, and snapshots/), then run `evo.py doctor`, `evo.py core-check`, `evo.py skills-audit`, and `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh`.
 ```
 
 ---
@@ -282,8 +282,8 @@ python3 ~/workspace/evolution-os/scripts/evo.py goals
 python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5
 python3 ~/workspace/evolution-os/scripts/evo.py decision enable
 
-# 5. Build a clean, SHA-256-verified v5.4.0 portable kit ZIP (.sh pre-marked 0755)
-python3 scripts/package_portable_kit.py --version 5.4.0
+# 5. Build a clean, SHA-256-verified v5.4.1 portable kit ZIP (.sh pre-marked 0755)
+python3 scripts/package_portable_kit.py --version 5.4.1
 ```
 
 ---

@@ -19,10 +19,10 @@
 > [!TIP]
 > ### 2 步极速上手（任意 Meta Muse 通用，全程不用手敲命令）
 > 1. **先看效果**：打开线上双主题神经指挥图 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角切换 **曜石暗黑 / 翡翠浅色**，点 Tab 5 体验 **四核行动门禁 + 5 项质量闸门 + USER 雷区 + MEMORY 锚点 + 10 维思维与实时贝叶斯实验室**，按 `⌘K` 全局检索）。
-> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v5.4.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.0/muse-evolution-os-portable-kit-v5.4.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
+> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v5.4.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.1/muse-evolution-os-portable-kit-v5.4.1.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
 >
 > ```text
-> 请解压我上传的 muse-evolution-os-portable-kit-v5.4.0.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v5.4」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
+> 请解压我上传的 muse-evolution-os-portable-kit-v5.4.1.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v5.4」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
 > ```
 
 ---
@@ -31,7 +31,7 @@
 
 | 适用场景 | 推荐入口 | 核心特点 | 一句话怎么做 |
 | :--- | :--- | :--- | :--- |
-| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v5.4.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.0/muse-evolution-os-portable-kit-v5.4.0.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化（自动封印生存内核 + 锁定技能锁） | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
+| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v5.4.1.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.1/muse-evolution-os-portable-kit-v5.4.1.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化（自动封印生存内核 + 锁定技能锁） | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
 | **对话式零命令安装（从源码装）** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | 场景自动探测 + 每轮仅 1–2 个通俗问题 + 默认配好零 Token Hatch Hook | 直接把 `docs/MUSE-INSTALL.md` 链接或全文发给 Muse 即可 |
 | **老用户无损升级（v2 / v3 / v4 / v5.x → v5.4）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | `evo.py upgrade` 代码级硬保 `data/`、方针、长期原则、目标、内核封签、技能锁与快照 | 复制下方升级指令给 Muse，升级前自动留快照并跑五项体检 |
 | **开发者本地测试与二开重打包** | 克隆本仓库 | 纯标准库零依赖，12 项本地全链路测试 + 一键打包校验 ZIP | 跑 `scripts/test_e2e_pipeline.py` 与 `node scripts/test_space_frontend.js` |
@@ -156,7 +156,7 @@
 直接把下面这句话发给你的 Meta Muse 即可一键完成无损升级：
 
 ```text
-请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v5.4（用我刚上传的 muse-evolution-os-portable-kit-v5.4.0.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、方针、原则、目标、内核封签、技能锁和 snapshots/ 零改动），升级后跑 `evo.py doctor`、`evo.py core-check`、`evo.py skills-audit` 和 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 汇报结果。
+请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v5.4（用我刚上传的 muse-evolution-os-portable-kit-v5.4.1.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、方针、原则、目标、内核封签、技能锁和 snapshots/ 零改动），升级后跑 `evo.py doctor`、`evo.py core-check`、`evo.py skills-audit` 和 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 汇报结果。
 ```
 
 ---
@@ -283,8 +283,8 @@ python3 ~/workspace/evolution-os/scripts/evo.py goals
 python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5
 python3 ~/workspace/evolution-os/scripts/evo.py decision enable
 
-# 5. 生成脱敏可移植安装包（默认 v5.4.0，.sh 预置 0755 可执行位）
-python3 scripts/package_portable_kit.py --version 5.4.0
+# 5. 生成脱敏可移植安装包（默认 v5.4.1，.sh 预置 0755 可执行位）
+python3 scripts/package_portable_kit.py --version 5.4.1
 ```
 
 ---

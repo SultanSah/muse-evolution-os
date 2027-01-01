@@ -48,8 +48,9 @@ for (const asset of ["avatar.jpg", "banner.jpg", "hero.jpg", "hero-loop.mp4"]) {
   assert(fs.existsSync(p) && fs.statSync(p).size > 0, `Missing or empty brand asset: docs/assets/${asset}`);
 }
 
-// 2. Extract inline <script> and verify JS syntax via `node --check`
+// 2. Extract inline <script> and verify JS syntax via `node --check` + minimal header guard
 const html = spaceBuf.toString("utf8");
+assert(!html.includes('class="cmd-sub"'), "Header must remain minimal without .cmd-sub feature blurb!");
 const match = html.match(/<script>([\s\S]*?)<\/script>/);
 assert(match, "Missing inline <script> block in space/index.html");
 const js = match[1];

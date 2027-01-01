@@ -1,6 +1,6 @@
 # Muse 进化中枢空间——通用版一键部署主 Prompt（v5.4 Universal）
 
-> 提示：若使用可移植压缩包（`muse-evolution-os-portable-kit-v5.4.0.zip`）部署，建议优先搭配精简实操版 [`prompts/install-prompt.md`](./install-prompt.md)（Step 0 → Step 5）与 `scripts/evo.py` 一键总控命令；本文档作为完整的底层架构宪章与全字段口径规范供 Muse 长期参照。
+> 提示：若使用可移植压缩包（`muse-evolution-os-portable-kit-v5.4.1.zip`）部署，建议优先搭配精简实操版 [`prompts/install-prompt.md`](./install-prompt.md)（Step 0 → Step 5）与 `scripts/evo.py` 一键总控命令；本文档作为完整的底层架构宪章与全字段口径规范供 Muse 长期参照。
 
 > **适用范围**：适用于**任意 Meta Muse 实例**（个人主力 Muse、协作/垂类 Muse 或团队成员 Muse），零硬编码个人/公司/私密业务信息；部署时由 Muse 自动读取当前用户的核心文件、时区、现有技能与工具链完成自适配。  
 > **使用方式**：在 Meta Muse 中新建专用旁聊 **`Muse 进化中枢`**，复制下方 `--- BEGIN PROMPT ---` 至 `--- END PROMPT ---` 之间的全部正文发送即可。

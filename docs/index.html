@@ -124,7 +124,7 @@ button{min-height:36px;cursor:pointer}
 .cmd .wrap{position:relative;z-index:1;padding-top:15px;padding-bottom:20px}
 .cmd-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
 @media(min-width:761px){.cmd-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}}
-.brand-row{display:flex;align-items:flex-start;gap:13px}
+.brand-row{display:flex;align-items:center;gap:13px}
 .brand-avatar{
   width:50px;height:50px;border-radius:14px;object-fit:cover;flex:none;display:none;
   border:1.5px solid rgba(212,165,74,.62);
@@ -138,8 +138,7 @@ button{min-height:36px;cursor:pointer}
 }
 .cmd h1{margin:0;font-family:var(--mono);font-size:clamp(23px,4vw,31px);letter-spacing:.04em;line-height:1.18;font-weight:700}
 .cmd h1 .en{font-family:var(--mono);font-size:.38em;font-weight:700;letter-spacing:.26em;color:var(--gold-2);vertical-align:middle;margin-left:10px}
-.cmd-sub{margin:4px 0 0;color:var(--cmd-sub);font-size:13px;max-width:720px;line-height:1.5}
-.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
 .badge{
   display:inline-flex;align-items:center;gap:6px;padding:3.5px 11px;border-radius:999px;
   font-family:var(--mono);font-size:11.5px;backdrop-filter:blur(8px);
@@ -626,7 +625,6 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
         </div>
         <div>
           <h1>Muse 进化中枢<span class="en">EVOLUTION OS v5.4</span></h1>
-          <p class="cmd-sub">面向任意 Meta Muse 的高效执行与反思认知进化操作系统：SOUL × AGENTS × USER × MEMORY 四核 0 号执行宪章（先帮我办成 / 报错不传染 / 反雷区扫雷 / 跨会话防压缩遗忘锚点）× 不可篡改生存内核 × 10 维思维与贝叶斯实验室 × 三大底层 Skill × 防 Rug-Pull 技能锁与零额度 Hatch Hook。</p>
           <div class="badges" id="headerBadges">
             <span class="badge">方针 <b id="badgePolicy">v5.4</b> · <span id="badgeEnvLabel">通用演示</span></span>
             <span class="badge"><span class="dot" id="badgeL1Dot"></span><span id="badgeL1Text">L1 基线正常 · 待研判 0 · NOOP</span></span>
