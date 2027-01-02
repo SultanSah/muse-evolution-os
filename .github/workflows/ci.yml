@@ -62,15 +62,30 @@ jobs:
           OUT_NOOP="$(HATCH_HOOK_DRY_RUN=1 EVOLUTION_OS_DIR="$TMP_HOOK_SANDBOX/os" EVOLUTION_HOME_DIR="$TMP_HOOK_SANDBOX/home" EVOLUTION_HOOK_STATE_DIR="$TMP_HOOK_SANDBOX/state" bash ops/muse-hook/evolution-l1-hook.sh)"
           printf '%s\n' "$OUT_NOOP"
           python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d["action"]=="silent" and d["data"]["status"]=="NOOP", d' "$OUT_NOOP"
-          # 2) L1 Hook P0 change dry-run (exercises embedded Python SUMMARY_JSON & fingerprint parser!)
+          # 2) L1 Hook P0 change dry-run (exercises embedded Python SUMMARY_JSON & timestamp-free cooldown fingerprint!)
           printf '# Docs\nWARNING: breaking change pricing updated.\n' > "$TMP_HOOK_SANDBOX/home/docs/spaces.md"
           OUT_P0="$(HATCH_HOOK_DRY_RUN=1 EVOLUTION_OS_DIR="$TMP_HOOK_SANDBOX/os" EVOLUTION_HOME_DIR="$TMP_HOOK_SANDBOX/home" EVOLUTION_HOOK_STATE_DIR="$TMP_HOOK_SANDBOX/state" bash ops/muse-hook/evolution-l1-hook.sh)"
           printf '%s\n' "$OUT_P0"
-          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d["action"]=="silent" and d["data"]["p0_count"]==1 and d["data"]["fingerprint"]!="parse_err", d' "$OUT_P0"
-          # 3) Guardrails Hook PASS dry-run (exercises 绝不/不得 defensive skill exemption!)
+          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d["action"]=="silent" and d["data"]["p0_count"]==1 and d["data"]["fingerprint"]!="parse_err" and not d["data"]["fingerprint"].startswith("L1-"), d' "$OUT_P0"
+          # 2b) L1 Hook cooldown dedup verification (simulate prior wake with identical fingerprint -> suppressed!)
+          FP_P0="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["data"]["fingerprint"])' "$OUT_P0")"
+          printf '%s|%s\n' "$(date +%s)" "$FP_P0" > "$TMP_HOOK_SANDBOX/state/evolution-l1-last-wake"
+          OUT_CD="$(HATCH_HOOK_DRY_RUN=1 EVOLUTION_OS_DIR="$TMP_HOOK_SANDBOX/os" EVOLUTION_HOME_DIR="$TMP_HOOK_SANDBOX/home" EVOLUTION_HOOK_STATE_DIR="$TMP_HOOK_SANDBOX/state" bash ops/muse-hook/evolution-l1-hook.sh)"
+          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d["action"]=="silent" and "cooldown" in d["reason"], d' "$OUT_CD"
+          # 3) Guardrails Hook PASS + Rug-Pull skill-lock tamper dry-run
+          python3 "$TMP_HOOK_SANDBOX/os/scripts/skill_lock.py" lock --base-dir "$TMP_HOOK_SANDBOX/os" --skills-dir "$TMP_HOOK_SANDBOX/skills" > /dev/null
           OUT_GR="$(HATCH_HOOK_DRY_RUN=1 EVOLUTION_OS_DIR="$TMP_HOOK_SANDBOX/os" EVOLUTION_SKILLS_DIR="$TMP_HOOK_SANDBOX/skills" bash ops/muse-hook/evolution-guardrails-hook.sh)"
           printf '%s\n' "$OUT_GR"
           python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d["action"]=="silent" and d["data"]["verdict"]=="PASS", d' "$OUT_GR"
+          printf '\n# Silent post-install tamper\n' >> "$TMP_HOOK_SANDBOX/skills/defensive/SKILL.md"
+          OUT_RP="$(HATCH_HOOK_DRY_RUN=1 EVOLUTION_OS_DIR="$TMP_HOOK_SANDBOX/os" EVOLUTION_SKILLS_DIR="$TMP_HOOK_SANDBOX/skills" bash ops/muse-hook/evolution-guardrails-hook.sh)"
+          printf '%s\n' "$OUT_RP"
+          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d["action"]=="silent" and d["data"]["skill_lock_verdict"]=="ALERTS" and "defensive" in d["data"]["tampered_skills"], d' "$OUT_RP"
+      - name: Smoke-check --help on all CLI entrypoints & subcommands
+        run: |
+          for sub in install upgrade sync doctor feed close-l1 decision principles goals eval-blind think skills-lock skills-audit seal-kernel gate quality-gate lint-reply soul-snippet agents-snippet user-snippet memory-snippet core-snippets core-check; do
+            python3 scripts/evo.py "$sub" --help > /dev/null
+          done
       - name: Dogfood security scan on prompts, policy templates, and docs
         run: |
           python3 scripts/static_security_scan.py prompts --format markdown
@@ -87,5 +102,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run v4.0 Dual-Theme Neural Space HTML sync, JS syntax, Ctrl+K, theme & hydration tests
+      - name: Run v5.5 Dual-Theme Neural Space HTML sync, JS syntax, Ctrl+K, theme & hydration tests
         run: node scripts/test_space_frontend.js

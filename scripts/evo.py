@@ -353,7 +353,7 @@ def cmd_upgrade(args: argparse.Namespace) -> int:
     kernel_md = base_dir / "policy" / "SURVIVAL_KERNEL.md"
     kernel_seal = base_dir / "policy" / "SURVIVAL_KERNEL.sha256"
     if kernel_md.exists() and not kernel_seal.exists():
-        kernel_seal.write_text(f"{_sha256(kernel_md)}  SURVIVAL_KERNEL.md\n", encoding="utf-8")
+        kernel_seal.write_text(f"{_sha256(kernel_md)}  policy/SURVIVAL_KERNEL.md\n", encoding="utf-8")
     skill_lock_file = base_dir / "policy" / "SKILL_LOCK.json"
     if not skill_lock_file.exists() and (base_dir / "scripts" / "skill_lock.py").exists():
         _run_py(base_dir / "scripts" / "skill_lock.py", ["lock", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir)])
@@ -440,7 +440,8 @@ def cmd_feed(args: argparse.Namespace) -> int:
 
     now = datetime.now().astimezone()
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", args.content[:40]).strip("-").lower() or "item"
-    fname = f"inbox_{now.strftime('%Y%m%d_%H%M%S')}_{slug[:24]}.md"
+    digest = hashlib.sha256(args.content.encode("utf-8")).hexdigest()[:6]
+    fname = f"inbox_{now.strftime('%Y%m%d_%H%M%S')}_{slug[:20]}_{digest}.md"
     out_file = inbox / fname
 
     md = (
@@ -532,9 +533,14 @@ def cmd_decision(args: argparse.Namespace) -> int:
 
     subcmd = args.decision_action
     if subcmd in ("enable", "disable"):
-        cur = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
-        if not isinstance(cur, dict):
-            cur = {}
+        cur: Dict[str, Any] = {}
+        if cfg_path.exists():
+            try:
+                parsed = json.loads(cfg_path.read_text(encoding="utf-8"))
+                if isinstance(parsed, dict):
+                    cur = parsed
+            except Exception:
+                cur = {}
         cur["enabled"] = subcmd == "enable"
         cur["space_id"] = space_id
         cur.setdefault("follow_days", cfg["scheduling"]["follow_days"])
@@ -694,9 +700,11 @@ def cmd_goals(args: argparse.Namespace) -> int:
     if args.format == "json":
         print(json.dumps(metrics, ensure_ascii=False, indent=2))
     else:
+        ret_str = f"{metrics['north_star_cr_retention_pct']}%" if retention_rate is not None else "暂无已落地 CR"
+        ado_str = f"{metrics['decided_card_adopt_rate_pct']}%" if adopt_rate is not None else "暂无已拍板卡"
         print(f"# 项目定量基线实测（{metrics['measured_at']}）")
-        print(f"- 北极星 CR 留存率：`{metrics['north_star_cr_retention_pct'] if retention_rate is not None else '暂无已落地 CR'}%`（总 CR `{len(changes)}`，回滚 `{rolled_back}`）")
-        print(f"- 已拍板提案采纳率：`{metrics['decided_card_adopt_rate_pct'] if adopt_rate is not None else '暂无已拍板卡'}%`（总卡 `{len(cards)}`，判重拦截 `{len(intercepts)}`）")
+        print(f"- 北极星 CR 留存率：`{ret_str}`（总 CR `{len(changes)}`，回滚 `{rolled_back}`）")
+        print(f"- 已拍板提案采纳率：`{ado_str}`（总卡 `{len(cards)}`，判重拦截 `{len(intercepts)}`）")
         print(f"- 五项健康体检：`{metrics['doctor_pass']} ({metrics['doctor_overall']})` ｜ 待处理反证决策：`{counter_alerts}`")
     return 0
 
@@ -822,6 +830,52 @@ def cmd_skills_audit(args: argparse.Namespace) -> int:
     proc = _run_py(script, ["audit", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir), "--format", args.format], expect_codes=(0, 2))
     print(proc.stdout.strip())
     return proc.returncode
+
+
+def cmd_seal_kernel(args: argparse.Namespace) -> int:
+    """人工显式封印（或重封）不可篡改生存内核，可选同步上锁全部自定义技能并刷新 Space。"""
+    base_dir = Path(os.path.expanduser(args.base_dir))
+    skills_dir = Path(os.path.expanduser(args.skills_dir))
+    kernel_md = base_dir / "policy" / "SURVIVAL_KERNEL.md"
+    if not kernel_md.exists():
+        print(f"[FAIL] 未找到 {kernel_md}，请先运行 evo.py install 或 upgrade", file=sys.stderr)
+        return 2
+    digest = _sha256(kernel_md)
+    seal_path = base_dir / "policy" / "SURVIVAL_KERNEL.sha256"
+    seal_path.write_text(f"{digest}  policy/SURVIVAL_KERNEL.md\n", encoding="utf-8")
+
+    skill_lock_res: Dict[str, Any] = {}
+    if args.with_skills:
+        sl_script = base_dir / "scripts" / "skill_lock.py"
+        if not sl_script.exists():
+            sl_script = Path(__file__).resolve().parent / "skill_lock.py"
+        if sl_script.exists():
+            skill_lock_res = json.loads(_run_py(sl_script, ["lock", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir)]).stdout)
+
+    sync_res: Dict[str, Any] = {}
+    build_py = base_dir / "scripts" / "build_space_data.py"
+    if not build_py.exists():
+        build_py = Path(__file__).resolve().parent / "build_space_data.py"
+    if (base_dir / "data").exists() and build_py.exists():
+        sync_res = json.loads(_run_py(build_py, ["--base-dir", str(base_dir), "--skills-dir", str(skills_dir)]).stdout)
+
+    res = {
+        "kernel_file": str(kernel_md),
+        "seal_file": str(seal_path),
+        "sha256": digest,
+        "skills_locked": bool(args.with_skills),
+        "skill_lock": skill_lock_res,
+        "space_sync": sync_res,
+    }
+    if args.format == "json":
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(f"[OK] 已封印不可篡改生存内核：`{seal_path}`（SHA-256: `{digest[:16]}...`）")
+        if args.with_skills:
+            print(f"[OK] 已同步锁定自定义技能：`{skill_lock_res.get('skills_count', 0)}` 份")
+        if sync_res:
+            print(f"[OK] Space 页面已同步刷新：`{sync_res.get('out_html', 'N/A')}`")
+    return 0
 
 
 SOUL_SECTION_0_SNIPPET = """## 0. 最高准则：先帮我办成（Direct Execution Discipline）
@@ -1165,7 +1219,16 @@ def run_self_test() -> int:
         ])
         upg_res = json.loads(upg.stdout)
         assert (base_dir / "policy" / "SURVIVAL_KERNEL.sha256").exists(), "Upgrade failed to auto-seal missing SURVIVAL_KERNEL.sha256!"
+        assert "policy/SURVIVAL_KERNEL.md" in (base_dir / "policy" / "SURVIVAL_KERNEL.sha256").read_text(encoding="utf-8"), "Inconsistent kernel seal path!"
         assert (base_dir / "policy" / "SKILL_LOCK.json").exists(), "Upgrade failed to auto-init missing SKILL_LOCK.json!"
+        # 验证 v5.5 seal-kernel --with-skills 一键闭环命令 + 中文 feed 防同秒撞名
+        sk_res = json.loads(_run_py(Path(__file__).resolve(), [
+            "seal-kernel", "--with-skills", "--base-dir", str(base_dir), "--skills-dir", str(skills_dir), "--format", "json",
+        ]).stdout)
+        assert sk_res["skills_locked"] is True and len(sk_res["sha256"]) == 64, sk_res
+        f1 = json.loads(_run_py(Path(__file__).resolve(), ["feed", "中文标题甲", "--base-dir", str(base_dir), "--format", "json"]).stdout)
+        f2 = json.loads(_run_py(Path(__file__).resolve(), ["feed", "中文标题乙", "--base-dir", str(base_dir), "--format", "json"]).stdout)
+        assert f1["saved_to"] != f2["saved_to"], "Chinese feed filenames collided!"
         assert upg_res["doctor"]["overall"] == "PASS" and upg_res["doctor"]["summary"]["pass"] == 5, upg_res
         assert Path(upg_res["backup_dir"]).exists(), "Missing pre-upgrade snapshot backup!"
         assert (base_dir / "data" / "cards.json").read_text(encoding="utf-8") == user_cards, "Iron Rule 1 violated: cards.json overwritten!"
@@ -1254,6 +1317,10 @@ def main() -> int:
     p_sa = sub.add_parser("skills-audit", help="核验技能哈希防篡改锁、上下文 Token 占用与 30 天衰变候选")
     add_common(p_sa)
 
+    p_sk = sub.add_parser("seal-kernel", help="人工显式封印/重封不可篡改生存内核（可选 --with-skills 同步上锁技能并刷新 Space）")
+    p_sk.add_argument("--with-skills", action="store_true", help="同时运行 skills-lock 锁定全部自定义技能哈希")
+    add_common(p_sk)
+
     p_gt = sub.add_parser("gate", help="0 号执行准则行动门禁：判定可逆直达、单错换路或不可逆四红线确认")
     p_gt.add_argument("action", help="待执行的动作、工具故障或交付计划描述")
     add_common(p_gt)
@@ -1315,6 +1382,8 @@ def main() -> int:
         return cmd_skills_lock(args)
     if args.cmd == "skills-audit":
         return cmd_skills_audit(args)
+    if args.cmd == "seal-kernel":
+        return cmd_seal_kernel(args)
     if args.cmd == "gate":
         return cmd_gate(args)
     if args.cmd == "soul-snippet":

@@ -109,7 +109,8 @@ keys = [c.get("rel_key", "") for c in d.get("changes", [])][:12]
 ev_id = d.get("event_id", "")
 p0_cnt = s.get("p0_count", 0)
 l1_cnt = s.get("l1_capability_count", 0)
-fp = f"{ev_id}:{p0_cnt}:{l1_cnt}:" + ",".join(keys)
+# 指纹严禁包含时间戳型 ev_id，否则 300s 重复唤醒冷却永远无法命中
+fp = f"{p0_cnt}:{l1_cnt}:" + ",".join(sorted(keys))
 print(json.dumps({
     "event_id": ev_id,
     "p0_count": p0_cnt,

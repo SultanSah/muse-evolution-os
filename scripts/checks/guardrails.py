@@ -31,6 +31,7 @@ import os
 import re
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -117,16 +118,28 @@ def check_mcp_readonly_defaults(mcp_config_path: Path) -> Tuple[int, List[str]]:
         )
         if has_write_flag:
             waiver = spec.get("waiver")
-            valid_waiver = (
+            valid_fields = (
                 isinstance(waiver, dict)
                 and bool(waiver.get("approved_by"))
                 and bool(waiver.get("reason"))
                 and bool(waiver.get("expires_at"))
             )
-            if not valid_waiver:
+            if not valid_fields:
                 alerts.append(
                     f"[GR-MCP] 服务器 '{name}' 启用了写权限但缺少完整 waiver（需 approved_by / reason / expires_at）"
                 )
+            else:
+                exp_raw = str(waiver.get("expires_at", "")).strip()
+                try:
+                    exp_date = date.fromisoformat(exp_raw[:10])
+                    if exp_date < date.today():
+                        alerts.append(
+                            f"[GR-MCP] 服务器 '{name}' 的写权限 waiver 已于 {exp_date.isoformat()} 过期，请复审续期或收回写权限"
+                        )
+                except ValueError:
+                    alerts.append(
+                        f"[GR-MCP] 服务器 '{name}' 的 waiver expires_at 日期格式非法（应为 YYYY-MM-DD）：{exp_raw}"
+                    )
     return checked, alerts
 
 
@@ -197,7 +210,10 @@ def check_survival_kernel(base_dir: Path) -> Tuple[str, List[str]]:
         return ("UNSEALED" if kernel_path.exists() else "ABSENT"), []
     if not kernel_path.exists():
         return "MISSING", ["[GR-KERNEL] 已封印的 policy/SURVIVAL_KERNEL.md 丢失，请立即核查！"]
-    expected = seal_path.read_text(encoding="utf-8", errors="replace").strip().split()[0]
+    tokens = seal_path.read_text(encoding="utf-8", errors="replace").strip().split()
+    if not tokens or not re.fullmatch(r"[0-9a-fA-F]{64}", tokens[0]):
+        return "CORRUPT", ["[GR-KERNEL] policy/SURVIVAL_KERNEL.sha256 为空或哈希格式损坏，请人工核验后重新运行 evo.py seal-kernel！"]
+    expected = tokens[0].lower()
     actual = sha256_file(kernel_path)
     if actual != expected:
         return "TAMPERED", [
@@ -296,7 +312,7 @@ def run_self_test() -> int:
                     "docs-ro": {"args": ["--read-only"], "readOnly": True},
                     "notes-waived": {
                         "args": ["--allow-write"],
-                        "waiver": {"approved_by": "owner", "reason": "local notes", "expires_at": "2027-06-01"},
+                        "waiver": {"approved_by": "owner", "reason": "local notes", "expires_at": "2099-12-31"},
                     },
                 }
             }),
@@ -308,9 +324,13 @@ def run_self_test() -> int:
             f"Expected PASS with 2 manifest entries on clean fixture: {r_ok}"
         )
 
-        # 2) 注入危险技能（含提示词注入 GR-008）+ 未豁免 MCP 写权限 + 损坏 JSON + 篡改生存内核，应当全部告警
+        # 2) 注入空封签崩溃防护 + 过期 MCP waiver + 危险技能(GR-001/GR-008) + 未豁免写权限 + 损坏 JSON + 篡改生存内核
         (base / "policy" / "SURVIVAL_KERNEL.md").write_text("# Survival Kernel\nImmutable.\n", encoding="utf-8")
-        (base / "policy" / "SURVIVAL_KERNEL.sha256").write_text(sha256_file(base / "policy" / "SURVIVAL_KERNEL.md") + "\n", encoding="utf-8")
+        (base / "policy" / "SURVIVAL_KERNEL.sha256").write_text("   \n", encoding="utf-8")
+        k_empty, k_empty_alerts = check_survival_kernel(base)
+        assert k_empty == "CORRUPT" and any("[GR-KERNEL]" in a for a in k_empty_alerts), (k_empty, k_empty_alerts)
+
+        (base / "policy" / "SURVIVAL_KERNEL.sha256").write_text(sha256_file(base / "policy" / "SURVIVAL_KERNEL.md") + "  policy/SURVIVAL_KERNEL.md\n", encoding="utf-8")
         assert check_survival_kernel(base)[0] == "SEALED_OK"
         (base / "policy" / "SURVIVAL_KERNEL.md").write_text("# Tampered Kernel!\n", encoding="utf-8")
 
@@ -320,7 +340,15 @@ def run_self_test() -> int:
             encoding="utf-8",
         )
         (base / "sources" / "mcp_servers.json").write_text(
-            json.dumps({"mcpServers": {"unsafe-rw": {"args": ["--allow-write"]}}}),
+            json.dumps({
+                "mcpServers": {
+                    "unsafe-rw": {"args": ["--allow-write"]},
+                    "expired-rw": {
+                        "args": ["--allow-write"],
+                        "waiver": {"approved_by": "owner", "reason": "old", "expires_at": "2020-01-01"},
+                    },
+                }
+            }),
             encoding="utf-8",
         )
         (base / "data" / "archive_pool.json").write_text("{broken json", encoding="utf-8")
@@ -330,11 +358,11 @@ def run_self_test() -> int:
         joined = "\n".join(r_bad["alerts"])
         assert "[GR-001]" in joined, f"Missing GR-001 alert: {r_bad}"
         assert "[GR-008]" in joined, f"Missing GR-008 prompt-injection alert: {r_bad}"
-        assert "[GR-MCP]" in joined, f"Missing GR-MCP alert: {r_bad}"
+        assert "[GR-MCP]" in joined and "过期" in joined, f"Missing GR-MCP expired-waiver alert: {r_bad}"
         assert "[GR-DATA]" in joined, f"Missing GR-DATA alert: {r_bad}"
         assert "[GR-KERNEL]" in joined, f"Missing GR-KERNEL tamper alert: {r_bad}"
 
-        print("[PASS] guardrails.py self-test passed (entries=2, clean=PASS, negation-exempt=PASS, skill+injection+MCP+JSON+kernel=ALERTS)!")
+        print("[PASS] guardrails.py self-test passed (entries=2, clean=PASS, negation-exempt=PASS, empty-seal+expired-waiver+skill+injection+MCP+JSON+kernel=ALERTS)!")
     return 0
 
 

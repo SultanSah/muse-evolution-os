@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23081a28'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e6c47c' stroke-width='2' stroke-dasharray='5 4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23f4f6f4'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23081a28'/%3E%3C/svg%3E">
-<title>Muse 进化中枢 · Evolution OS v5.4</title>
+<title>Muse 进化中枢 · Evolution OS v5.5</title>
 <style>
 /* ============ 主题令牌：曜石金轨（Obsidian Gold · Dark） ============ */
 :root,
@@ -25,7 +25,7 @@ html[data-theme="dark"]{
            radial-gradient(740px 460px at 8% 120%,rgba(16,96,120,.30),transparent 60%),
            linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
            linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px),#05080c;
-  --cmd-ink:#eef4f8;--cmd-sub:#b3c4d3;--cmd-badge-bg:rgba(255,255,255,.055);--cmd-badge-bd:#2d3d4b;
+  --cmd-ink:#eef4f8;--cmd-badge-bg:rgba(255,255,255,.055);--cmd-badge-bd:#2d3d4b;
   --cmd-ring:rgba(255,255,255,.048);
   --tb-bg:rgba(255,255,255,.032);--tb-bd:#2c3b48;--tb-card:rgba(8,14,20,.68);
   --node-bg:rgba(9,15,22,.9);--node-inner:rgba(10,17,24,.94);--node-hover:#14202c;--node-bd:#334454;
@@ -57,7 +57,7 @@ html[data-theme="light"]{
            radial-gradient(740px 460px at 8% 115%,rgba(14,116,144,.12),transparent 60%),
            linear-gradient(rgba(11,36,52,.036) 1px,transparent 1px),
            linear-gradient(90deg,rgba(11,36,52,.036) 1px,transparent 1px),#edf5f2;
-  --cmd-ink:#0b2434;--cmd-sub:#3e5866;--cmd-badge-bg:rgba(255,255,255,.82);--cmd-badge-bd:#c7dbd4;
+  --cmd-ink:#0b2434;--cmd-badge-bg:rgba(255,255,255,.82);--cmd-badge-bd:#c7dbd4;
   --cmd-ring:rgba(11,36,52,.05);
   --tb-bg:rgba(255,255,255,.74);--tb-bd:#cbe0d8;--tb-card:rgba(255,255,255,.92);
   --node-bg:rgba(255,255,255,.93);--node-inner:rgba(248,252,250,.96);--node-hover:#ffffff;--node-bd:#c2d7cf;
@@ -626,7 +626,7 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
         <div class="brand-fallback" id="brandFallback" aria-hidden="true">
           <svg viewBox="0 0 40 40" width="28" height="28" fill="none"><circle cx="20" cy="20" r="15" stroke="#e6c47c" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="7.5" fill="#f4f6f4"/><circle cx="20" cy="20" r="3" fill="#0c2434"/></svg>
         </div>
-        <h1>Muse 进化中枢<span class="en">EVOLUTION OS v5.4</span></h1>
+        <h1>Muse 进化中枢<span class="en">EVOLUTION OS v5.5</span></h1>
       </div>
       <div class="cmd-actions">
         <button class="btn btn-accent" data-goto="sources" data-focus="feed">+ 随手投喂</button>
@@ -637,7 +637,7 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
       </div>
     </div>
     <div class="badges" id="headerBadges" aria-label="系统核心状态">
-      <span class="badge">方针 <b id="badgePolicy">v5.4</b> · <span id="badgeEnvLabel">通用演示</span></span>
+      <span class="badge">方针 <b id="badgePolicy">v5.5</b> · <span id="badgeEnvLabel">通用演示</span></span>
       <span class="badge"><span class="dot" id="badgeL1Dot"></span><span id="badgeL1Text">L1 基线正常 · 待研判 0 · NOOP</span></span>
       <span class="badge"><span class="dot"></span><span id="badgeModeText">Mode 1 静态批处理 · 无假直连</span></span>
     </div>
@@ -940,7 +940,7 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>错题与返工模式 <span class="tag t-amber">体检维度 1</span></h3>
       <ul class="tight"><li>交付完整性漏项（文档、脚本、Space 呈现面未同步闭环）</li><li>局部提速但整体返工上升（必须用整单同口径检验）</li><li>改删旧机制未过切斯特顿栅栏导致隐藏回归</li></ul></div>
-    <div class="card"><h3>不可篡改生存内核 & 技能防 Rug-Pull 锁 <span class="tag t-ok" id="govSecTag">v5.4 护栏</span></h3>
+    <div class="card"><h3>不可篡改生存内核 & 技能防 Rug-Pull 锁 <span class="tag t-ok" id="govSecTag">v5.5 护栏</span></h3>
       <ul class="tight"><li class="mono">policy/EXECUTION_CHARTER.md（SOUL + AGENTS + USER + MEMORY 四核宪章）</li><li class="mono">policy/SURVIVAL_KERNEL.md + .sha256（防自改生存底线）</li><li class="mono">scripts/skill_lock.py（防安装后静默篡改 + 30 天衰变审计）</li><li class="mono">scripts/think_engine.py（10 维思维 + 贝叶斯 + 门禁 + 5 项闸门 + 扫雷器）</li></ul></div>
   </div>
   <div class="card" style="margin-top:14px">
@@ -948,6 +948,7 @@ footer{color:var(--ink3);font-size:12.5px;text-align:center;border-top:1px solid
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
       <button class="btn btn-brand btn-sm" id="btnEndo">生成内生体检指令</button>
       <button class="btn btn-sm" id="btnDoctor">五项健康体检（evo.py doctor）</button>
+      <button class="btn btn-sm" id="btnSealLock">技能上锁并封印生存内核（seal-kernel）</button>
       <button class="btn btn-sm" id="btnSkillsAudit">技能防篡改与衰变审计（evo.py skills-audit）</button>
     </div>
   </div>
@@ -1326,7 +1327,7 @@ var L1_TOTAL = IS_LIVE
   ? ((INJECTED.l1 && typeof INJECTED.l1.total_files === "number") ? INJECTED.l1.total_files : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0))
   : L1_DATA.reduce(function(acc,r){return acc + r[2];}, 0);
 var L1_PENDING = (IS_LIVE && INJECTED.l1 && typeof INJECTED.l1.pending_count === "number") ? INJECTED.l1.pending_count : 0;
-var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v5.4";
+var POLICY_VER = (IS_LIVE && INJECTED.policy_version) ? INJECTED.policy_version : "v5.5";
 var SNAP_LABEL = (IS_LIVE && INJECTED.snapshot_label)
   ? ("实机快照 · " + INJECTED.snapshot_label)
   : ("通用在线演示 · " + addDaysIso(nowRef, 0));
@@ -1729,6 +1730,10 @@ document.getElementById("btnEndo").addEventListener("click", function(){
 });
 document.getElementById("btnDoctor").addEventListener("click", function(){
   enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/evo.py doctor");
+});
+var btnSL = document.getElementById("btnSealLock");
+if (btnSL) btnSL.addEventListener("click", function(){
+  enqueue("技能上锁并封印生存内核：python3 ~/workspace/evolution-os/scripts/evo.py seal-kernel --with-skills");
 });
 var btnSA = document.getElementById("btnSkillsAudit");
 if (btnSA) btnSA.addEventListener("click", function(){
@@ -2401,6 +2406,7 @@ function buildCmdkCatalog(){
     {tag:"快捷动作",title:"五项健康体检（evo.py doctor）",sub:"部署验收 / 云电脑重启 1 秒自检",run:function(){enqueue("运行五项健康体检：python3 ~/workspace/evolution-os/scripts/evo.py doctor");}},
     {tag:"快捷动作",title:"5 题历史拍板盲测出卷（evo.py eval-blind）",sub:"检验原则与标尺是否精准到可放权",run:function(){enqueue("运行 5 题历史拍板盲测出卷：python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5");}},
     {tag:"快捷动作",title:"查看决策复核今日待办（evo.py decision agenda）",sub:"核查反证、到期与 D+7/14/30 复核项（自动去重）",run:function(){enqueue("查看决策复核待办：python3 ~/workspace/evolution-os/scripts/evo.py decision agenda");}},
+    {tag:"快捷动作",title:"技能上锁并封印生存内核（evo.py seal-kernel --with-skills）",sub:"一键封印 SURVIVAL_KERNEL.sha256、锁定 SKILL_LOCK.json 并同步 Space",run:function(){enqueue("技能上锁并封印生存内核：python3 ~/workspace/evolution-os/scripts/evo.py seal-kernel --with-skills");}},
     {tag:"快捷动作",title:"技能防 Rug-Pull 锁与衰变审计（evo.py skills-audit）",sub:"核验 SKILL_LOCK.json 哈希与 30 天闲置剪枝候选",run:function(){enqueue("运行技能防篡改与衰变审计：python3 ~/workspace/evolution-os/scripts/evo.py skills-audit");}},
     {tag:"快捷动作",title:"0 号四核宪章（SOUL × AGENTS × USER × MEMORY）· 门禁 / 闸门 / 锚点体检",sub:"点名必真跑 / 4 跳换路 / USER 六大雷区 / MEMORY 跨会话防遗忘锚点",run:function(){jump("endogenous","charterCard");}},
     {tag:"快捷动作",title:"四核对齐与 MEMORY 防膨胀体检（evo.py core-check）",sub:"一键核验 SOUL / AGENTS / USER / MEMORY 锚点完整度",run:function(){enqueue("运行四核对齐与 MEMORY.md 防膨胀体检：python3 ~/workspace/evolution-os/scripts/evo.py core-check");}},

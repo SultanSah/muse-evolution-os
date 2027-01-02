@@ -1,4 +1,4 @@
-# 全动态双主题神经指挥图 Space 规格（NEURAL_SPACE_SPEC · v4.0）
+# 全动态双主题神经指挥图 Space 规格（NEURAL_SPACE_SPEC · v5.5）
 
 目标：将进化中枢 Space 升级为「双主题极境神经指挥图（Dual-Theme Dynamic Neural Command Graph）」，在保留全部真实功能、审批门控与 Mode 1 诚实批处理契约的前提下，以**曜石金轨（Obsidian Gold 暗黑）× 翡翠瓷韵（Porcelain Jade 浅色）**手工双美学、`⌘K` 全局指挥检索、Before / After 演进对比卡与实时生命体征呈现系统运行态。
 

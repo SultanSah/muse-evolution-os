@@ -249,7 +249,7 @@ def main() -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Muse 进化中枢 OS · 可移植安装包构建脚本")
-    parser.add_argument("--version", default="5.4.2", help="安装包版本号（默认 5.4.2）")
+    parser.add_argument("--version", default="5.5.0", help="安装包版本号（默认 5.5.0）")
     parser.add_argument("--out", default="", help="输出 ZIP 路径")
     parser.add_argument("--self-test", action="store_true", help="运行打包与 SHA-256 完整性端到端自测")
     args = parser.parse_args()

@@ -39,6 +39,8 @@ fi
 BASE_DIR="${EVOLUTION_OS_DIR:-$HOME/workspace/evolution-os}"
 SKILLS_DIR="${EVOLUTION_SKILLS_DIR:-$HOME/workspace/custom-skills}"
 GUARD_SCRIPT="$BASE_DIR/scripts/checks/guardrails.py"
+LOCK_SCRIPT="$BASE_DIR/scripts/skill_lock.py"
+LOCK_FILE="$BASE_DIR/policy/SKILL_LOCK.json"
 
 if [[ ! -f "$GUARD_SCRIPT" ]]; then
   silent "guardrails.py not installed yet" "{\"script\":\"$GUARD_SCRIPT\"}"
@@ -47,15 +49,44 @@ fi
 set +e
 OUT="$(python3 "$GUARD_SCRIPT" --base-dir "$BASE_DIR" --skills-dir "$SKILLS_DIR" --format json 2>/dev/null)"
 RC=$?
+SL_OUT='{}'
+SL_RC=0
+if [[ -f "$LOCK_SCRIPT" && -f "$LOCK_FILE" ]]; then
+  SL_OUT="$(python3 "$LOCK_SCRIPT" audit --base-dir "$BASE_DIR" --skills-dir "$SKILLS_DIR" --format json 2>/dev/null)"
+  SL_RC=$?
+fi
 set -e
 
-if [[ "$RC" -eq 0 ]]; then
-  silent "deterministic guardrails PASS (zero token cost)" "$OUT"
+if [[ "$RC" -eq 0 && "$SL_RC" -eq 0 ]]; then
+  silent "deterministic guardrails & skill lock PASS (zero token cost)" "$OUT"
 fi
+
+COMBINED="$(GR_OUT="$OUT" SL_OUT="$SL_OUT" GR_RC="$RC" SL_RC="$SL_RC" python3 - <<'PY'
+import json, os
+try:
+    g = json.loads(os.environ.get("GR_OUT", "{}") or "{}")
+except Exception:
+    g = {"raw": os.environ.get("GR_OUT", "")}
+try:
+    s = json.loads(os.environ.get("SL_OUT", "{}") or "{}")
+except Exception:
+    s = {}
+alerts = list(g.get("alerts", [])) + list(s.get("alerts", []))
+out = {
+    "verdict": "ALERTS" if alerts or int(os.environ.get("GR_RC", "0")) != 0 or int(os.environ.get("SL_RC", "0")) != 0 else "PASS",
+    "guardrails_verdict": g.get("verdict", "UNKNOWN"),
+    "skill_lock_verdict": s.get("verdict", "SKIPPED"),
+    "alert_count": len(alerts),
+    "alerts": alerts,
+    "tampered_skills": s.get("tampered", []),
+}
+print(json.dumps(out, ensure_ascii=False))
+PY
+)"
 
 if [[ "${HATCH_HOOK_DRY_RUN:-0}" == "1" ]]; then
-  silent "dry-run: guardrails detected alerts (would wake Muse)" "$OUT"
+  silent "dry-run: guardrails/skill-lock detected alerts (would wake Muse)" "$COMBINED"
 fi
 
-log "guardrails detected security or integrity alerts" "$OUT"
-wake "Muse 进化中枢确定性护栏巡检发现告警（绝不擅自删除，请向用户汇报待批）" "$OUT"
+log "guardrails or skill-lock detected security/integrity alerts" "$COMBINED"
+wake "Muse 进化中枢确定性护栏/防篡改锁巡检发现告警（绝不擅自删除，请向用户汇报待批）" "$COMBINED"

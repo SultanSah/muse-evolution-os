@@ -7,22 +7,22 @@
 **简体中文** | [English](./README.en.md)
 
 [![CI](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml/badge.svg)](https://github.com/SultanSah/muse-evolution-os/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-v5.4%204--Core%20Cognitive%20OS-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
+[![Version](https://img.shields.io/badge/version-v5.5%20Zero--Defect%20Cognitive%20OS-0b2434.svg)](https://github.com/SultanSah/muse-evolution-os/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-047857.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-3776ab.svg)](./scripts/watch_runtime_diff.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-64748b.svg)](#)
 [![Live Space Demo](https://img.shields.io/badge/Neural%20Space-GitHub%20Pages-c98a3b.svg)](https://sultansah.github.io/muse-evolution-os/)
 
-> 一套面向 **Meta Muse** 的**开源通用高效执行与反思认知进化操作系统（v5.4 SOUL × AGENTS × USER × MEMORY Four-Core Cognitive OS）**。  
+> 一套面向 **Meta Muse** 的**开源通用高效执行与反思认知进化操作系统（v5.5 SOUL × AGENTS × USER × MEMORY Four-Core Cognitive OS）**。  
 > 融合 **0 号四核执行与记忆锚点宪章（SOUL 先帮我办成 × AGENTS 先实测/4 跳换路/5 项质量闸门 × USER 六大雷区扫雷器 × MEMORY 跨会话与压缩防遗忘锚点 & `core-check`）× 不可篡改生存内核（SHA-256 封签）× 10 维思维与实时贝叶斯实验室 × 三大底层 Skill（5 题盲测放权）× 技能防 Rug-Pull 锁 × 只读决策复核桥 × 双主题神经指挥图 + `evo.py` 1 行总控 CLI**，纯 Python 标准库，零依赖开箱即用。
 
 > [!TIP]
 > ### 2 步极速上手（任意 Meta Muse 通用，全程不用手敲命令）
 > 1. **先看效果**：打开线上双主题神经指挥图 → **[https://sultansah.github.io/muse-evolution-os/](https://sultansah.github.io/muse-evolution-os/)**（右上角切换 **曜石暗黑 / 翡翠浅色**，点 Tab 5 体验 **四核行动门禁 + 5 项质量闸门 + USER 雷区 + MEMORY 锚点 + 10 维思维与实时贝叶斯实验室**，按 `⌘K` 全局检索）。
-> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v5.4.2.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.2/muse-evolution-os-portable-kit-v5.4.2.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
+> 2. **传 1 个 ZIP + 发 1 句话完成安装**：下载 **[`muse-evolution-os-portable-kit-v5.5.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.5.0/muse-evolution-os-portable-kit-v5.5.0.zip)**（[查看 Release 与 SHA-256](https://github.com/SultanSah/muse-evolution-os/releases/latest)），在 Meta Muse 新建专用旁聊 **`Muse 进化中枢`**，上传该 ZIP 后复制发送：
 >
 > ```text
-> 请解压我上传的 muse-evolution-os-portable-kit-v5.4.2.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v5.4」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
+> 请解压我上传的 muse-evolution-os-portable-kit-v5.5.0.zip，读取包内的 INSTALL_PROMPT.md（或 docs/MUSE-INSTALL.md），用包内 scripts/evo.py install 严格按 Step 0 → Step 5 分步为我安装并验收「Muse 进化中枢 OS v5.5」。每步停下三栏汇报等我拍板，不要跳步，也不要提前开启定时任务。
 > ```
 
 ---
@@ -31,9 +31,9 @@
 
 | 适用场景 | 推荐入口 | 核心特点 | 一句话怎么做 |
 | :--- | :--- | :--- | :--- |
-| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v5.4.2.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.4.2/muse-evolution-os-portable-kit-v5.4.2.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化（自动封印生存内核 + 锁定技能锁） | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
+| **首次全新安装（最省心）** | [`muse-evolution-os-portable-kit-v5.5.0.zip`](https://github.com/SultanSah/muse-evolution-os/releases/download/v5.5.0/muse-evolution-os-portable-kit-v5.5.0.zip) | 离线单包 + `SHA256SUMS.txt` + `evo.py install` 一键初始化（自动封印生存内核 + 锁定技能锁） | 上传 ZIP 给 Muse，复制顶部一句话按 Step 0 → Step 5 逐步确认 |
 | **对话式零命令安装（从源码装）** | [`docs/MUSE-INSTALL.md`](./docs/MUSE-INSTALL.md) | 场景自动探测 + 每轮仅 1–2 个通俗问题 + 默认配好零 Token Hatch Hook | 直接把 `docs/MUSE-INSTALL.md` 链接或全文发给 Muse 即可 |
-| **老用户无损升级（v2 / v3 / v4 / v5.x → v5.4）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | `evo.py upgrade` 代码级硬保 `data/`、方针、长期原则、目标、内核封签、技能锁与快照 | 复制下方升级指令给 Muse，升级前自动留快照并跑五项体检 |
+| **老用户无损升级（v2 / v3 / v4 / v5.x → v5.5）** | [下方「无损升级三条铁律」](#老用户无损升级三条铁律) | `evo.py upgrade` 代码级硬保 `data/`、方针、长期原则、目标、内核封签、技能锁与快照 | 复制下方升级指令给 Muse，升级前自动留快照并跑五项体检 |
 | **开发者本地测试与二开重打包** | 克隆本仓库 | 纯标准库零依赖，12 项本地全链路测试 + 一键打包校验 ZIP | 跑 `scripts/test_e2e_pipeline.py` 与 `node scripts/test_space_frontend.js` |
 
 ---
@@ -71,9 +71,14 @@
 
 ---
 
-## v5.4 核心跃迁亮点（SOUL × AGENTS × USER × MEMORY 四核闭环 × 防压缩遗忘 × 认知 OS）
+## v5.5 核心跃迁亮点（全链路无死角审计 × 零未闭环 × 四核认知 OS）
 
-- **★ v5.4 收官闭环：`MEMORY.md` 长期核心偏好锚点 & 四核对齐体检（`evo.py memory-snippet` / `evo.py core-snippets` / `evo.py core-check`）**
+- **★ v5.5 零缺陷全闭环加固（真实运行 BUG 根治 + 治理一键收口）**
+  - **L1 Hook 冷却去重修复**：移除 `evolution-l1-hook.sh` 冷却指纹中带秒级时间戳的 `ev_id`，300s 防重复唤醒真正生效（已纳入 Ubuntu CI 实跑回归测试）；
+  - **护栏 Hook 联动防 Rug-Pull 技能锁**：`evolution-guardrails-hook.sh` 现同步执行 `guardrails.py` + `skill_lock.py audit`，技能安装后静默篡改立即自动唤醒告警；
+  - **护栏边界加固**：`guardrails.py` 新增 **MCP 写权限 waiver 过期日期硬校验** 与 **空/损坏内核封签防崩溃保护**；
+  - **一键治理收口 & 极简单行页头**：新增 `evo.py seal-kernel --with-skills` 与 Space Tab 5「技能上锁并封印内核」按钮；修复 `evo.py upgrade` 统一封签路径并自动为旧版补齐封签/技能锁；页头彻底去除长文段落、3 条状态胶囊锁定整宽单行排布。
+- **★ v5.4 基础：`MEMORY.md` 长期核心偏好锚点 & 四核对齐体检（`evo.py memory-snippet` / `evo.py core-snippets` / `evo.py core-check`）**
   - 为 Meta Muse 全部 4 份原生运行核心文件补齐最后一块拼图——**跨会话与上下文压缩防遗忘锚点**：
     - `~/MEMORY.md` 顶部仅保留 ≤6 行高密度长期偏好指针，指向 `SOUL.md` / `AGENTS.md` / `USER.md`，绝不堆砌扫描流水，确保每次新会话及长对话上下文压缩后自动续接执行铁律、零退化；
     - `evo.py core-snippets` 一条命令导出四核全部 0 号接入片段；`evo.py core-check` 零 Token 核验四核文件锚点就绪度并告警 `MEMORY.md` 超 200 行日志膨胀。
@@ -156,7 +161,7 @@
 直接把下面这句话发给你的 Meta Muse 即可一键完成无损升级：
 
 ```text
-请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v5.4（用我刚上传的 muse-evolution-os-portable-kit-v5.4.2.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、方针、原则、目标、内核封签、技能锁和 snapshots/ 零改动），升级后跑 `evo.py doctor`、`evo.py core-check`、`evo.py skills-audit` 和 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 汇报结果。
+请帮我将现有的 ~/workspace/evolution-os 无损升级到 Muse Evolution OS v5.5（用我刚上传的 muse-evolution-os-portable-kit-v5.5.0.zip 或拉取 https://github.com/SultanSah/muse-evolution-os）。请直接运行新版中的 `python3 <新包目录>/scripts/evo.py upgrade --from <新包目录>`（代码级硬保我的 data/、方针、原则、目标、内核封签、技能锁和 snapshots/ 零改动），升级后跑 `evo.py doctor`、`evo.py core-check`、`evo.py skills-audit` 和 `HATCH_HOOK_DRY_RUN=1 ~/hooks/scripts/evolution-l1-hook.sh` 汇报结果。
 ```
 
 ---
@@ -283,8 +288,8 @@ python3 ~/workspace/evolution-os/scripts/evo.py goals
 python3 ~/workspace/evolution-os/scripts/evo.py eval-blind --count 5
 python3 ~/workspace/evolution-os/scripts/evo.py decision enable
 
-# 5. 生成脱敏可移植安装包（默认 v5.4.2，.sh 预置 0755 可执行位）
-python3 scripts/package_portable_kit.py --version 5.4.2
+# 5. 生成脱敏可移植安装包（默认 v5.5.0，.sh 预置 0755 可执行位）
+python3 scripts/package_portable_kit.py --version 5.5.0
 ```
 
 ---
