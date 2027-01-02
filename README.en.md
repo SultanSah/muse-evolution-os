@@ -301,6 +301,14 @@ python3 scripts/package_portable_kit.py --version 5.5.0
 
 ---
 
+## Meta Muse Tri-OS Ecosystem
+
+Part of the zero-conflict **Meta Muse Tri-OS** three-layer stack:
+
+- **[SultanSah/muse-execution-ops-kit](https://github.com/SultanSah/muse-execution-ops-kit)** — Cognitive & Execution Brain Layer (Five-file sentinel kit, 10 thinking models, 2027 Principles–Goals–Empirical directives & 5-question Blind Eval)
+- **[SultanSah/muse-command-os](https://github.com/SultanSah/muse-command-os)** — Deterministic Zero-Token Control Plane & Dual Spaces
+- **[SultanSah/muse-evolution-os](https://github.com/SultanSah/muse-evolution-os)** — Autonomous Self-Evolution OS, L1 Zero-Token Diff Guardrails & Neural Command Graph Space (this repo)
+
 ## License
 
 Released under the [MIT License](./LICENSE).

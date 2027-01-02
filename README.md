@@ -302,6 +302,14 @@ python3 scripts/package_portable_kit.py --version 5.5.0
 
 ---
 
+## Meta Muse Tri-OS 生态联动
+
+本仓库与以下两个姐妹仓库构成零冲突 **Meta Muse Tri-OS 三层架构**：
+
+- **[SultanSah/muse-execution-ops-kit](https://github.com/SultanSah/muse-execution-ops-kit)** — 执行与认知脑层（五大核心系统文件哨兵模板、10 种判断力思维模型、2027 三大底层决策指令与 5 题盲测放权）
+- **[SultanSah/muse-command-os](https://github.com/SultanSah/muse-command-os)** — 确定性零 Token 控制平面与双主题 Spaces
+- **[SultanSah/muse-evolution-os](https://github.com/SultanSah/muse-evolution-os)** — 自主进化操作系统、L1 零 Token Diff 护栏与全动态神经指挥图（本仓库）
+
 ## 开源协议
 
 基于 [MIT License](./LICENSE) 开源，欢迎任意 Meta Muse 用户自由使用、衍生与贡献。
